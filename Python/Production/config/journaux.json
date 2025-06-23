@@ -1,0 +1,2271 @@
+[
+    {
+        "nom": "La dépêche",
+        "rss_url": "https://www.ladepeche.fr/rss.xml",
+        "categorie": "Actualité",
+        "Langue": "fr-fr"
+    },
+    {
+        "nom": "Ouest France",
+        "rss_url": "https://www.ouest-france.fr/rss/une",
+        "categorie": "Actualité",
+        "Langue": "fr-fr"
+    },
+    {
+        "nom": "Le Temps",
+        "rss_url": "https://www.letemps.ch/articles.rss",
+        "categorie": "Autres",
+        "Langue": "fr-fr"
+    },
+    {
+        "nom": "Sud Ouest",
+        "rss_url": "https://www.sudouest.fr/rss.xml",
+        "categorie": "Actualité",
+        "Langue": "fr-fr"
+    },
+    {
+        "nom": "L’humanité",
+        "rss_url": "https://www.humanite.fr/rss/actu.rss",
+        "categorie": "Actualité",
+        "Langue": "fr-fr"
+    },
+    {
+        "nom": "Le Figaro",
+        "rss_url": "https://www.lefigaro.fr/rss/figaro_actualites.xml",
+        "categorie": "Actualité",
+        "Langue": "fr-fr"
+    },
+    {
+        "nom": "La Croix",
+        "rss_url": "https://www.la-croix.com/RSS/UNIVERS",
+        "categorie": "Actualité",
+        "Langue": "fr-fr"
+    },
+    {
+        "nom": "Les Echos",
+        "rss_url": "https://services.lesechos.fr/rss/les-echos-economie.xml",
+        "categorie": "Economie",
+        "Langue": "fr-fr"
+    },
+    {
+        "nom": "Le Point",
+        "rss_url": "https://www.lepoint.fr/rss.xml",
+        "categorie": "Actualité",
+        "Langue": "fr-fr"
+    },
+    {
+        "nom": "Le JDD",
+        "rss_url": "https://www.lejdd.fr/rss.xml",
+        "categorie": "Actualité",
+        "Langue": "fr-fr"
+    },
+    {
+        "nom": "Libération",
+        "rss_url": "https://www.liberation.fr/arc/outboundfeeds/rss-all/category/politique/?outputType=xml",
+        "categorie": "Actualité",
+        "Langue": "fr-fr"
+    },
+    {
+        "nom": "Courrier International",
+        "rss_url": "https://www.courrierinternational.com/feed/all/rss.xml",
+        "categorie": "Actualité",
+        "Langue": "fr-fr"
+    },
+    {
+        "nom": "Le Progrès",
+        "rss_url": "https://www.leprogres.fr/rss",
+        "categorie": "Actualité",
+        "Langue": "fr-fr"
+    },
+    {
+        "nom": "La Nouvelle République",
+        "rss_url": "https://www.lanouvellerepublique.fr/api/v1/rss/592bf255489a4555008b4568",
+        "categorie": "Actualité",
+        "Langue": "fr-fr"
+    },
+    {
+        "nom": "La Voix du Nord",
+        "rss_url": "https://www.lavoixdunord.fr/rss2/610477/cible_principale",
+        "categorie": "Actualité",
+        "Langue": "fr-fr"
+    },
+    {
+        "nom": "Le Dauphiné Libéré",
+        "rss_url": "https://www.ledauphine.com/rss",
+        "categorie": "Actualité",
+        "Langue": "fr-fr"
+    },
+    {
+        "nom": "Le Parisien",
+        "rss_url": "https://feeds.leparisien.fr/leparisien/rss/politique",
+        "categorie": "Actualité",
+        "Langue": "fr-fr"
+    },
+    {
+        "nom": "FranceTV",
+        "rss_url": "https://www.francetvinfo.fr/france.rss",
+        "categorie": "Actualité",
+        "Langue": "fr-fr"
+    },
+    {
+        "nom": "FranceTV",
+        "rss_url": "https://www.francetvinfo.fr/monde.rss",
+        "categorie": "Actualité",
+        "Langue": "fr-fr"
+    },
+    {
+        "nom": "FranceTV",
+        "rss_url": "https://www.francetvinfo.fr/economie.rss",
+        "categorie": "Economie",
+        "Langue": "fr-fr"
+    },
+    {
+        "nom": "FranceTV",
+        "rss_url": "https://www.francetvinfo.fr/sports.rss",
+        "categorie": "Sports",
+        "Langue": "fr-fr"
+    },
+    {
+        "nom": "FranceTV",
+        "rss_url": "https://www.francetvinfo.fr/decouverte.rss",
+        "categorie": "Découverte",
+        "Langue": "fr-fr"
+    },
+    {
+        "nom": "FranceTV",
+        "rss_url": "https://www.francetvinfo.fr/culture.rss",
+        "categorie": "Culture",
+        "Langue": "fr-fr"
+    },
+    {
+        "nom": "The Washington Post",
+        "rss_url": "http://feeds.washingtonpost.com/rss/national",
+        "categorie": "Autres",
+        "Langue": "en-us"
+    },
+    {
+        "nom": "The Wall Street Journal",
+        "rss_url": "https://feeds.a.dj.com/rss/RSSWorldNews.xml",
+        "categorie": "Actualité",
+        "Langue": "en-us"
+    },
+    {
+        "nom": "The Christian Science Monitor",
+        "rss_url": "https://rss.csmonitor.com/feeds/csm",
+        "categorie": "Actualité",
+        "Langue": "en-us"
+    },
+    {
+        "nom": "Time Magazine",
+        "rss_url": "https://time.com/feed/",
+        "categorie": "Actualité",
+        "Langue": "en-us"
+    },
+    {
+        "nom": "The New York Times Sunday Edition",
+        "rss_url": "https://rss.nytimes.com/services/xml/rss/nyt/Sunday-Review.xml",
+        "categorie": "Actualité",
+        "Langue": "en-us"
+    },
+    {
+        "nom": "The New York Times",
+        "rss_url": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
+        "categorie": "Actualité",
+        "Langue": "en-us"
+    },
+    {
+        "nom": "The Philadelphia Inquirer",
+        "rss_url": "https://www.inquirer.com/arcio/rss/category/news/",
+        "categorie": "Actualité",
+        "Langue": "en-us"
+    },
+    {
+        "nom": "Denver Post",
+        "rss_url": "https://www.denverpost.com/feed/",
+        "categorie": "Actualité",
+        "Langue": "en-us"
+    },
+    {
+        "nom": "The New York Post",
+        "rss_url": "https://nypost.com/rss",
+        "categorie": "Actualité",
+        "Langue": "en-us"
+    },
+    {
+        "nom": "Los Angeles Times",
+        "rss_url": "https://www.latimes.com/rss2.0.xml",
+        "categorie": "Actualité",
+        "Langue": "en-us"
+    },
+    {
+        "nom": "National Public Radio (NPR)",
+        "rss_url": "https://www.npr.org/rss/rss.php?id=1001",
+        "categorie": "Actualité",
+        "Langue": "en-us"
+    },
+    {
+        "nom": "The Guardian US",
+        "rss_url": "https://www.theguardian.com/us-news/rss",
+        "categorie": "Actualité",
+        "Langue": "en-us"
+    },
+    {
+        "nom": "The Atlantic",
+        "rss_url": "https://www.theatlantic.com/feed/all/",
+        "categorie": "Actualité",
+        "Langue": "en-us"
+    },
+    {
+        "nom": "Mother Jones",
+        "rss_url": "https://www.motherjones.com/feed/",
+        "categorie": "Actualité",
+        "Langue": "en-us"
+    },
+    {
+        "nom": "The Verge",
+        "rss_url": "https://www.theverge.com/rss/index.xml",
+        "categorie": "Technologie",
+        "Langue": "en-us"
+    },
+    {
+        "nom": "TechCrunch",
+        "rss_url": "https://techcrunch.com/feed/",
+        "categorie": "Technologie",
+        "Langue": "en-us"
+    },
+    {
+        "nom": "Vox",
+        "rss_url": "https://www.vox.com/rss/index.xml",
+        "categorie": "Actualité",
+        "Langue": "en-us"
+    },
+    {
+        "nom": "The New Yorker",
+        "rss_url": "https://www.newyorker.com/feed/news",
+        "categorie": "Actualité",
+        "Langue": "en-us"
+    },
+
+    {
+        "nom": "The Guardian",
+        "rss_url": "https://www.theguardian.com/uk/rss",
+        "categorie": "Actualité",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "BBC News",
+        "rss_url": "http://feeds.bbci.co.uk/news/rss.xml",
+        "categorie": "Actualité",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "The Telegraph",
+        "rss_url": "https://www.telegraph.co.uk/news/rss.xml",
+        "categorie": "Actualité",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "The Independent",
+        "rss_url": "https://www.independent.co.uk/news/uk/rss",
+        "categorie": "Actualité",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "Daily Mail",
+        "rss_url": "https://www.dailymail.co.uk/articles.rss",
+        "categorie": "Actualité",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "Financial Times",
+        "rss_url": "https://www.ft.com/?format=rss",
+        "categorie": "Economie",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "Evening Standard",
+        "rss_url": "https://www.standard.co.uk/rss",
+        "categorie": "Actualité",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "Metro",
+        "rss_url": "https://metro.co.uk/news/uk/rss",
+        "categorie": "Actualité",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "The Observer",
+        "rss_url": "https://www.theguardian.com/theobserver/news/rss",
+        "categorie": "Actualité",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "The Sun",
+        "rss_url": "https://www.thesun.co.uk/news/rss",
+        "categorie": "Actualité",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "The Mirror",
+        "rss_url": "https://www.mirror.co.uk/news/rss.xml",
+        "categorie": "Actualité",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "Daily Express",
+        "rss_url": "https://www.express.co.uk/posts/rss/1/uk",
+        "categorie": "Actualité",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "The Herald",
+        "rss_url": "https://www.heraldscotland.com/news/rss",
+        "categorie": "Actualité",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "The Daily Star",
+        "rss_url": "https://www.dailystar.co.uk/news/rss.xml",
+        "categorie": "Actualité",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "City AM",
+        "rss_url": "https://www.cityam.com/feed/",
+        "categorie": "Economie",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "The Journal",
+        "rss_url": "https://www.thejournal.ie/feed/",
+        "categorie": "Actualité",
+        "Langue": "en-ie"
+    },
+    {
+        "nom": "The Northern Standard",
+        "rss_url": "https://www.northernstandard.ie/rss/",
+        "categorie": "Actualité",
+        "Langue": "en-ie"
+    },
+    {
+        "nom": "El Mundo",
+        "rss_url": "https://e00-elmundo.uecdn.es/elmundo/rss/espana.xml",
+        "categorie": "Actualité",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "ABC",
+        "rss_url": "https://www.abc.es/rss/feeds/abc_nacional.xml",
+        "categorie": "Actualité",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Diario",
+        "rss_url": "https://www.eldiario.es/rss/",
+        "categorie": "Actualité",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Opinión de Málaga",
+        "rss_url": "https://www.laopiniondemalaga.es/rss/",
+        "categorie": "Actualité",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "Corriere della Sera",
+        "rss_url": "https://xml2.corriereobjects.it/rss/homepage.xml",
+        "categorie": "Actualité",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "La Repubblica",
+        "rss_url": "https://www.repubblica.it/rss/homepage/rss2.0.xml",
+        "categorie": "Actualité",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "Il Sole 24 Ore",
+        "rss_url": "https://www.ilsole24ore.com/rss/italia.xml",
+        "categorie": "Economie",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "La Stampa",
+        "rss_url": "https://www.lastampa.it/rss.xml",
+        "categorie": "Actualité",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "Il Messaggero",
+        "rss_url": "https://www.ilmessaggero.it/rss/home.xml",
+        "categorie": "Actualité",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "Il Fatto Quotidiano",
+        "rss_url": "https://www.ilfattoquotidiano.it/rss",
+        "categorie": "Actualité",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "Il Sole 24 Ore - Finanza",
+        "rss_url": "https://www.ilsole24ore.com/rss/finanza.xml",
+        "categorie": "Economie",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "Welt",
+        "rss_url": "https://www.welt.de/feeds/latest.rss",
+        "categorie": "Actualité",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Der Freitag",
+        "rss_url": "https://www.freitag.de/rss",
+        "categorie": "Actualité",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Der Spiegel",
+        "rss_url": "https://www.spiegel.de/schlagzeilen/tops/index.rss",
+        "categorie": "Actualité",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "La Libre Belgique",
+        "rss_url": "https://www.lalibre.be/rss",
+        "categorie": "Actualité",
+        "Langue": "fr-be"
+    },
+    {
+        "nom": "La Dernière Heure",
+        "rss_url": "https://www.dhnet.be/rss.xml",
+        "categorie": "Actualité",
+        "Langue": "fr-be"
+    },
+
+    {
+        "nom": "Limerick Leader News",
+        "rss_url": "https://www.limerickleader.ie/rss.jsp?sezione=1",
+        "categorie": "News",
+        "Langue": "en-ie"
+    },
+    {
+        "nom": "Limerick Leader Sport",
+        "rss_url": "https://www.limerickleader.ie/rss.jsp?sezione=131",
+        "categorie": "Sport",
+        "Langue": "en-ie"
+    },
+    {
+        "nom": "Limerick Leader Business",
+        "rss_url": "https://www.limerickleader.ie/rss.jsp?sezione=308",
+        "categorie": "Business",
+        "Langue": "en-ie"
+    },
+    {
+        "nom": "Limerick Leader Lifestyle",
+        "rss_url": "https://www.limerickleader.ie/rss.jsp?sezione=245",
+        "categorie": "Lifestyle",
+        "Langue": "en-ie"
+    },
+    {
+        "nom": "Limerick Leader Opinion",
+        "rss_url": "https://www.limerickleader.ie/rss.jsp?sezione=233",
+        "categorie": "Opinion",
+        "Langue": "en-ie"
+    },
+    {
+        "nom": "El País",
+        "rss_url": "https://feeds.elpais.com/mrss-s/list/ep/site/elpais.com/section/opinion",
+        "categorie": "Opinion",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El País",
+        "rss_url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/internacional/portada",
+        "categorie": "Internacional",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El País",
+        "rss_url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/sociedad/portada",
+        "categorie": "Sociedad",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El País",
+        "rss_url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/argentina/portada",
+        "categorie": "Argentina",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El País",
+        "rss_url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/america-colombia/portada",
+        "categorie": "Colombia",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El País",
+        "rss_url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/mexico/portada",
+        "categorie": "México",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El País",
+        "rss_url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/america/portada",
+        "categorie": "América",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El País",
+        "rss_url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
+        "categorie": "Portada",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El País",
+        "rss_url": "https://feeds.elpais.com/mrss-s/pages/ep/site/english.elpais.com/portada",
+        "categorie": "Front Page",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El País",
+        "rss_url": "https://feeds.elpais.com/mrss-s/list/ep/site/elpais.com/section/economia/subsection/negocios",
+        "categorie": "Negocios",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El País",
+        "rss_url": "https://feeds.elpais.com/mrss-s/list/ep/site/elpais.com/section/educacion",
+        "categorie": "Educación",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El País",
+        "rss_url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/television/portada",
+        "categorie": "Televisión",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El País",
+        "rss_url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/estilo/portada",
+        "categorie": "Estilo",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El País",
+        "rss_url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/cultura/portada",
+        "categorie": "Cultura",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El País",
+        "rss_url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/ciencia/portada",
+        "categorie": "Ciencia",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El País",
+        "rss_url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/tecnologia/portada",
+        "categorie": "Tecnología",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El País",
+        "rss_url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/economia/portada",
+        "categorie": "Economía",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/home.xml",
+        "categorie": "Portada",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/internacional.xml",
+        "categorie": "Internacional",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/politica.xml",
+        "categorie": "Política",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/vida.xml",
+        "categorie": "Sociedad",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/deportes.xml",
+        "categorie": "Deportes",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/economia.xml",
+        "categorie": "Economía",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/opinion.xml",
+        "categorie": "Opinión",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/cultura.xml",
+        "categorie": "Cultura",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/gente.xml",
+        "categorie": "Gente",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/sucesos.xml",
+        "categorie": "Sucesos",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/participacion.xml",
+        "categorie": "Participación",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/lacontra.xml",
+        "categorie": "La Contra",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/natural.xml",
+        "categorie": "Natural",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/ciencia.xml",
+        "categorie": "Big Vang",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/vida/salud.xml",
+        "categorie": "Salud",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/tecnologia.xml",
+        "categorie": "Tecnología",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/television.xml",
+        "categorie": "Televisión",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/series.xml",
+        "categorie": "Series",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/ocio/viajes.xml",
+        "categorie": "Viajes",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/motor.xml",
+        "categorie": "Motor",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/magazine.xml",
+        "categorie": "Magazine",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/vivo.xml",
+        "categorie": "Vivo",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/mascotas.xml",
+        "categorie": "Mascotas",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/mamas-y-papas.xml",
+        "categorie": "Mamás y papás",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/comer.xml",
+        "categorie": "Comer",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/local/barcelona.xml",
+        "categorie": "Barcelona",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/local/tarragona.xml",
+        "categorie": "Tarragona",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/local/lleida.xml",
+        "categorie": "Lleida",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/local/girona.xml",
+        "categorie": "Girona",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/local/madrid.xml",
+        "categorie": "Madrid",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/local/sevilla.xml",
+        "categorie": "Andalucía",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/local/valencia.xml",
+        "categorie": "Comunidad Valenciana",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/local/paisvasco.xml",
+        "categorie": "País Vasco",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Vanguardia",
+        "rss_url": "https://www.lavanguardia.com/rss/local/catalunya.xml",
+        "categorie": "Catalunya",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Periódico",
+        "rss_url": "https://www.elperiodico.com/es/rss/rss_portada.xml",
+        "categorie": "Portada",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Periódico",
+        "rss_url": "https://www.elperiodico.com/es/rss/opinion/rss.xml",
+        "categorie": "Opinión",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Periódico",
+        "rss_url": "https://www.elperiodico.com/es/rss/internacional/rss.xml",
+        "categorie": "Internacional",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Periódico",
+        "rss_url": "https://www.elperiodico.com/es/rss/politica/rss.xml",
+        "categorie": "Política",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Periódico",
+        "rss_url": "https://www.elperiodico.com/es/rss/economia/rss.xml",
+        "categorie": "Economía",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Periódico",
+        "rss_url": "https://www.elperiodico.com/es/rss/motor/rss.xml",
+        "categorie": "Motor",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Periódico",
+        "rss_url": "https://www.elperiodico.com/es/rss/tecnologia/rss.xml",
+        "categorie": "Tecnología",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Periódico",
+        "rss_url": "https://www.elperiodico.com/es/rss/sociedad/rss.xml",
+        "categorie": "Sociedad",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Periódico",
+        "rss_url": "https://www.elperiodico.com/es/rss/educacion/rss.xml",
+        "categorie": "Educación",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Periódico",
+        "rss_url": "https://www.elperiodico.com/es/rss/tiempo/rss.xml",
+        "categorie": "Tiempo",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Periódico",
+        "rss_url": "https://www.elperiodico.com/es/rss/sanidad/rss.xml",
+        "categorie": "Sanidad",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Periódico",
+        "rss_url": "https://www.elperiodico.com/es/rss/ciencia/rss.xml",
+        "categorie": "Ciencia",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Periódico",
+        "rss_url": "https://www.elperiodico.com/es/rss/medio-ambiente/rss.xml",
+        "categorie": "Medio ambiente",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Periódico",
+        "rss_url": "https://www.elperiodico.com/es/rss/barcelona/rss.xml",
+        "categorie": "Barcelona",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Periódico",
+        "rss_url": "https://www.elperiodico.com/es/rss/hospitalet/rss.xml",
+        "categorie": "L'Hospitalet",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Periódico",
+        "rss_url": "https://www.elperiodico.com/es/rss/sabadell/rss.xml",
+        "categorie": "Sabadell",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Periódico",
+        "rss_url": "https://www.elperiodico.com/es/rss/badalona/rss.xml",
+        "categorie": "Badalona",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Periódico",
+        "rss_url": "https://www.elperiodico.com/es/rss/cornella/rss.xml",
+        "categorie": "Cornellà",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Periódico",
+        "rss_url": "https://www.elperiodico.com/es/rss/terrassa/rss.xml",
+        "categorie": "Terrassa",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Periódico",
+        "rss_url": "https://www.elperiodico.com/es/rss/santa-coloma/rss.xml",
+        "categorie": "Santa Coloma",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Periódico",
+        "rss_url": "https://www.elperiodico.com/es/rss/deportes/rss.xml",
+        "categorie": "Deportes",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Periódico",
+        "rss_url": "https://www.elperiodico.com/es/rss/barca/rss.xml",
+        "categorie": "Barça",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Periódico",
+        "rss_url": "https://www.elperiodico.com/es/rss/ocio-y-cultura/rss.xml",
+        "categorie": "Ocio y Cultura",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Periódico",
+        "rss_url": "https://www.elperiodico.com/es/rss/onbarcelona/rss.xml",
+        "categorie": "On Barcelona",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Periódico",
+        "rss_url": "https://www.elperiodico.com/es/rss/gente/rss.xml",
+        "categorie": "Gente",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Confidencial",
+        "rss_url": "https://rss.elconfidencial.com/espana/",
+        "categorie": "España",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Confidencial",
+        "rss_url": "https://rss.elconfidencial.com/mundo/",
+        "categorie": "Mundo",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Confidencial",
+        "rss_url": "https://rss.elconfidencial.com/comunicacion/",
+        "categorie": "Comunicación",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Confidencial",
+        "rss_url": "https://rss.elconfidencial.com/sociedad/",
+        "categorie": "Sociedad",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Confidencial",
+        "rss_url": "https://rss.blogs.elconfidencial.com/espana/al-grano/",
+        "categorie": "A. Casado",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Confidencial",
+        "rss_url": "https://rss.blogs.elconfidencial.com/espana/notebook/",
+        "categorie": "J. A. Zarzalejos",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Confidencial",
+        "rss_url": "https://rss.blogs.elconfidencial.com/espana/mientras-tanto/",
+        "categorie": "C. Sánchez",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Confidencial",
+        "rss_url": "https://rss.blogs.elconfidencial.com/espana/el-confidente/",
+        "categorie": "El Confidente",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Confidencial",
+        "rss_url": "https://rss.elconfidencial.com/mercados/",
+        "categorie": "Mercados",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Confidencial",
+        "rss_url": "https://rss.elconfidencial.com/economia/",
+        "categorie": "Economía",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Confidencial",
+        "rss_url": "https://rss.elconfidencial.com/empresas/",
+        "categorie": "Empresas",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Confidencial",
+        "rss_url": "https://rss.elconfidencial.com/mercados/finanzas-personales/",
+        "categorie": "Finanzas Personales",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Confidencial",
+        "rss_url": "https://rss.elconfidencial.com/vivienda/",
+        "categorie": "Vivienda",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Confidencial",
+        "rss_url": "https://rss.elconfidencial.com/mercados/fondos-de-inversion/",
+        "categorie": "Fondos de Inversión",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Confidencial",
+        "rss_url": "https://rss.elconfidencial.com/tecnologia/",
+        "categorie": "Teknautas",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Confidencial",
+        "rss_url": "https://rss.elconfidencial.com/deportes/futbol/",
+        "categorie": "Fútbol",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "Europa Press",
+        "rss_url": "https://www.europapress.es/rss/rss.aspx",
+        "categorie": "Portada",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "Europa Press",
+        "rss_url": "https://www.europapress.es/rss/rss.aspx?ch=66",
+        "categorie": "Nacional",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "Europa Press",
+        "rss_url": "https://www.europapress.es/rss/rss.aspx?ch=69",
+        "categorie": "Internacional",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "Europa Press",
+        "rss_url": "https://www.europapress.es/rss/rss.aspx?ch=136",
+        "categorie": "Economía",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "Europa Press",
+        "rss_url": "https://www.europapress.es/rss/rss.aspx?ch=313",
+        "categorie": "EP Social",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "Europa Press",
+        "rss_url": "https://www.europapress.es/rss/rss.aspx?ch=67",
+        "categorie": "Deportes",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "Europa Press",
+        "rss_url": "https://www.europapress.es/rss/rss.aspx?ch=549",
+        "categorie": "CHANCE",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "Europa Press",
+        "rss_url": "https://www.europapress.es/rss/rss.aspx?ch=126",
+        "categorie": "Cultura",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "Europa Press",
+        "rss_url": "https://www.europapress.es/rss/rss.aspx?ch=74",
+        "categorie": "Salud",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "Europa Press",
+        "rss_url": "https://www.europapress.es/rss/rss.aspx?ch=137",
+        "categorie": "Comunicados",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "Europa Press",
+        "rss_url": "https://www.europapress.es/rss/rss.aspx?ch=279",
+        "categorie": "Andalucía",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "Europa Press",
+        "rss_url": "https://www.europapress.es/rss/rss.aspx?ch=280",
+        "categorie": "Aragón",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "Europa Press",
+        "rss_url": "https://www.europapress.es/rss/rss.aspx?ch=294",
+        "categorie": "Asturias",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "Europa Press",
+        "rss_url": "https://www.europapress.es/rss/rss.aspx?ch=192",
+        "categorie": "C. Valenciana",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "Europa Press",
+        "rss_url": "https://www.europapress.es/rss/rss.aspx?ch=281",
+        "categorie": "Cantabria",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "Europa Press",
+        "rss_url": "https://www.europapress.es/rss/rss.aspx?ch=282",
+        "categorie": "Castilla-La Mancha",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "Europa Press",
+        "rss_url": "https://www.europapress.es/rss/rss.aspx?ch=283",
+        "categorie": "Castilla y León",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "Europa Press",
+        "rss_url": "https://www.europapress.es/rss/rss.aspx?ch=284",
+        "categorie": "Cataluña",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "Europa Press",
+        "rss_url": "https://www.europapress.es/rss/rss.aspx?ch=310",
+        "categorie": "Ceuta y Melilla",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "Europa Press",
+        "rss_url": "https://www.europapress.es/rss/rss.aspx?ch=286",
+        "categorie": "Galicia",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "Europa Press",
+        "rss_url": "https://www.europapress.es/rss/rss.aspx?ch=59",
+        "categorie": "Català",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "Europa Press",
+        "rss_url": "https://www.europapress.es/rss/rss.aspx?ch=58",
+        "categorie": "Euskera",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "Europa Press",
+        "rss_url": "https://www.europapress.es/rss/rss.aspx?ch=57",
+        "categorie": "Galego",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Voz de Galicia",
+        "rss_url": "https://www.lavozdegalicia.es/index.xml",
+        "categorie": "Portada",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Voz de Galicia",
+        "rss_url": "https://www.lavozdegalicia.es/galicia/index.xml",
+        "categorie": "Galicia",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Voz de Galicia",
+        "rss_url": "https://www.lavozdegalicia.es/economia/index.xml",
+        "categorie": "Economía",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Voz de Galicia",
+        "rss_url": "https://www.lavozdegalicia.es/espana/index.xml",
+        "categorie": "España",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Voz de Galicia",
+        "rss_url": "https://www.lavozdegalicia.es/internacional/index.xml",
+        "categorie": "Internacional",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Voz de Galicia",
+        "rss_url": "https://www.lavozdegalicia.es/opinion/index.xml",
+        "categorie": "Opinión",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Voz de Galicia",
+        "rss_url": "https://www.lavozdegalicia.es/deportes/index.xml",
+        "categorie": "Deportes",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Voz de Galicia",
+        "rss_url": "https://www.lavozdegalicia.es/sociedad/index.xml",
+        "categorie": "Sociedad",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Voz de Galicia",
+        "rss_url": "https://www.lavozdegalicia.es/cultura/index.xml",
+        "categorie": "Cultura",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Voz de Galicia",
+        "rss_url": "https://www.lavozdegalicia.es/somosagro/index.xml",
+        "categorie": "Agro",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "La Voz de Galicia",
+        "rss_url": "https://www.lavozdegalicia.es/somosmar/index.xml",
+        "categorie": "Mar",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Norte de Castilla",
+        "rss_url": "https://www.elnortedecastilla.es/rss/2.0/?section=internacional",
+        "categorie": "Internacional",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Norte de Castilla",
+        "rss_url": "https://www.elnortedecastilla.es/rss/2.0/?section=municipalismo",
+        "categorie": "Municipalismo",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Norte de Castilla",
+        "rss_url": "https://www.elnortedecastilla.es/rss/2.0/?section=sociedad",
+        "categorie": "Sociedad",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Norte de Castilla",
+        "rss_url": "https://www.elnortedecastilla.es/rss/2.0/?section=economia",
+        "categorie": "Economía",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Norte de Castilla",
+        "rss_url": "https://www.elnortedecastilla.es/rss/2.0/?section=ultima-hora",
+        "categorie": "Última Hora",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Norte de Castilla",
+        "rss_url": "https://www.elnortedecastilla.es/rss/2.0/portada/",
+        "categorie": "Portada",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Norte de Castilla",
+        "rss_url": "https://www.elnortedecastilla.es/rss/2.0/?section=ciencia",
+        "categorie": "Ciencia",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Norte de Castilla",
+        "rss_url": "https://www.elnortedecastilla.es/rss/2.0/?section=culturas",
+        "categorie": "Culturas",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Norte de Castilla",
+        "rss_url": "https://www.elnortedecastilla.es/rss/2.0/?section=deportes",
+        "categorie": "Deportes",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Norte de Castilla",
+        "rss_url": "https://www.elnortedecastilla.es/rss/2.0/?section=tecnologia",
+        "categorie": "Tecnología",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "Marca",
+        "rss_url": "https://e00-marca.uecdn.es/rss/portada.xml",
+        "categorie": "Sport",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "As",
+        "rss_url": "https://feeds.as.com/mrss-s/pages/as/site/as.com/section/futbol/portada/",
+        "categorie": "Sport",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Correo",
+        "rss_url": "https://www.elcorreo.com/rss/2.0/?section=tecnologia",
+        "categorie": "Tecnología",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Correo",
+        "rss_url": "https://www.elcorreo.com/rss/2.0/?section=sociedad",
+        "categorie": "Sociedad",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Correo",
+        "rss_url": "https://www.elcorreo.com/rss/2.0/?section=politica",
+        "categorie": "Política",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Correo",
+        "rss_url": "https://www.elcorreo.com/rss/2.0/?section=opinion",
+        "categorie": "Opinión",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Correo",
+        "rss_url": "https://www.elcorreo.com/rss/2.0/?section=motor",
+        "categorie": "Motor",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Correo",
+        "rss_url": "https://www.elcorreo.com/rss/2.0/?section=internacional",
+        "categorie": "Internacional",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Correo",
+        "rss_url": "https://www.elcorreo.com/rss/2.0/?section=economia",
+        "categorie": "Economía",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Correo",
+        "rss_url": "https://www.elcorreo.com/rss/2.0/?section=deportes",
+        "categorie": "Deportes",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Correo",
+        "rss_url": "https://www.elcorreo.com/rss/2.0/?section=culturas",
+        "categorie": "Culturas",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Correo",
+        "rss_url": "https://www.elcorreo.com/rss/2.0/?section=ciencia",
+        "categorie": "Ciencia",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Correo",
+        "rss_url": "https://www.elcorreo.com/rss/2.0/?section=antropia",
+        "categorie": "Antropía",
+        "Langue": "es-es"
+    },
+    {
+        "nom": "El Correo",
+        "rss_url": "https://www.elcorreo.com/rss/2.0/portada/",
+        "categorie": "Portada",
+        "Langue": "es-es"
+    },
+
+    {
+        "nom": "The National",
+        "rss_url": "https://www.thenational.scot/news/rss/",
+        "categorie": "News",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "The National",
+        "rss_url": "https://www.thenational.scot/culture/rss/",
+        "categorie": "Culture",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "The National",
+        "rss_url": "https://www.thenational.scot/sport/rss/",
+        "categorie": "Sport",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "The National",
+        "rss_url": "https://www.thenational.scot/politics/rss/",
+        "categorie": "Politics",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "The National",
+        "rss_url": "https://www.thenational.scot/community/rss/",
+        "categorie": "Community",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "The National",
+        "rss_url": "https://www.thenational.scot/business/rss/",
+        "categorie": "Business",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "Manchester Evening News",
+        "rss_url": "https://www.manchestereveningnews.co.uk/?service=rss",
+        "categorie": "General",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "Manchester Evening News",
+        "rss_url": "https://www.manchestereveningnews.co.uk/news/?service=rss",
+        "categorie": "News",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "Manchester Evening News",
+        "rss_url": "https://www.manchestereveningnews.co.uk/sport/?service=rss",
+        "categorie": "Sport",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "Manchester Evening News",
+        "rss_url": "https://www.manchestereveningnews.co.uk/whats-on/?service=rss",
+        "categorie": "What's On",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "Manchester Evening News",
+        "rss_url": "https://www.manchestereveningnews.co.uk/business/?service=rss",
+        "categorie": "Business",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "Bristol Post",
+        "rss_url": "http://bristolpost.co.uk/?service=rss",
+        "categorie": "General",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "Bristol Post",
+        "rss_url": "http://bristolpost.co.uk/news/?service=rss",
+        "categorie": "News",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "Bristol Post",
+        "rss_url": "http://bristolpost.co.uk/sport/?service=rss",
+        "categorie": "Sport",
+        "Langue": "en-gb"
+    },
+
+    {
+        "nom": "Wales Online",
+        "rss_url": "http://www.walesonline.co.uk/?service=rss",
+        "categorie": "General",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "Wales Online",
+        "rss_url": "http://www.walesonline.co.uk/news/?service=rss",
+        "categorie": "News",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "Wales Online",
+        "rss_url": "http://www.walesonline.co.uk/sport/?service=rss",
+        "categorie": "Sport",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "Wales Online",
+        "rss_url": "http://www.walesonline.co.uk/lifestyle/?service=rss",
+        "categorie": "What's On",
+        "Langue": "en-gb"
+    },
+    {
+        "nom": "Wales Online",
+        "rss_url": "http://www.walesonline.co.uk/whats-on/?service=rss",
+        "categorie": "What's On",
+        "Langue": "en-gb"
+    },
+       {
+        "nom": "HuffPost",
+        "rss_url": "https://chaski.huffpost.com/us/auto/vertical/science",
+        "categorie": "Science",
+        "Langue": "en-us"
+    },
+    {
+        "nom": "HuffPost",
+        "rss_url": "https://chaski.huffpost.com/us/auto/vertical/technology",
+        "categorie": "Technology",
+        "Langue": "en-us"
+    },
+    {
+        "nom": "HuffPost",
+        "rss_url": "https://chaski.huffpost.com/us/auto/vertical/us-news",
+        "categorie": "Actualité",
+        "Langue": "en-us"
+    },
+    {
+        "nom": "HuffPost",
+        "rss_url": "https://chaski.huffpost.com/us/auto/vertical/politics",
+        "categorie": "Politics",
+        "Langue": "en-us"
+    },
+    {
+        "nom": "HuffPost",
+        "rss_url": "https://chaski.huffpost.com/us/auto/vertical/media",
+        "categorie": "Media",
+        "Langue": "en-us"
+    },
+    {
+        "nom": "HuffPost",
+        "rss_url": "https://chaski.huffpost.com/us/auto/vertical/front-page",
+        "categorie": "Actualité",
+        "Langue": "en-us"
+    },
+    {
+        "nom": "Politico",
+        "rss_url": "https://rss.politico.com/morningmoney.xml",
+        "categorie": "Economy",
+        "Langue": "en-us"
+    },
+    {
+        "nom": "Politico",
+        "rss_url": "https://rss.politico.com/morningtech.xml",
+        "categorie": "Technology",
+        "Langue": "en-us"
+    },
+    {
+        "nom": "Politico",
+        "rss_url": "https://rss.politico.com/defense.xml",
+        "categorie": "Defense",
+        "Langue": "en-us"
+    },
+    {
+        "nom": "Politico",
+        "rss_url": "https://rss.politico.com/economy.xml",
+        "categorie": "Economy",
+        "Langue": "en-us"
+    },
+    {
+        "nom": "Politico",
+        "rss_url": "https://rss.politico.com/energy.xml",
+        "categorie": "Energy",
+        "Langue": "en-us"
+    },
+    {
+        "nom": "Politico",
+        "rss_url": "https://rss.politico.com/politics-news.xml",
+        "categorie": "Politics",
+        "Langue": "en-us"
+    },
+    {
+        "nom": "Politico",
+        "rss_url": "https://rss.politico.com/congress.xml",
+        "categorie": "Government",
+        "Langue": "en-us"
+    },
+        {
+        "nom": "TGCOM24",
+        "rss_url": "http://www.tgcom24.mediaset.it/rss/homepage.xml",
+        "categorie": "Home page",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "TGCOM24",
+        "rss_url": "http://www.tgcom24.mediaset.it/rss/economia.xml",
+        "categorie": "Economia",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "TGCOM24",
+        "rss_url": "http://www.tgcom24.mediaset.it/rss/cronaca.xml",
+        "categorie": "Cronaca",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "TGCOM24",
+        "rss_url": "http://www.tgcom24.mediaset.it/rss/mondo.xml",
+        "categorie": "Mondo",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "TGCOM24",
+        "rss_url": "http://www.tgcom24.mediaset.it/rss/politica.xml",
+        "categorie": "Politica",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "TGCOM24",
+        "rss_url": "http://www.tgcom24.mediaset.it/rss/sport.xml",
+        "categorie": "Sport",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "TGCOM24",
+        "rss_url": "http://www.tgcom24.mediaset.it/rss/motori.xml",
+        "categorie": "Motori",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "TGCOM24",
+        "rss_url": "http://www.tgcom24.mediaset.it/rss/skuola.xml",
+        "categorie": "Skuola",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "TGCOM24",
+        "rss_url": "http://www.tgcom24.mediaset.it/rss/green.xml",
+        "categorie": "Green",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "TGCOM24",
+        "rss_url": "http://www.tgcom24.mediaset.it/rss/tgtech.xml",
+        "categorie": "TgTech",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "TGCOM24",
+        "rss_url": "http://www.tgcom24.mediaset.it/rss/salute.xml",
+        "categorie": "Salute",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "TGCOM24",
+        "rss_url": "http://www.tgcom24.mediaset.it/rss/cultura.xml",
+        "categorie": "Cultura",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "Adnkronos",
+        "rss_url": "https://www.adnkronos.com/RSS_PrimaPagina.xml",
+        "categorie": "Prima pagina",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "Adnkronos",
+        "rss_url": "https://www.adnkronos.com/RSS_Ultimora.xml",
+        "categorie": "Ultim'ora",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "Adnkronos",
+        "rss_url": "https://www.adnkronos.com/RSS_Politica.xml",
+        "categorie": "Politica",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "Adnkronos",
+        "rss_url": "https://www.adnkronos.com/RSS_Esteri.xml",
+        "categorie": "Esteri",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "Adnkronos",
+        "rss_url": "https://www.adnkronos.com/RSS_Cronaca.xml",
+        "categorie": "Cronaca",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "Adnkronos",
+        "rss_url": "https://www.adnkronos.com/RSS_Economia.xml",
+        "categorie": "Economia",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "Adnkronos",
+        "rss_url": "https://www.adnkronos.com/RSS_Finanza.xml",
+        "categorie": "Finanza",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "Adnkronos",
+        "rss_url": "https://www.adnkronos.com/RSS_CyberNews.xml",
+        "categorie": "Tecnologia",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "Adnkronos",
+        "rss_url": "https://www.adnkronos.com/RSS_Spettacolo.xml",
+        "categorie": "Spettacoli",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "Adnkronos",
+        "rss_url": "https://www.adnkronos.com/RSS_Cultura.xml",
+        "categorie": "Cultura",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "Adnkronos",
+        "rss_url": "https://www.adnkronos.com/RSS_Sport.xml",
+        "categorie": "Sport",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "Adnkronos",
+        "rss_url": "https://www.adnkronos.com/RSS_Sostenibilita.xml",
+        "categorie": "Sostenibilità",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "Adnkronos",
+        "rss_url": "https://www.adnkronos.com/RSS_Salute.xml",
+        "categorie": "Salute",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "Adnkronos",
+        "rss_url": "https://www.adnkronos.com/RSS_Labitalia.xml",
+        "categorie": "Lavoro",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "Adnkronos",
+        "rss_url": "https://www.adnkronos.com/RSS_Immediapress.xml",
+        "categorie": "Immediapress",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "La Gazzetta dello Sport",
+        "rss_url": "https://www.gazzetta.it/dynamic-feed/rss/section/last.xml",
+        "categorie": "Sport",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "Corriere dello Sport",
+        "rss_url": "https://www.corrieredellosport.it/rss",
+        "categorie": "Sport",
+        "Langue": "it-it"
+    },
+    {
+        "nom": "Süddeutsche Zeitung",
+        "rss_url": "https://rss.sueddeutsche.de/alles",
+        "categorie": "Alle Artikel",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Süddeutsche Zeitung",
+        "rss_url": "https://www.sueddeutsche.de/news?search=Suchbegriff+eingeben",
+        "categorie": "Individuelle Feeds",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Süddeutsche Zeitung",
+        "rss_url": "https://rss.sueddeutsche.de/rss/Eilmeldungen",
+        "categorie": "Eilmeldungen",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Süddeutsche Zeitung",
+        "rss_url": "https://rss.sueddeutsche.de/rss/Politik",
+        "categorie": "Politik",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Süddeutsche Zeitung",
+        "rss_url": "https://rss.sueddeutsche.de/rss/Wirtschaft",
+        "categorie": "Wirtschaft",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Süddeutsche Zeitung",
+        "rss_url": "https://rss.sueddeutsche.de/rss/Panorama",
+        "categorie": "Panorama",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Süddeutsche Zeitung",
+        "rss_url": "https://rss.sueddeutsche.de/rss/Leben",
+        "categorie": "Gesellschaft",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Süddeutsche Zeitung",
+        "rss_url": "https://rss.sueddeutsche.de/rss/Sport",
+        "categorie": "Sport",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Süddeutsche Zeitung",
+        "rss_url": "https://rss.sueddeutsche.de/rss/Muenchen",
+        "categorie": "München",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Süddeutsche Zeitung",
+        "rss_url": "https://rss.sueddeutsche.de/rss/Bayern",
+        "categorie": "Bayern",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Süddeutsche Zeitung",
+        "rss_url": "https://rss.sueddeutsche.de/rss/Kultur",
+        "categorie": "Kultur",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Süddeutsche Zeitung",
+        "rss_url": "https://rss.sueddeutsche.de/rss/Medien",
+        "categorie": "Medien",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Süddeutsche Zeitung",
+        "rss_url": "https://rss.sueddeutsche.de/rss/Wissen",
+        "categorie": "Wissen",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Süddeutsche Zeitung",
+        "rss_url": "https://rss.sueddeutsche.de/rss/gesundheit",
+        "categorie": "Gesundheit",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Süddeutsche Zeitung",
+        "rss_url": "https://rss.sueddeutsche.de/rss/Karriere",
+        "categorie": "Karriere",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Süddeutsche Zeitung",
+        "rss_url": "https://rss.sueddeutsche.de/rss/bildung",
+        "categorie": "Bildung",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Süddeutsche Zeitung",
+        "rss_url": "https://rss.sueddeutsche.de/rss/Reise",
+        "categorie": "Reise",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Süddeutsche Zeitung",
+        "rss_url": "https://rss.sueddeutsche.de/rss/auto",
+        "categorie": "Auto",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Süddeutsche Zeitung",
+        "rss_url": "https://rss.sueddeutsche.de/rss/stil",
+        "categorie": "Stil",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Süddeutsche Zeitung",
+        "rss_url": "https://sz-magazin.sueddeutsche.de/rssredaktion",
+        "categorie": "SZ Magazin",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Süddeutsche Zeitung",
+        "rss_url": "https://www.jetzt.de/alle_artikel.rss",
+        "categorie": "jetzt.de-de",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Süddeutsche Zeitung",
+        "rss_url": "https://rss.sueddeutsche.de/rss/Muenchen",
+        "categorie": "München (Regional)",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Süddeutsche Zeitung",
+        "rss_url": "https://rss.sueddeutsche.de/Dachau",
+        "categorie": "Dachau (Regional)",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Süddeutsche Zeitung",
+        "rss_url": "https://rss.sueddeutsche.de/Ebersberg",
+        "categorie": "Ebersberg (Regional)",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Süddeutsche Zeitung",
+        "rss_url": "https://rss.sueddeutsche.de/Erding",
+        "categorie": "Erding (Regional)",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Süddeutsche Zeitung",
+        "rss_url": "https://rss.sueddeutsche.de/Freising",
+        "categorie": "Freising (Regional)",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Süddeutsche Zeitung",
+        "rss_url": "https://rss.sueddeutsche.de/fuerstenfeldbruck",
+        "categorie": "Fürstenfeldbruck (Regional)",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Süddeutsche Zeitung",
+        "rss_url": "https://rss.sueddeutsche.de/lkrmuenchen",
+        "categorie": "Lkr. München (Regional)",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Süddeutsche Zeitung",
+        "rss_url": "https://rss.sueddeutsche.de/starnberg",
+        "categorie": "Starnberg (Regional)",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Süddeutsche Zeitung",
+        "rss_url": "https://rss.sueddeutsche.de/wolfratshausen",
+        "categorie": "Tölz-Wolfratshausen (Regional)",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Bild",
+        "rss_url": "http://www.bild.de/rssfeeds/rss3-20745882,feed=alles.bild.html",
+        "categorie": "Alle Artikel",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Bild",
+        "rss_url": "http://www.bild.de/rss-feeds/rss-16725492,feed=home.bild.html",
+        "categorie": "Homepage",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Bild",
+        "rss_url": "http://www.bild.de/rss-feeds/rss-16725492,feed=news.bild.html",
+        "categorie": "News",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Bild",
+        "rss_url": "http://www.bild.de/rss-feeds/rss-16725492,feed=politik.bild.html",
+        "categorie": "Politik",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Bild",
+        "rss_url": "http://www.bild.de/rss-feeds/rss-16725492,feed=unterhaltung.bild.html",
+        "categorie": "Unterhaltung",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Bild",
+        "rss_url": "http://www.bild.de/rss-feeds/rss-16725492,feed=sport.bild.html",
+        "categorie": "Sport",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Bild",
+        "rss_url": "http://www.bild.de/rss-feeds/rss-16725492,feed=lifestyle.bild.html",
+        "categorie": "Lifestyle",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Bild",
+        "rss_url": "http://www.bild.de/rss-feeds/rss-16725492,feed=ratgeber.bild.html",
+        "categorie": "Ratgeber",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Bild",
+        "rss_url": "http://www.bild.de/rss-feeds/rss-16725492,feed=auto.bild.html",
+        "categorie": "Auto",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Bild",
+        "rss_url": "http://www.bild.de/rss-feeds/rss-16725492,feed=digital.bild.html",
+        "categorie": "Digital",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Bild",
+        "rss_url": "http://www.bild.de/rss-feeds/rss-16725492,feed=spiele.bild.html",
+        "categorie": "Spiele",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Bild",
+        "rss_url": "http://www.bild.de/rss-feeds/rss-16725492,feed=berlin.bild.html",
+        "categorie": "Berlin",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Handelsblatt",
+        "rss_url": "https://www.handelsblatt.com/contentexport/feed/schlagzeilen",
+        "categorie": "Economie",
+        "Langue": "de-de"
+    },
+
+
+    {
+        "nom": "T-Online",
+        "rss_url": "https://www.t-online.de/nachrichten/feed.rss",
+        "categorie": "Actualité",
+        "Langue": "de-de"
+    },
+
+    {
+        "nom": "Die Presse",
+        "rss_url": "http://diepresse.com/rss/",
+        "categorie": "Top-News",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Die Presse",
+        "rss_url": "http://diepresse.com/rss/ausland",
+        "categorie": "Ausland",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Die Presse",
+        "rss_url": "http://diepresse.com/rss/innenpolitik",
+        "categorie": "Innenpolitik",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Die Presse",
+        "rss_url": "http://diepresse.com/rss/wirtschaft",
+        "categorie": "Wirtschaft",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Die Presse",
+        "rss_url": "http://diepresse.com/rss/kultur",
+        "categorie": "Kultur",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Die Presse",
+        "rss_url": "http://diepresse.com/rss/panorama",
+        "categorie": "Chronik",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Die Presse",
+        "rss_url": "http://diepresse.com/rss/sport",
+        "categorie": "Sport",
+        "Langue": "de-de"
+    },
+        {
+        "nom": "Neue Zürcher Zeitung",
+        "rss_url": "https://www.nzz.ch//recent.rss",
+        "categorie": "Neueste Artikel",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Neue Zürcher Zeitung",
+        "rss_url": "https://www.nzz.ch//startseite.rss",
+        "categorie": "Topthemen der Startseite",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Neue Zürcher Zeitung",
+        "rss_url": "https://www.nzz.ch//international.rss",
+        "categorie": "International",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Neue Zürcher Zeitung",
+        "rss_url": "https://www.nzz.ch//schweiz.rss",
+        "categorie": "Schweiz",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Neue Zürcher Zeitung",
+        "rss_url": "https://www.nzz.ch//wirtschaft.rss",
+        "categorie": "Wirtschaft",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Neue Zürcher Zeitung",
+        "rss_url": "https://www.nzz.ch//finanzen.rss",
+        "categorie": "Finanznachrichten",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Neue Zürcher Zeitung",
+        "rss_url": "https://www.nzz.ch//feuilleton.rss",
+        "categorie": "Kultur",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Neue Zürcher Zeitung",
+        "rss_url": "https://www.nzz.ch//sport.rss",
+        "categorie": "Sport",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Neue Zürcher Zeitung",
+        "rss_url": "https://www.nzz.ch//zuerich.rss",
+        "categorie": "Zürich",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Neue Zürcher Zeitung",
+        "rss_url": "https://www.nzz.ch//panorama.rss",
+        "categorie": "Panorama",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Neue Zürcher Zeitung",
+        "rss_url": "https://www.nzz.ch//wissenschaft.rss",
+        "categorie": "Wissenschaft",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Neue Zürcher Zeitung",
+        "rss_url": "https://www.nzz.ch//mobilitaet/auto-mobil.rss",
+        "categorie": "Auto",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Neue Zürcher Zeitung",
+        "rss_url": "https://www.nzz.ch/technologie.rss",
+        "categorie": "Technologie",
+        "Langue": "de-de"
+    },
+        {
+        "nom": "Kölner Stadt-Anzeiger",
+        "rss_url": "https://feed.ksta.de/feed/rss/index.rss",
+        "categorie": "Nachrichten",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Kölner Stadt-Anzeiger",
+        "rss_url": "https://feed.ksta.de/feed/rss/wirtschaft/index.rss",
+        "categorie": "Wirtschaft",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Kölner Stadt-Anzeiger",
+        "rss_url": "https://feed.ksta.de/feed/rss/politik/index.rss",
+        "categorie": "Politik",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Kölner Stadt-Anzeiger",
+        "rss_url": "https://feed.ksta.de/feed/rss/panorama/index.rss",
+        "categorie": "Panorama",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Kölner Stadt-Anzeiger",
+        "rss_url": "https://feed.ksta.de/feed/rss/kultur-medien/index.rss",
+        "categorie": "Kultur",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Kölner Stadt-Anzeiger",
+        "rss_url": "https://feed.ksta.de/feed/rss/koeln/index.rss",
+        "categorie": "Köln",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Kölner Stadt-Anzeiger",
+        "rss_url": "https://feed.ksta.de/feed/rss/koeln/koelner-innenstadt/index.rss",
+        "categorie": "Innenstadt",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Kölner Stadt-Anzeiger",
+        "rss_url": "https://feed.ksta.de/feed/rss/koeln/ehrenfeld/index.rss",
+        "categorie": "Ehrenfeld",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Kölner Stadt-Anzeiger",
+        "rss_url": "https://feed.ksta.de/feed/rss/koeln/muelheim/index.rss",
+        "categorie": "Mülheim",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Kölner Stadt-Anzeiger",
+        "rss_url": "https://feed.ksta.de/feed/rss/koeln/lindenthal/index.rss",
+        "categorie": "Lindenthal",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Kölner Stadt-Anzeiger",
+        "rss_url": "https://feed.ksta.de/feed/rss/koeln/nippes/index.rss",
+        "categorie": "Nippes",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Kölner Stadt-Anzeiger",
+        "rss_url": "https://feed.ksta.de/feed/rss/koeln/chorweiler/index.rss",
+        "categorie": "Chorweiler",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Kölner Stadt-Anzeiger",
+        "rss_url": "https://feed.ksta.de/feed/rss/koeln/kalk/index.rss",
+        "categorie": "Kalk",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Kölner Stadt-Anzeiger",
+        "rss_url": "https://feed.ksta.de/feed/rss/koeln/porz/index.rss",
+        "categorie": "Porz",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Kölner Stadt-Anzeiger",
+        "rss_url": "https://feed.ksta.de/feed/rss/koeln/rodenkirchen/index.rss",
+        "categorie": "Rodenkirchen",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Kölner Stadt-Anzeiger",
+        "rss_url": "https://feed.ksta.de/feed/rss/region/index.rss",
+        "categorie": "Region",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Kölner Stadt-Anzeiger",
+        "rss_url": "https://feed.ksta.de/feed/rss/sport/index.rss",
+        "categorie": "Sport",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Kölner Stadt-Anzeiger",
+        "rss_url": "https://feed.ksta.de/feed/rss/sport/1-fc-koeln/index.rss",
+        "categorie": "1. FC Köln",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Kölner Stadt-Anzeiger",
+        "rss_url": "https://feed.ksta.de/feed/rss/sport/bayer-04-leverkusen/index.rss",
+        "categorie": "Bayer 04 Leverkusen",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Kölner Stadt-Anzeiger",
+        "rss_url": "https://feed.ksta.de/feed/rss/ratgeber/index.rss",
+        "categorie": "Ratgeber",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Kölner Stadt-Anzeiger",
+        "rss_url": "https://feed.ksta.de/feed/rss/ratgeber/gesundheit/index.rss",
+        "categorie": "Gesundheit",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Kölner Stadt-Anzeiger",
+        "rss_url": "https://feed.ksta.de/feed/rss/ratgeber/verbraucher/index.rss",
+        "categorie": "Verbraucher",
+        "Langue": "de-de"
+    },
+    {
+        "nom": "Kölner Stadt-Anzeiger",
+        "rss_url": "https://feed.ksta.de/feed/rss/ratgeber/familie/index.rss",
+        "categorie": "Familie",
+        "Langue": "de-de"
+    }
+]

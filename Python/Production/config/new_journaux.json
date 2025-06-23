@@ -1,0 +1,426 @@
+[
+    {
+        "nom": "Reuters US",
+        "rss_url": "https://www.reutersagency.com/feed/?taxonomy=best-regions&post_type=best",
+        "categorie": "Regions",
+        "Langue": "United States"
+    },
+    {
+        "nom": "Reuters US",
+        "rss_url": "https://www.reutersagency.com/feed/?taxonomy=best-customer-impacts&post_type=best",
+        "categorie": "Customer Impacts",
+        "Langue": "United States"
+    },
+    {
+        "nom": "Reuters US",
+        "rss_url": "https://www.reutersagency.com/feed/?taxonomy=best-sectors&post_type=best",
+        "categorie": "Sectors",
+        "Langue": "United States"
+    },
+    {
+        "nom": "Reuters US",
+        "rss_url": "https://www.reutersagency.com/feed/?taxonomy=best-topics&post_type=best",
+        "categorie": "Topics",
+        "Langue": "United States"
+    },
+    {
+        "nom": "Reuters US",
+        "rss_url": "https://www.reutersagency.com/feed/?best-topics=business-finance&post_type=best",
+        "categorie": "Business & Finance",
+        "Langue": "United States"
+    },
+    {
+        "nom": "Reuters US",
+        "rss_url": "https://www.reutersagency.com/feed/?best-topics=sports&post_type=best",
+        "categorie": "Sports",
+        "Langue": "United States"
+    },
+    {
+        "nom": "Reuters US",
+        "rss_url": "https://www.reutersagency.com/feed/?best-topics=health&post_type=best",
+        "categorie": "Health",
+        "Langue": "United States"
+    },
+    {
+        "nom": "Reuters US",
+        "rss_url": "https://www.reutersagency.com/feed/?best-topics=tech&post_type=best",
+        "categorie": "Technology",
+        "Langue": "United States"
+    },
+    {
+        "nom": "Reuters US",
+        "rss_url": "https://www.reutersagency.com/feed/?best-topics=environment&post_type=best",
+        "categorie": "Environment",
+        "Langue": "United States"
+    },
+    {
+        "nom": "Reuters US",
+        "rss_url": "https://www.reutersagency.com/feed/?best-topics=political-general&post_type=best",
+        "categorie": "Politics",
+        "Langue": "United States"
+    },
+    {
+        "nom": "Reuters US",
+        "rss_url": "https://www.reutersagency.com/feed/?best-topics=deals&post_type=best",
+        "categorie": "Deals",
+        "Langue": "United States"
+    },
+    {
+        "nom": "Reuters US",
+        "rss_url": "https://www.reutersagency.com/feed/?best-topics=journalist-spotlight&post_type=best",
+        "categorie": "Journalism",
+        "Langue": "United States"
+    },
+    {
+        "nom": "Reuters US",
+        "rss_url": "https://www.reutersagency.com/feed/?best-topics=human-interest&post_type=best",
+        "categorie": "Human Interest",
+        "Langue": "United States"
+    },
+    {
+        "nom": "Reuters US",
+        "rss_url": "https://www.reutersagency.com/feed/?best-topics=lifestyle-entertainment&post_type=best",
+        "categorie": "Lifestyle & Entertainment",
+        "Langue": "United States"
+    },
+    {
+        "nom": "The Independent",
+        "rss_url": "https://www.independent.co.uk/news/education/rss",
+        "categorie": "Education",
+        "Langue": "United Kingdom"
+    },
+    {
+        "nom": "The Independent",
+        "rss_url": "https://www.independent.co.uk/news/media/rss",
+        "categorie": "Media",
+        "Langue": "United Kingdom"
+    },
+    {
+        "nom": "The Independent",
+        "rss_url": "https://www.independent.co.uk/news/science/rss",
+        "categorie": "Science",
+        "Langue": "United Kingdom"
+    },
+    {
+        "nom": "The Independent",
+        "rss_url": "https://www.independent.co.uk/news/business/rss",
+        "categorie": "Business",
+        "Langue": "United Kingdom"
+    },
+    {
+        "nom": "The Independent",
+        "rss_url": "https://www.independent.co.uk/news/world/rss",
+        "categorie": "World",
+        "Langue": "United Kingdom"
+    },
+    {
+        "nom": "The Independent",
+        "rss_url": "https://www.independent.co.uk/news/uk/rss",
+        "categorie": "UK",
+        "Langue": "United Kingdom"
+    },
+    {
+        "nom": "The Independent",
+        "rss_url": "https://www.independent.co.uk/news/rss",
+        "categorie": "News",
+        "Langue": "United Kingdom"
+    },
+    {
+        "nom": "The Independent",
+        "rss_url": "https://www.independent.co.uk/environment/rss",
+        "categorie": "Environment",
+        "Langue": "United Kingdom"
+    },
+    {
+        "nom": "The Independent",
+        "rss_url": "https://www.independent.co.uk/sport/rss",
+        "categorie": "Sport",
+        "Langue": "United Kingdom"
+    },
+    {
+        "nom": "Irish Examiner",
+        "rss_url": "https://www.irishexaminer.com/rss/ireland-news.xml",
+        "categorie": "News",
+        "Langue": "Ireland"
+    },
+    {
+        "nom": "Irish Examiner",
+        "rss_url": "https://www.irishexaminer.com/rss/business-news.xml",
+        "categorie": "Business",
+        "Langue": "Ireland"
+    },
+    {
+        "nom": "Irish Examiner",
+        "rss_url": "https://www.irishexaminer.com/rss/sport-news.xml",
+        "categorie": "Sport",
+        "Langue": "Ireland"
+    },
+    {
+        "nom": "Irish Examiner",
+        "rss_url": "https://www.irishexaminer.com/rss/opinion-news.xml",
+        "categorie": "Opinion",
+        "Langue": "Ireland"
+    },
+    {
+        "nom": "Irish Examiner",
+        "rss_url": "https://www.irishexaminer.com/rss/world-news.xml",
+        "categorie": "World",
+        "Langue": "Ireland"
+    },
+    {
+        "nom": "Irish Examiner",
+        "rss_url": "https://www.irishexaminer.com/rss/lifestyle-news.xml",
+        "categorie": "Lifestyle",
+        "Langue": "Ireland"
+    },
+    {
+        "nom": "RP Online",
+        "rss_url": "https://rp-online.de/feed.rss",
+        "categorie": "Top-News",
+        "Langue": "Deutsch"
+    },
+    {
+        "nom": "RP Online",
+        "rss_url": "https://rp-online.de/politik/feed.rss",
+        "categorie": "Politik",
+        "Langue": "Deutsch"
+    },
+    {
+        "nom": "RP Online",
+        "rss_url": "https://rp-online.de/wirtschaft/feed.rss",
+        "categorie": "Wirtschaft",
+        "Langue": "Deutsch"
+    },
+    {
+        "nom": "RP Online",
+        "rss_url": "https://rp-online.de/panorama/feed.rss",
+        "categorie": "Panorama",
+        "Langue": "Deutsch"
+    },
+    {
+        "nom": "RP Online",
+        "rss_url": "https://rp-online.de/sport/feed.rss",
+        "categorie": "Sport",
+        "Langue": "Deutsch"
+    },
+    {
+        "nom": "RP Online",
+        "rss_url": "https://rp-online.de/sport/fussball/feed.rss",
+        "categorie": "Fußball",
+        "Langue": "Deutsch"
+    },
+    {
+        "nom": "RP Online",
+        "rss_url": "https://rp-online.de/sport/fussball/bundesliga/feed.rss",
+        "categorie": "Fußball Bundesliga",
+        "Langue": "Deutsch"
+    },
+    {
+        "nom": "RP Online",
+        "rss_url": "https://rp-online.de/sport/formel1/feed.rss",
+        "categorie": "Formel 1",
+        "Langue": "Deutsch"
+    },
+    {
+        "nom": "RP Online",
+        "rss_url": "https://rp-online.de/sport/us-sport/feed.rss",
+        "categorie": "US-Sport",
+        "Langue": "Deutsch"
+    },
+    {
+        "nom": "RP Online",
+        "rss_url": "https://rp-online.de/sport/boxen/feed.rss",
+        "categorie": "Boxen",
+        "Langue": "Deutsch"
+    },
+    {
+        "nom": "RP Online",
+        "rss_url": "https://rp-online.de/sport/eishockey/feed.rss",
+        "categorie": "Eishockey",
+        "Langue": "Deutsch"
+    },
+    {
+        "nom": "RP Online",
+        "rss_url": "https://rp-online.de/sport/basketball/feed.rss",
+        "categorie": "Basketball",
+        "Langue": "Deutsch"
+    },
+    {
+        "nom": "RP Online",
+        "rss_url": "https://rp-online.de/sport/handball/feed.rss",
+        "categorie": "Handball",
+        "Langue": "Deutsch"
+    },
+    {
+        "nom": "RP Online",
+        "rss_url": "https://rp-online.de/sport/motorsport/feed.rss",
+        "categorie": "Motorsport",
+        "Langue": "Deutsch"
+    },
+    {
+        "nom": "RP Online",
+        "rss_url": "https://rp-online.de/sport/tennis/feed.rss",
+        "categorie": "Tennis",
+        "Langue": "Deutsch"
+    },
+    {
+        "nom": "RP Online",
+        "rss_url": "https://rp-online.de/sport/radsport/feed.rss",
+        "categorie": "Radsport",
+        "Langue": "Deutsch"
+    },
+    {
+        "nom": "RP Online",
+        "rss_url": "https://rp-online.de/kultur/feed.rss",
+        "categorie": "Kultur",
+        "Langue": "Deutsch"
+    },
+    {
+        "nom": "RP Online",
+        "rss_url": "https://rp-online.de/panorama/feed.rss",
+        "categorie": "Gesellschaft",
+        "Langue": "Deutsch"
+    },
+    {
+        "nom": "RP Online",
+        "rss_url": "https://rp-online.de/panorama/wissen/feed.rss",
+        "categorie": "Wissenschaft",
+        "Langue": "Deutsch"
+    },
+    {
+        "nom": "RP Online",
+        "rss_url": "https://rp-online.de/leben/gesundheit/feed.rss",
+        "categorie": "Gesundheit",
+        "Langue": "Deutsch"
+    },
+    {
+        "nom": "RP Online",
+        "rss_url": "https://rp-online.de/digitales/feed.rss",
+        "categorie": "Digitale Welt",
+        "Langue": "Deutsch"
+    },
+    {
+        "nom": "RP Online",
+        "rss_url": "https://rp-online.de/leben/auto/feed.rss",
+        "categorie": "Auto & Mobil",
+        "Langue": "Deutsch"
+    },
+    {
+        "nom": "RP Online",
+        "rss_url": "https://rp-online.de/leben/reisen/feed.rss",
+        "categorie": "Reise & Welt",
+        "Langue": "Deutsch"
+    },
+
+
+
+    {
+        "nom": "Le Soir",
+        "rss_url": "https://www.lesoir.be/rss.xml",
+        "categorie": "Actualité",
+        "Langue": "Belgium"
+    },
+    {
+        "nom": "Le Vif",
+        "rss_url": "https://www.levif.be/rss",
+        "categorie": "Actualité",
+        "Langue": "Belgium"
+    },
+    {
+        "nom": "De Standaard",
+        "rss_url": "https://www.standaard.be/rss",
+        "categorie": "Actualité",
+        "Langue": "Belgium"
+    },
+    {
+        "nom": "Het Nieuwsblad",
+        "rss_url": "https://www.nieuwsblad.be/rss.xml",
+        "categorie": "Actualité",
+        "Langue": "Belgium"
+    },
+    {
+        "nom": "La Dernière Heure",
+        "rss_url": "https://www.dhnet.be/rss.xml",
+        "categorie": "Actualité",
+        "Langue": "Belgium"
+    },
+    {
+        "nom": "Le Point",
+        "rss_url": "https://www.lepoint.be/rss",
+        "categorie": "Actualité",
+        "Langue": "Belgium"
+    },
+    {
+        "nom": "L'Echo",
+        "rss_url": "https://www.lecho.be/rss.xml",
+        "categorie": "Economie",
+        "Langue": "Belgium"
+    },
+    {
+        "nom": "RTBF",
+        "rss_url": "https://www.rtbf.be/rss",
+        "categorie": "Actualité",
+        "Langue": "Belgium"
+    },
+    {
+        "nom": "Sudinfo",
+        "rss_url": "https://www.sudinfo.be/rss",
+        "categorie": "Actualité",
+        "Langue": "Belgium"
+    },
+    {
+        "nom": "La Capitale",
+        "rss_url": "https://www.lacapitale.be/rss.xml",
+        "categorie": "Actualité",
+        "Langue": "Belgium"
+    },
+    {
+        "nom": "Nieuwsblad",
+        "rss_url": "https://www.nieuwsblad.be/rss",
+        "categorie": "Actualité",
+        "Langue": "Belgium"
+    },
+    {
+        "nom": "VTM Nieuws",
+        "rss_url": "https://www.vtm.be/rss",
+        "categorie": "Actualité",
+        "Langue": "Belgium"
+    },
+    {
+        "nom": "Flandre Info",
+        "rss_url": "https://www.flandreinfo.be/rss",
+        "categorie": "Actualité",
+        "Langue": "Belgium"
+    },
+    {
+        "nom": "Het Laatste Nieuws",
+        "rss_url": "https://www.hln.be/rss",
+        "categorie": "Actualité",
+        "Langue": "Belgium"
+    },
+    {
+        "nom": "De Morgen",
+        "rss_url": "https://www.demorgen.be/rss",
+        "categorie": "Actualité",
+        "Langue": "Belgium"
+    },
+    {
+        "nom": "Gazet van Antwerpen",
+        "rss_url": "https://www.gva.be/rss",
+        "categorie": "Actualité",
+        "Langue": "Belgium"
+    },
+    {
+        "nom": "Het Belang van Limburg",
+        "rss_url": "https://www.hbvl.be/rss",
+        "categorie": "Actualité",
+        "Langue": "Belgium"
+    },
+    {
+        "nom": "Brussels Times",
+        "rss_url": "https://www.brusselstimes.com/rss",
+        "categorie": "Actualité",
+        "Langue": "Belgium"
+    }
+]
+

@@ -1,0 +1,52 @@
+# Development dependencies
+-r requirements.txt
+
+# Testing
+pytest>=7.0.0
+pytest-cov>=3.0.0
+pytest-mock>=3.6.1
+pytest-asyncio>=0.18.0
+coverage>=6.2
+hypothesis>=6.75.3
+pytest-benchmark>=4.0.0  # For performance testing
+
+# Type checking
+mypy>=1.0.0
+types-requests>=2.28.0
+types-PyYAML>=6.0.0
+types-python-dateutil>=2.8.0
+types-sqlalchemy>=1.4.0
+types-beautifulsoup4>=4.9.0
+
+# Code quality
+black>=22.3.0
+isort>=5.10.0
+flake8>=4.0.0
+flake8-docstrings>=1.6.0
+flake8-bugbear>=22.1.11
+flake8-bandit>=4.0.0  # Security checks
+flake8-pytest-style>=1.6.0  # Test style checking
+pylint>=2.12.2
+interrogate>=1.5.0
+safety>=2.3.0
+bandit>=1.7.0  # Security linting
+
+# Documentation
+sphinx>=4.4.0
+sphinx-rtd-theme>=1.0.0
+sphinx-autodoc-typehints>=1.12.0
+sphinx-autoapi>=2.0.0  # API documentation
+spectacular[flask]>=0.9.0
+
+# Monitoring & Debugging
+sentry-sdk>=1.28.1
+python-json-logger>=2.0.7
+werkzeug>=2.0.0  # For Flask debugging
+
+# Development tools
+uvicorn>=0.23.0
+watchdog>=3.0.0
+faker>=8.0.0  # For generating test data
+
+# Pre-commit hooks
+pre-commit>=2.17.0

@@ -1,0 +1,96 @@
+import mysql.connector
+from datetime import datetime, timedelta
+
+# Configuration de la connexion à la base de données
+db_config = {
+    'user': 'uwbfeavehhqay',
+    'password': 'enzo789luigi',
+    'host': '34.163.168.175',
+    'database': 'dbyndtnvnujv7w'
+}
+
+try:
+    # Connexion à la base de données
+    conn = mysql.connector.connect(**db_config)
+    cursor = conn.cursor()
+
+    # Calcul de la date pour les 24 dernières heures
+    now = datetime.now()
+    yesterday = now - timedelta(days=1)
+
+    # Requête pour trouver les nouveaux utilisateurs créés dans les dernières 24h
+    query_new_anonymous_users = """
+        SELECT COUNT(*) FROM anonymous_users
+        WHERE created_at >= %s;
+    """
+
+    query_new_users = """
+        SELECT COUNT(*) FROM users
+        WHERE created_at >= %s;
+    """
+
+    # Requête pour calculer le nombre total d'articles vus et la moyenne par utilisateur dans les dernières 24h
+    query_article_click = """
+        SELECT COUNT(*) as total_click, 
+               COUNT(DISTINCT user_id) as unique_users,
+               COUNT(*) / COUNT(DISTINCT user_id) as avg_views_per_user,
+               AVG(time_spent) as avg_time_spent
+        FROM article_views
+        WHERE viewed_at >= %s AND type='click';
+    """
+
+    query_article_views = """
+        SELECT COUNT(*) as total_views, 
+               COUNT(*) / COUNT(DISTINCT user_id) as avg_views_per_user,
+               AVG(time_spent) as avg_time_spent
+        FROM article_views
+        WHERE viewed_at >= %s AND type='View';
+    """
+
+    query_active_users = """
+        SELECT COUNT(DISTINCT user_id) as unique_users
+        FROM article_views
+        WHERE viewed_at >= %s;
+    """
+
+    # Exécution des requêtes
+    cursor.execute(query_new_anonymous_users, (yesterday,))
+    new_anonymous_users = cursor.fetchone()[0]
+
+    cursor.execute(query_new_users, (yesterday,))
+    new_users = cursor.fetchone()[0]
+
+    cursor.execute(query_article_views, (yesterday,))
+    article_views_data = cursor.fetchone()
+    total_views = article_views_data[0]
+    avg_views_per_user = article_views_data[1]
+    avg_time_spent_views = article_views_data[2]
+
+    cursor.execute(query_article_click, (yesterday,))
+    article_click_data = cursor.fetchone()
+    total_click = article_click_data[0]
+    avg_click_per_user = article_click_data[1]
+    avg_time_spent_click = article_click_data[2]
+
+    cursor.execute(query_active_users, (yesterday,))
+    active_users = cursor.fetchone()[0]
+
+    # Affichage des résultats
+    print(f"Nouveaux utilisateurs anonymes (24h): {new_anonymous_users}")
+    print(f"Nouveaux utilisateurs enregistrés (24h): {new_users}")
+    print(f"Nombre total d'articles vus (24h): {total_views}")
+    print(f"Nombre total de clics d'articles (24h): {total_click}")
+    print(f"Nombre d'utilisateurs actifs (24h): {active_users}")
+    print(f"Moyenne d'articles vus par utilisateur (24h): {avg_views_per_user}")
+    print(f"Moyenne d'articles click par utilisateur (24h): {avg_click_per_user}")
+    print(f"Temps moyen passé sur un article vu (24h): {avg_time_spent_views} secondes")
+    print(f"Temps moyen passé sur un article cliqué (24h): {avg_time_spent_click} secondes")
+
+except mysql.connector.Error as err:
+    print(f"Erreur: {err}")
+finally:
+    # Fermeture de la connexion
+    if cursor:
+        cursor.close()
+    if conn:
+        conn.close()

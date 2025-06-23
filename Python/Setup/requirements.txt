@@ -1,0 +1,8 @@
+datetime
+mysql-connector-python
+numpy
+lxml_html_clean
+beautifulsoup4
+certifi
+datetime
+feedparser

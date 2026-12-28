@@ -82,7 +82,7 @@ Les clés non préfixées `VITE_` peuvent être stockées comme variables serveu
 
 ## 4. Activer votre compte administrateur
 
-Dans Supabase Auth, créer ou inviter le compte qui administrera le site. Configurer le SMTP, la Site URL Vercel et l’URL de redirection exacte `https://VOTRE-DOMAINE/admin`. La connexion ne crée pas automatiquement de compte.
+Dans Supabase Auth, créer un compte Email/Password pour l’administrateur, avec une adresse confirmée et un mot de passe. Si le compte utilisait uniquement les liens de connexion, lui définir un mot de passe avec un outil administrateur Supabase avant de se connecter. La page `/admin` utilise `signInWithPassword` et ne crée pas automatiquement de compte. Aucun e-mail de connexion n’est envoyé ; le SMTP n’est pas requis pour cette connexion.
 
 Copier l’UUID du compte depuis Supabase Auth puis exécuter dans le SQL editor :
 
@@ -91,7 +91,7 @@ insert into editorial.admin_users(user_id)
 values ('UUID_DU_COMPTE_SUPABASE');
 ```
 
-Cette opération est réservée au propriétaire du backend. Le frontend ne peut pas attribuer ce droit. Un utilisateur simplement connecté doit recevoir un refus d’accès. Une fois autorisé, ouvrir `/admin`, demander le lien de connexion et déposer un fichier selon `admin-imports.md`.
+Cette opération est réservée au propriétaire du backend. Le frontend ne peut pas attribuer ce droit. Un utilisateur simplement connecté doit recevoir un refus d’accès. Une fois autorisé, ouvrir `/admin`, saisir l’adresse e-mail et le mot de passe puis déposer un fichier selon `admin-imports.md`.
 
 ## 5. Activer les traitements de fond
 
@@ -101,10 +101,16 @@ Le dépôt d’un fichier le met en file. Sans invocation du worker, il reste en
 
 ## 6. Vérifier avant une ouverture publique
 
-- Tester la connexion par e-mail, le refus d’un compte non admin et un dépôt réel dans le bucket privé.
+- Tester la connexion par e-mail et mot de passe, le refus d’un compte non admin et un dépôt réel dans le bucket privé.
 - Vérifier qu’un fichier conforme est importé, qu’un format inconnu affiche un motif et qu’une correction retire la publication dépendante.
 - Faire un appel réel à Anthropic avec votre modèle disponible et contrôler le budget.
 - Vérifier les données officielles, les effectifs historiques, les références précises et les reprises de dépêches avant d’activer des flux publics.
 - Régler la conservation des archives, objets abandonnés et journaux, les sauvegardes et la supervision.
 
 Les tests locaux utilisent PostgreSQL réel, des données synthétiques et des appels réseau simulés pour l’admin et Anthropic. Ils ne constituent pas une validation des services hébergés. L’extraction exhaustive des formats officiels, l’attribution des reprises et la gestion complète des contradictions restent des limites documentées dans `architecture.md`.
+
+## Accès à l’API admin en production
+
+Le navigateur utilise `/api/admin` sur le même domaine Vercel. Cette fonction relaie uniquement les commandes validées, le jeton de session et la clé publique vers la fonction Supabase `admin`. Elle ne transmet pas l’en-tête Origin du navigateur : les restrictions CORS d’un appel direct ne bloquent donc pas la production. La fonction Supabase continue de vérifier la session et le droit admin. Aucune clé service role n’est nécessaire au relais Vercel.
+
+La fonction Supabase doit toujours être déployée. Un message « fonction admin non déployée » signifie qu’il faut exécuter `supabase functions deploy admin --project-ref VOTRE_PROJECT_REF` depuis une CLI Supabase connectée. En développement Vite, les appels restent directs et l’origine locale doit être autorisée. En production, vérifier que le déploiement Vercel contient la fonction `/api/admin` et les deux variables publiques Supabase. Copier des variables dans Vercel ne déploie pas les fonctions Supabase.

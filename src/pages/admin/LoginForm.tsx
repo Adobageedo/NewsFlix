@@ -2,65 +2,86 @@ import { useState, type FormEvent } from "react";
 import type { BrowserBackend } from "../../lib/backend";
 import { Button } from "../../components/ui/Button";
 import { Notice } from "../../components/ui/Notice";
-type LoginState = { status: "idle" | "sending" | "sent" | "error" };
-async function sendLoginLink({
+type LoginState =
+  { status: "idle" | "signingIn" } | { status: "error"; message: string };
+async function signInWithPassword({
   backend,
   email,
-  redirectTo,
+  password,
 }: {
   backend: BrowserBackend;
   email: string;
-  redirectTo: string;
+  password: string;
 }) {
-  const { error } = await backend.client.auth.signInWithOtp({
+  const { error } = await backend.client.auth.signInWithPassword({
     email,
-    options: { shouldCreateUser: false, emailRedirectTo: redirectTo },
+    password,
   });
-  return !error;
+  if (!error) return null;
+  if (error.status === 400 || error.status === 401)
+    return "Adresse e-mail ou mot de passe incorrect.";
+  if (error.status === 429)
+    return "Trop de tentatives de connexion. Réessayez dans quelques minutes.";
+  return "Le service de connexion est indisponible. Réessayez ultérieurement.";
 }
-/** A passwordless sign-in limited to existing Supabase accounts. */
+/** An email/password sign-in using an existing Supabase account. */
 export function LoginForm({ backend }: { backend: BrowserBackend }) {
   const [state, setState] = useState<LoginState>({ status: "idle" });
   return (
     <section className="admin-panel">
       <h2>Se connecter</h2>
-      <p>Utilisez l’adresse du compte autorisé à administrer Prisme.</p>
+      <p>
+        Utilisez l’adresse e-mail et le mot de passe du compte autorisé à
+        administrer Prisme.
+      </p>
       <form
         onSubmit={async (event: FormEvent<HTMLFormElement>) => {
           event.preventDefault();
-          const email = new FormData(event.currentTarget).get("email");
-          if (typeof email !== "string") return;
-          setState({ status: "sending" });
-          const hasSent = await sendLoginLink({
+          const form = event.currentTarget;
+          const data = new FormData(form);
+          const email = data.get("email");
+          const password = data.get("password");
+          if (typeof email !== "string" || typeof password !== "string") return;
+          setState({ status: "signingIn" });
+          const message = await signInWithPassword({
             backend,
-            email,
-            redirectTo: window.location.origin + "/admin",
-          }).catch(() => false);
-          setState({ status: hasSent ? "sent" : "error" });
+            email: email.trim(),
+            password,
+          }).catch(
+            () =>
+              "Le service de connexion est indisponible. Réessayez ultérieurement.",
+          );
+          if (message) {
+            setState({ status: "error", message });
+            return;
+          }
+          form.reset();
+          setState({ status: "idle" });
         }}
       >
         <label>
           Adresse e-mail
-          <input name="email" type="email" autoComplete="email" required />
+          <input name="email" type="email" autoComplete="username" required />
+        </label>
+        <label>
+          Mot de passe
+          <input
+            name="password"
+            type="password"
+            autoComplete="current-password"
+            required
+          />
         </label>
         <Button
           type="submit"
           variant="solid"
-          disabled={state.status === "sending"}
+          disabled={state.status === "signingIn"}
         >
-          Recevoir un lien de connexion
+          {state.status === "signingIn" ? "Connexion…" : "Se connecter"}
         </Button>
       </form>
-      {state.status === "sent" && (
-        <Notice variant="success">
-          Si ce compte est autorisé, un lien de connexion vous sera envoyé.
-        </Notice>
-      )}
       {state.status === "error" && (
-        <Notice variant="error">
-          Connexion indisponible. Vérifiez la configuration Supabase Auth et
-          réessayez.
-        </Notice>
+        <Notice variant="error">{state.message}</Notice>
       )}
     </section>
   );

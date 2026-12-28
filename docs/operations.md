@@ -54,7 +54,7 @@ Fournir le projet Supabase et la configuration serveur dans leurs outils sécuri
 
 ## Espace admin
 
-Suivre `docs/deployment.md` pour créer le premier compte et attribuer son droit via SQL. L’administration est disponible sur `/admin`, avec lien de connexion par e-mail pour les comptes existants. Configurer les URL de redirection et le SMTP dans Supabase Auth. Les formats acceptés et leurs limites sont détaillés dans `docs/admin-imports.md`.
+Suivre `docs/deployment.md` pour créer le premier compte et attribuer son droit via SQL. L’administration est disponible sur `/admin`, avec connexion par e-mail et mot de passe pour les comptes existants. Le compte Supabase doit disposer d’un mot de passe et d’une adresse confirmée. Les formats acceptés et leurs limites sont détaillés dans `docs/admin-imports.md`.
 
 ## Script de production et archives
 

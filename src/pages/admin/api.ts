@@ -28,10 +28,23 @@ export async function requestAdmin({
       kind: "error",
       code: "network",
       message:
-        "Le service admin est indisponible. Réessayez après avoir vérifié votre connexion.",
+        "Impossible de joindre l’API admin. Vérifiez son déploiement et la configuration du domaine autorisé.",
     };
   const raw: unknown = await result.json().catch(() => null);
   const parsed = adminResponseSchema.safeParse(raw);
+  if (!parsed.success && result.status === 404)
+    return {
+      kind: "error",
+      code: "admin_not_deployed",
+      message:
+        "L’API admin n’est pas déployée. Vérifiez les fonctions Supabase et Vercel.",
+    };
+  if (!parsed.success && result.status === 401)
+    return {
+      kind: "error",
+      code: "unauthenticated",
+      message: "La session a expiré. Déconnectez-vous puis reconnectez-vous.",
+    };
   if (!parsed.success)
     return {
       kind: "error",

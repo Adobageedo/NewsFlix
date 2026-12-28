@@ -47,3 +47,5 @@ Les dépôts sont enregistrés avec leur source officielle, auteur déclaré et 
 Anthropic Messages est le fournisseur par défaut. `ANTHROPIC_API_KEY` est prioritaire, avec `AI_API_KEY` comme alias compatible. L’adaptateur conserve une option OpenAI explicite et valide les réponses externes avant usage. Aucun appel IA ne se produit dans le navigateur ou à l’ouverture d’un volet.
 
 Les scripts `npm run check` et le workflow GitHub Actions exécutent les contrôles de typage, lint, format, tests et build. La CI ajoute les tests PostgreSQL ; son exécution distante reste à vérifier lors du prochain push. Les tests navigateur sont lancés localement avec Chromium et des services simulés.
+
+L’admin utilise une connexion e-mail/mot de passe Supabase, sans lien de connexion. En production, une fonction Vercel `/api/admin` sert de relais de même origine vers Supabase ; elle valide la requête et transmet le jeton utilisateur, sans clé privilégiée ni en-tête Origin navigateur. L’autorisation administrative reste vérifiée par Supabase. Les erreurs de fonction non déployée, de session expirée et de backend indisponible sont distinguées.

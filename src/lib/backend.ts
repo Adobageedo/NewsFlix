@@ -3,6 +3,7 @@ import { z } from "zod";
 const publicConfigSchema = z.object({
   url: z.string().url(),
   publicKey: z.string().min(1),
+  adminPath: z.literal("/api/admin").optional(),
 });
 export type BrowserBackend = {
   client: SupabaseClient;
@@ -13,10 +14,10 @@ export type BrowserBackend = {
 export function createBrowserBackend(input: unknown): BrowserBackend | null {
   const parsed = publicConfigSchema.safeParse(input);
   if (!parsed.success) return null;
-  const { url, publicKey } = parsed.data;
+  const { url, publicKey, adminPath } = parsed.data;
   return {
     client: createClient(url, publicKey),
-    adminUrl: `${url.replace(/\/$/, "")}/functions/v1/admin`,
+    adminUrl: adminPath ?? `${url.replace(/\/$/, "")}/functions/v1/admin`,
     publicKey,
   };
 }

@@ -59,7 +59,7 @@ Voir [le guide d’exploitation](docs/operations.md), [les contrôles et les lim
 
 ## Administration
 
-La route `/admin` permet de déposer des sources officielles dans un bucket privé, puis de consulter les imports, erreurs et dossiers en attente. L’accès exige un compte Supabase existant et une autorisation serveur. Les imports utilisent les mêmes contrôles de publication que les collecteurs. L’IA utilise Anthropic côté serveur via `ANTHROPIC_API_KEY` (ou `AI_API_KEY` si la clé est déjà enregistrée sous ce nom).
+La route `/admin` permet de déposer des sources officielles dans un bucket privé, puis de consulter les imports, erreurs et dossiers en attente. L’accès exige un compte Supabase existant avec e-mail/mot de passe et une autorisation serveur. Les imports utilisent les mêmes contrôles de publication que les collecteurs. L’IA utilise Anthropic côté serveur via `ANTHROPIC_API_KEY` (ou `AI_API_KEY` si la clé est déjà enregistrée sous ce nom).
 
 Voir [les étapes de déploiement](docs/deployment.md) et [les formats de fichiers](docs/admin-imports.md). Les conventions fournies sont conservées dans `CODING_STANDARDS.md` et `docs/newable/CLAUDE.reference.md`, avec leur application au projet dans `AGENTS.md`.
 

@@ -10,6 +10,7 @@ const AdminPage = lazy(() =>
 const backend = createBrowserBackend({
   url: import.meta.env.VITE_SUPABASE_URL,
   publicKey: import.meta.env.VITE_SUPABASE_ANON_KEY,
+  adminPath: import.meta.env.PROD ? "/api/admin" : undefined,
 });
 const isReferenceMode =
   import.meta.env.VITE_REFERENCE_MODE === "true" && !import.meta.env.PROD;

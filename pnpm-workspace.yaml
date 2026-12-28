@@ -1,0 +1,2 @@
+# Installs use package-lock.json; pnpm is also supported as a script runner.
+verifyDepsBeforeRun: false

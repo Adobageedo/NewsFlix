@@ -1,0 +1,10 @@
+node_modules
+**/node_modules
+**/dist
+supabase/functions/deno.lock
+package-lock.json
+archives
+CODING_STANDARDS.md
+docs/newable/CLAUDE.reference.md
+test-results
+playwright-report

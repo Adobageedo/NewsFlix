@@ -1,0 +1,159 @@
+:root {
+  font-family: "DM Sans", system-ui, sans-serif;
+  color: #243b38;
+  background: #f6f5f0;
+  font-synthesis: none;
+  font-size: 16px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+button,
+summary,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+summary {
+  cursor: pointer;
+}
+button {
+  font: inherit;
+}
+a:focus-visible,
+summary:focus-visible,
+button:focus-visible {
+  outline: 3px solid #bd593a;
+  outline-offset: 5px;
+}
+.skip {
+  position: absolute;
+  top: -60px;
+  left: 1rem;
+  background: white;
+  padding: 1rem;
+  z-index: 5;
+}
+.skip:focus {
+  top: 0;
+}
+.masthead {
+  max-width: 1180px;
+  margin: auto;
+  padding: 28px 30px;
+  border-bottom: 1px solid #cccfc6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand {
+  font-size: 38px;
+  letter-spacing: -2px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.brand > span:first-child {
+  font-size: 39px;
+  margin-right: 8px;
+  color: #bf684c;
+}
+.brand-dot {
+  color: #bf684c;
+}
+.masthead-note {
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+.about-link {
+  font-size: 12px;
+}
+main {
+  max-width: 800px;
+  margin: auto;
+  padding: 0 28px;
+}
+.hero {
+  padding: 68px 0 45px;
+}
+.eyebrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 10px;
+  letter-spacing: 1.6px;
+  font-weight: 600;
+}
+.hero .eyebrow {
+  color: #687c73;
+}
+.hero h1 {
+  font-family: Newsreader, Georgia, serif;
+  font-weight: 400;
+  font-size: 61px;
+  line-height: 1.06;
+  letter-spacing: -2px;
+  margin: 30px 0 23px;
+}
+.hero h1 em {
+  color: #aa5f45;
+  font-weight: 400;
+}
+.hero > p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #667770;
+}
+.feed-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #b9c3b9;
+  padding: 18px 0;
+}
+.feed-label h2 {
+  font-family: Newsreader, Georgia, serif;
+  font-weight: 400;
+  font-size: 27px;
+  margin: 0;
+}
+.feed-label span {
+  font-size: 10px;
+  color: #708178;
+}
+.about {
+  padding: 44px 0 60px;
+}
+.about h2 {
+  font-family: Newsreader, Georgia, serif;
+  font-size: 36px;
+  font-weight: 400;
+}
+.about p {
+  max-width: 580px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #65776b;
+}
+.site-footer {
+  border-top: 1px solid #ccd3c8;
+  max-width: 1180px;
+  margin: auto;
+  padding: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.site-footer > span:last-child {
+  font-size: 11px;
+  color: #748373;
+}

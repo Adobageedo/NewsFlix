@@ -49,7 +49,7 @@ export async function requestAdmin({
     return {
       kind: "error",
       code: "invalid_response",
-      message: "Le service admin a renvoyé une réponse inattendue.",
+      message: `L’API admin a renvoyé une réponse illisible (HTTP ${result.status}). Vérifiez les journaux du service admin.`,
     };
   return parsed.data;
 }

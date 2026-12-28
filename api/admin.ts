@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { forwardAdminRequest } from "../server/admin/proxy";
+import { forwardAdminRequest } from "../server/admin/proxy.ts";
 /** Bridges the same-origin Vercel endpoint to the authenticated Supabase admin function. */
 export default async function handleAdmin(
   request: IncomingMessage & { body?: unknown },

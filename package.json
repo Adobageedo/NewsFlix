@@ -1,0 +1,53 @@
+{
+  "name": "prisme",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "test:db": "bash tests/database.sh",
+    "test:browser": "playwright test",
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "test:e2e": "tsx tests/e2e.ts",
+    "check:edge": "DENO_DIR=${DENO_DIR:-./node_modules/.cache/deno} DENO_TLS_CA_STORE=system deno check --config supabase/functions/deno.json supabase/functions/worker/index.ts supabase/functions/admin/index.ts",
+    "format": "prettier --write src '*.{ts,js,json,html}' supabase/functions tests scripts README.md docs AGENTS.md package.json tsconfig.json eslint.config.js playwright.config.ts vitest.config.ts vercel.json .github pnpm-workspace.yaml",
+    "lint": "eslint src supabase/functions tests scripts *.ts --max-warnings 0",
+    "test:format": "prettier --check src '*.{ts,js,json,html}' supabase/functions tests scripts README.md docs AGENTS.md package.json tsconfig.json eslint.config.js playwright.config.ts vitest.config.ts vercel.json .github pnpm-workspace.yaml",
+    "check": "npm run typecheck && npm run lint && npm run test:format && npm test && npm run build && npm run check:edge",
+    "deploy": "tsx scripts/deploy/index.ts",
+    "deploy:prod": "tsx scripts/deploy/index.ts prod",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.0",
+    "fast-xml-parser": "^5.3.0",
+    "fflate": "^0.8.2",
+    "zod": "^3.24.0",
+    "zod-to-json-schema": "^3.24.6",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-intl": "^7.1.14"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.51.0",
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.23.1",
+    "deno": "^2.2.12",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^17.15.1",
+    "pg": "^8.23.1",
+    "prettier": "^3.10.3",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.77.0",
+    "vercel": "69.10.0",
+    "vitest": "^2.1.9",
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.14"
+  }
+}

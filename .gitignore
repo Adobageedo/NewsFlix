@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.local
+supabase/.temp/
+supabase/.branches/
+playwright-report/
+test-results/
+*.tsbuildinfo
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+.vercel/

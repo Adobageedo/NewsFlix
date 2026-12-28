@@ -1,161 +1,68 @@
-# NewsFlix 🗞️
+# Prisme
 
-NewsFlix is a modern news aggregation and processing system that provides personalized news recommendations using advanced machine learning techniques.
+Un fil mobile pour relier une question d’actualité, les angles des médias, les arguments attribués et les votes officiels. Le frontend React/Vite se déploie sur Vercel ; PostgreSQL et les traitements serveur résident dans Supabase. Aucun serveur permanent, Qdrant ou moteur de recommandation idéologique n’est nécessaire.
 
-## 🌟 Features
+## Structure
 
-- Real-time news aggregation from multiple sources
-- Personalized article recommendations using ML
-- Vector similarity search for related content
-- Modern, responsive web interface
-- Production-ready infrastructure
-
-## 🏗️ Architecture
-
-The project consists of two main components:
-
-### Backend (Python)
-
-- Flask-based REST API
-- MySQL databases for articles and user views
-- Qdrant vector database for similarity search
-- Celery for asynchronous task processing
-- Comprehensive monitoring and logging
-
-### Frontend (React + TypeScript)
-
-- Modern React with TypeScript
-- Vite for fast development and optimized builds
-- TailwindCSS for styling
-- PWA support for offline capabilities
-- Production-optimized bundle
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Python 3.8+
-- Node.js 20+
-- MySQL 8.0+
-- Docker and Docker Compose
-
-### Backend Setup
-
-```bash
-# Clone the repository
-git clone https://github.com/yourusername/newsflix.git
-cd newsflix/Python/Production
-
-# Create and activate virtual environment
-python -m venv venv
-source venv/bin/activate  # On Windows: .\venv\Scripts\activate
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Set up environment variables
-cp .env.example .env
-# Edit .env with your configurations
-
-# Run migrations and setup database
-make setup-db
-
-# Start the development server
-make run-dev
+```text
+src/          # React et les pages du fil et de l’admin
+public/       # Fichiers statiques publics
+supabase/     # Migrations et fonctions serveur
+scripts/      # Déploiement de production
+archives/     # Ancien code NewsFlix, exclu du build et de Vercel
 ```
 
-### Frontend Setup
+## Développement
 
-```bash
-cd ../../Website
+Node 22+ (validé avec Node 24), npm, Docker pour les tests PostgreSQL.
 
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-
-# Build for production
-npm run build
-```
-
-## 🐳 Docker Deployment
-
-```bash
-# Build and start all services
-docker-compose up -d
-
-# View logs
-docker-compose logs -f
-
-# Stop services
-docker-compose down
-```
-
-## 📊 Monitoring
-
-- Health check endpoint: `/health`
-- Prometheus metrics: `:8000/metrics`
-- Grafana dashboards available
-- Sentry integration for error tracking
-- Structured JSON logging
-
-## 🧪 Testing
-
-### Backend
-```bash
-# Run tests
-make test
-
-# Run with coverage
-make test-coverage
-```
-
-### Frontend
-```bash
-# Run tests
+```sh
+npm ci --cache /workspace/.npm
 npm test
-
-# Run with coverage
-npm run test:coverage
+npm run typecheck
+npm run lint
+npm run test:format
+npm run build
+npm run test:db
+npm run test:e2e
+npm run test:browser
+npm run check:edge
+npm run dev
 ```
 
-## 📝 API Documentation
+Les tests navigateur utilisent Chromium dans `/usr/bin/chromium` ; adapter `playwright.config.ts` à une autre machine. Les tests DB créent **uniquement** la base jetable `prisme_test` du conteneur local `prisme-db` ; ne jamais les pointer sur un projet distant. `test:e2e` utilise de vraies transactions PostgreSQL et un modèle déterministe de test, pas un fournisseur IA réel.
 
-API documentation is available at `/docs` when running the development server.
+Sans connexion Supabase, le fil affiche explicitement son état de configuration. Il ne bascule jamais sur des données de démonstration après une erreur.
 
-## 🔒 Security
+```sh
+# Mode visuel de développement uniquement, désactivé dans les builds de production :
+VITE_REFERENCE_MODE=true npm run dev
+```
 
-- Rate limiting on all endpoints
-- CORS configuration
-- Security headers
-- Input validation
-- SQL injection protection
-- XSS prevention
+Les quatre dossiers historiques de ce mode proviennent du cahier des charges : ils sont marqués **non vérifiés**, sans résumés, arguments ou appartenances inventés. Ils ne sont jamais insérés dans la base publique.
 
-## 📈 Performance
+## Déploiement local vers Vercel
 
-- Optimized database queries
-- Caching strategies
-- Lazy loading
-- Code splitting
-- Asset optimization
-- Gzip compression
+```sh
+npm ci
+pnpm run deploy prod
+# ou : pnpm deploy:prod
+```
 
-## 🤝 Contributing
+Le script propose la connexion et le choix du projet si nécessaire, ajoute les variables dotenv locales absentes de la production Vercel, puis déploie. Les valeurs existantes sont conservées et les secrets ne sont pas affichés. `pnpm run deploy prod --dry-run` affiche uniquement les noms à ajouter.
 
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduct and the process for submitting pull requests.
+Le mot `run` est nécessaire dans la première commande : `pnpm deploy` est une commande interne de pnpm. La Root Directory du projet Vercel doit être la racine du dépôt.
 
-## 📄 License
+## Configuration et déploiement
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+Voir [le guide d’exploitation](docs/operations.md), [les contrôles et les limites](docs/architecture.md) et `.env.example`. Aucun secret réel ne figure dans ces fichiers. Aucun déploiement Vercel/Supabase n’a été réalisé pendant cette tâche.
 
-## 👥 Authors
+## Administration
 
-- Your Name - Initial work
+La route `/admin` permet de déposer des sources officielles dans un bucket privé, puis de consulter les imports, erreurs et dossiers en attente. L’accès exige un compte Supabase existant et une autorisation serveur. Les imports utilisent les mêmes contrôles de publication que les collecteurs. L’IA utilise Anthropic côté serveur via `ANTHROPIC_API_KEY` (ou `AI_API_KEY` si la clé est déjà enregistrée sous ce nom).
 
-## 🙏 Acknowledgments
+Voir [les étapes de déploiement](docs/deployment.md) et [les formats de fichiers](docs/admin-imports.md). Les conventions fournies sont conservées dans `CODING_STANDARDS.md` et `docs/newable/CLAUDE.reference.md`, avec leur application au projet dans `AGENTS.md`.
 
-- OpenAI for language models
-- Qdrant for vector similarity search
-- All contributors and maintainers
+## Ancien système
+
+`archives/Python/`, `archives/monitoring/` et `archives/Website/Dockerfile` sont des archives de NewsFlix. Ils ne font pas partie du parcours actif. Ne pas lancer leurs services, installer leurs dépendances ou utiliser leurs instructions de déploiement pour Prisme. Les pages React dépendantes des endpoints PHP distants ont été retirées. Les anciens README sont conservés comme historique, sans constituer la documentation actuelle.

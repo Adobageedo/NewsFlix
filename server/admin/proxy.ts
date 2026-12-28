@@ -2,7 +2,7 @@ import { z } from "zod";
 import {
   adminRequestSchema,
   adminResponseSchema,
-} from "../../supabase/functions/admin/schemas";
+} from "../../supabase/functions/admin/schemas.ts";
 const configSchema = z.object({
   url: z
     .string()

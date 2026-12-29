@@ -44,7 +44,11 @@ Les fichiers dotenv de production à la racine sont lus comme pour le script de 
 
 `enable` refait d’abord les vérifications réelles. La configuration des sources, les secrets Vault et les deux tâches cron sont ensuite enregistrés dans une seule transaction. Une erreur annule cette activation, sans conserver une configuration partielle. L’opération peut être répétée : les tâches cron et les sources sont mises à jour sans remettre à zéro leurs points de reprise ni supprimer les autres sources déjà configurées.
 
-Le worker reçoit les premières collectes dans sa file. Il vérifie les sources dues toutes les quinze minutes et traite une tâche par minute. Les scrutins ont une cadence de quinze minutes ; l’archive historique des élus/organes est vérifiée chaque semaine. Les budgets IA et les contrôles de publication existants s’appliquent aux étapes éditoriales suivantes.
+Le worker reçoit les premières collectes dans sa file. Il vérifie les sources dues toutes les quinze minutes et traite une tâche par minute. Les deux archives de l’Assemblée sont actualisées chaque semaine ; un vote peut donc attendre jusqu’à sept jours avant d’être importé. **Fetch** dans `/admin` force une actualisation. Les budgets IA et les contrôles de publication existants s’appliquent aux étapes éditoriales suivantes.
+
+## Flux de presse
+
+`pnpm run sources press` vérifie puis active les flux RSS français issus des archives NewsFlix, ainsi que LCP. La liste est dans `collectors/press.ts`. Un flux illisible est ignoré et signalé. Chaque flux est relevé toutes les deux heures. Un article sans référence officielle est conservé et mis en attente avec son motif, sans occuper le worker.
 
 ## Rattachement des articles aux scrutins
 
@@ -83,4 +87,4 @@ Les en-têtes ETag/Last-Modified permettent une réponse HTTP `304` sans téléc
 
 Le suivi `status` nécessite seulement l’URL et la clé serveur ; il reste consultable lorsque le worker est indisponible ou que son token n’est pas encore configuré.
 
-Le workflow GitHub **Official source audit** vérifie les archives par défaut quotidiennement et pour les PR qui modifient les collecteurs. Il ne contient pas de clé Supabase, n’active aucune source et ne publie rien. Son rapport est conservé sept jours. La santé du projet hébergé, l’exécution effective de cron et la conservation des archives doivent également être surveillées sur le projet Supabase.
+Le workflow GitHub **Official source audit** vérifie les archives par défaut chaque lundi et pour les PR qui modifient les collecteurs. Il ne contient pas de clé Supabase, n’active aucune source et ne publie rien. Son rapport est conservé sept jours. La santé du projet hébergé, l’exécution effective de cron et la conservation des archives doivent également être surveillées sur le projet Supabase.

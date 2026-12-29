@@ -61,7 +61,7 @@ Renseigner les URLs réelles des archives proposées par l’institution, jamais
 
 Les archives sont limitées à 60 Mo compressés, 100 000 entrées, 1 Go déclaré après décompression et 4 Mo par entrée JSON/XML. Chaque nouveau lot interprète au plus vingt enregistrements et décompresse au plus 8 Mo d’entrées. Les anciennes tâches d’import manuel conservent leur interprétation du curseur.
 
-Les en-têtes ETag/Last-Modified permettent une réponse HTTP `304` sans téléchargement répété. Sans ces en-têtes, le hash des octets empêche de réimporter un contenu identique. Une seule collecte en attente ou en cours est autorisée par source. Un échec conserve la dernière version récupérée et son motif ; les reprises restent bornées. Les imports de versions différentes conservent des chemins privés immuables.
+Les en-têtes ETag/Last-Modified permettent une réponse HTTP `304` sans téléchargement répété. Sans ces en-têtes, le hash des octets empêche de réimporter un contenu identique. Une seule collecte en attente ou en cours est autorisée par source ; une archive encore en traitement bloque aussi la collecte suivante pour éviter d’accumuler des versions en retard. Les tâches d’import sont prioritaires sur la préparation éditoriale. Un échec conserve la dernière version récupérée et son motif ; les reprises restent bornées. Les imports de versions différentes conservent des chemins privés immuables.
 
 `/admin` distingue le dernier téléchargement, les imports, les tâches et les dossiers en attente. `pnpm run sources status` affiche aussi les dernières vérifications et erreurs. Pour arrêter une source, désactiver son champ `editorial.feeds.enabled` dans le SQL editor ; la planification du traitement des autres tâches reste utilisable.
 

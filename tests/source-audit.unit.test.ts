@@ -35,7 +35,7 @@ it("validates every page, not just the first file, before enabling a source", as
     "wrong_legislature",
   );
 });
-it("reports source failures without continuing as if all sources passed", async () => {
+it("checks all sources but rejects the overall check when any source fails", async () => {
   const download = vi.fn(async () =>
     zipSync({ "broken.json": strToU8("broken") }),
   );
@@ -49,7 +49,7 @@ it("reports source failures without continuing as if all sources passed", async 
       report: () => {},
     }),
   ).rejects.toThrow();
-  expect(download).toHaveBeenCalledTimes(1);
+  expect(download).toHaveBeenCalledTimes(2);
 });
 it("keeps uninterpreted XML archives distinct from parsed parliamentary records", async () => {
   const bytes = zipSync({

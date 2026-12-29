@@ -15,12 +15,27 @@ const rawGroup = z.object({
   organeRef: z.string(),
   nombreMembresGroupe: count,
   vote: z.object({
-    decompteVoix: z.object({
-      pour: count,
-      contre: count,
-      abstention: count,
-      nonVotant: count,
-    }),
+    decompteVoix: z.union([
+      z.object({
+        pour: count,
+        contre: count,
+        abstention: count,
+        nonVotant: count,
+      }),
+      z
+        .object({
+          pour: count,
+          contre: count,
+          abstentions: count,
+          nonVotants: count,
+        })
+        .transform(({ pour, contre, abstentions, nonVotants }) => ({
+          pour,
+          contre,
+          abstention: abstentions,
+          nonVotant: nonVotants,
+        })),
+    ]),
     decompteNominatif: z
       .object({
         pours: nominalVotes.nullish(),

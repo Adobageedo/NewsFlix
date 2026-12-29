@@ -4,8 +4,8 @@ import {
   readOfficialArchivePage,
   type ArchiveCursor,
 } from "./archivePage.ts";
-import { normalizeActor, normalizeScrutin } from "./official.ts";
-import { OfficialRecordSchema } from "./schemas.ts";
+import { normalizeScrutin } from "./official.ts";
+import { OfficialRecordSchema, RawActorSchema } from "./schemas.ts";
 import type { OfficialSource } from "./sources.ts";
 
 const organSchema = z.object({ uid: z.string(), codeType: z.string().min(1) });
@@ -33,7 +33,7 @@ function auditRecord({
   }
   const record = OfficialRecordSchema.parse(raw);
   if (record.etatCivil !== undefined) {
-    if (!normalizeActor(raw)) throw Error("invalid_actor");
+    RawActorSchema.parse(raw);
     return "actor";
   }
   const organ = organSchema.parse(raw);

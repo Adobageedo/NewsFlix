@@ -137,6 +137,33 @@ it("accepts the official plural abstentions field and null empty vote lists with
   expect(result.text).toBeNull();
   expect(result.totals).toEqual({ for: 1, against: 0, abstain: 0 });
   expect(result.groups[0]?.members).toHaveLength(1);
+  const withPluralGroupCounts = {
+    ...raw,
+    ventilationVotes: {
+      organe: {
+        groupes: {
+          groupe: {
+            ...raw.ventilationVotes.organe.groupes.groupe,
+            vote: {
+              ...raw.ventilationVotes.organe.groupes.groupe.vote,
+              decompteVoix: {
+                pour: "1",
+                contre: "0",
+                abstentions: "0",
+                nonVotants: "0",
+              },
+            },
+          },
+        },
+      },
+    },
+  };
+  expect(normalizeScrutin(withPluralGroupCounts).groups[0]?.counts).toEqual({
+    for: 1,
+    against: 0,
+    abstain: 0,
+    nonVoting: 0,
+  });
   expect(() =>
     normalizeScrutin({
       ...raw,

@@ -44,6 +44,10 @@ do $$ declare source jsonb;feed uuid;job editorial.jobs;n int;previous_success t
  perform public.enable_official_automation('[{"url":"https://data.assemblee-nationale.fr/new-synthetic.zip","format":"scrutins","legislature":17,"intervalSeconds":900}]','https://abcdefghijklmnopqrst.supabase.co/functions/v1/worker',repeat('x',40));
  raise exception 'missing scheduler prerequisites accepted';exception when raise_exception then if sqlerrm<>'enable_pg_cron_pg_net_and_vault_first' then raise;end if;end;
  if (select count(*) from editorial.feeds)<>n then raise exception 'failed activation left partial sources';end if;
+ perform public.finish_job(job.id,job.lease_token);
+ update editorial.feed_checks set checked_at=now()-interval '2 hours' where feed_id=feed;
+ perform public.enqueue_job('synthetic-active-archive','archive_batch',jsonb_build_object('feed',jsonb_build_object('id',feed)));
+ if public.queue_due_feeds()<>0 then raise exception 'collection overtook its active archive';end if;
 end $$;
 set local role anon;
 do $$ begin

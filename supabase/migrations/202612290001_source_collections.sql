@@ -35,7 +35,9 @@ declare feed_row editorial.feeds;n int:=0;begin
  perform pg_advisory_xact_lock(738124);
  for feed_row in select f.* from editorial.feeds f left join editorial.feed_checks c on c.feed_id=f.id
  where f.enabled and (c.checked_at is null or c.checked_at<now()-make_interval(secs=>f.interval_seconds))
- and not exists(select 1 from editorial.jobs j where j.kind='collect' and j.payload->>'id'=f.id::text and j.state in ('queued','running'))
+ and not exists(select 1 from editorial.jobs j where j.state in ('queued','running') and (
+ (j.kind='collect' and j.payload->>'id'=f.id::text) or
+ (j.kind='archive_batch' and j.payload->'feed'->>'id'=f.id::text)))
  loop
  perform public.enqueue_job('collect:'||feed_row.id||':'||gen_random_uuid(),'collect',to_jsonb(feed_row));n:=n+1;
  end loop;
@@ -67,6 +69,19 @@ end $$;
 revoke execute on function public.feed_cache(uuid),public.record_feed_collection(uuid,jsonb,uuid,uuid),public.queue_due_feeds(),public.official_source_status(),public.configure_official_sources(jsonb) from public,anon,authenticated;
 grant execute on function public.feed_cache(uuid),public.record_feed_collection(uuid,jsonb,uuid,uuid),public.queue_due_feeds(),public.official_source_status(),public.configure_official_sources(jsonb) to service_role;
 create index active_feed_collection on editorial.jobs((payload->>'id')) where kind='collect' and state in ('queued','running');
+create index active_feed_archive on editorial.jobs((payload->'feed'->>'id')) where kind='archive_batch' and state in ('queued','running');
+
+create or replace function public.claim_job() returns setof editorial.jobs language plpgsql security definer set search_path='' as $$
+declare j editorial.jobs;begin
+ perform pg_advisory_xact_lock(738123);
+ update editorial.jobs set state='held',error='lease_expired_max_attempts' where state='running' and lease_until<now() and attempts>=max_attempts;
+ if (select count(*) from editorial.jobs where state='running' and lease_until>now())>=3 then return;end if;
+ select * into j from editorial.jobs where (state='queued' and run_after<=now() or state='running' and lease_until<now()) and attempts<max_attempts
+ order by case kind when 'collect' then 0 when 'archive_batch' then 1 when 'manual_import' then 1 else 2 end,run_after,id for update skip locked limit 1;
+ if j.id is null then return;end if;
+ update editorial.jobs set state='running',attempts=attempts+1,lease_token=gen_random_uuid(),lease_until=now()+interval '90 seconds' where id=j.id returning * into j;
+ insert into editorial.attempts(job_id,token) values(j.id,j.lease_token);return next j;
+end $$;
 
 create or replace function public.admin_overview(p_user_id uuid) returns jsonb language plpgsql stable security definer set search_path='' as $$
 begin

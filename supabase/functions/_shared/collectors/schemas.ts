@@ -14,19 +14,20 @@ const rawGroup = z.object({
   nombreMembresGroupe: count,
   vote: z.object({
     decompteVoix: z.object({
-      pour: count.default(0),
-      contre: count.default(0),
-      abstention: count.default(0),
-      nonVotant: count.default(0),
+      pour: count,
+      contre: count,
+      abstention: count,
+      nonVotant: count,
     }),
     decompteNominatif: z
       .object({
-        pours: nominalVotes.optional(),
-        contres: nominalVotes.optional(),
-        abstentions: nominalVotes.optional(),
-        nonVotants: nominalVotes.optional(),
+        pours: nominalVotes.nullish(),
+        contres: nominalVotes.nullish(),
+        abstentions: nominalVotes.nullish(),
+        nonVotants: nominalVotes.nullish(),
       })
-      .default({}),
+      .nullish()
+      .transform((value) => value ?? {}),
   }),
 });
 export const RawScrutinSchema = z
@@ -36,9 +37,18 @@ export const RawScrutinSchema = z
     legislature: count,
     dateScrutin: z.string(),
     titre: z.string(),
-    objet: z.object({ referenceLegislative: z.string().optional() }).optional(),
+    objet: z.object({ referenceLegislative: z.string().nullish() }).nullish(),
     syntheseVote: z.object({
-      decompte: z.object({ pour: count, contre: count, abstention: count }),
+      decompte: z.union([
+        z.object({ pour: count, contre: count, abstention: count }),
+        z
+          .object({ pour: count, contre: count, abstentions: count })
+          .transform(({ pour, contre, abstentions }) => ({
+            pour,
+            contre,
+            abstention: abstentions,
+          })),
+      ]),
     }),
     ventilationVotes: z
       .object({

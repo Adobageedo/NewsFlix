@@ -3,6 +3,7 @@ import { strToU8, zipSync } from "fflate";
 import { checkOfficialSources } from "../scripts/sources/check";
 import { auditOfficialArchive } from "../supabase/functions/_shared/collectors/audit";
 import { officialSourceSchema } from "../supabase/functions/_shared/collectors/sources";
+import { parseOfficialArchive } from "../supabase/functions/_shared/collectors/archives";
 
 const source = officialSourceSchema.parse({
   name: "Synthetic scrutiny archive",
@@ -65,7 +66,8 @@ it("keeps uninterpreted XML archives distinct from parsed parliamentary records"
 });
 
 it("keeps explicitly dated historical groups in an actor archive", async () => {
-  const bytes = zipSync({
+  const files = {
+    "deport/DPTRTEST.json": strToU8('{"deport":{"nonInterprete":true}}'),
     "organe/PO16.json": strToU8(
       JSON.stringify({
         organe: {
@@ -94,10 +96,19 @@ it("keeps explicitly dated historical groups in an actor archive", async () => {
         },
       }),
     ),
-  });
+  };
+  const bytes = zipSync(files);
   const result = await auditOfficialArchive({
     bytes,
     source: { ...source, format: "official_json" },
   });
   expect(result.counts).toEqual({ scrutin: 0, actor: 1, group: 1, organ: 0 });
+  expect(result.unparsedFiles).toBe(1);
+  expect(parseOfficialArchive(bytes)).toHaveLength(2);
+  await expect(
+    auditOfficialArchive({
+      bytes: zipSync({ ...files, "unknown.json": strToU8('{"unknown":true}') }),
+      source: { ...source, format: "official_json" },
+    }),
+  ).rejects.toThrow("uid");
 });

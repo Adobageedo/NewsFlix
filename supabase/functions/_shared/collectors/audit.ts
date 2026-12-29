@@ -3,6 +3,7 @@ import {
   indexOfficialArchive,
   readOfficialArchivePage,
   type ArchiveCursor,
+  isActorDeclarationEntry,
 } from "./archivePage.ts";
 import { normalizeScrutin } from "./official.ts";
 import { OfficialRecordSchema, RawActorSchema } from "./schemas.ts";
@@ -93,10 +94,17 @@ export async function auditOfficialArchive({
   const hash = [...new Uint8Array(digest)]
     .map((byte) => byte.toString(16).padStart(2, "0"))
     .join("");
+  let unparsedFiles = 0;
+  if (source.format === "official_json")
+    unparsedFiles = files.filter((file) =>
+      isActorDeclarationEntry(file.name),
+    ).length;
+  if (source.format === "official_archive") unparsedFiles = files.length;
   return {
     hash,
     bytes: bytes.length,
     files: files.length,
+    unparsedFiles,
     counts,
     mode: source.format === "official_archive" ? "archive_only" : "parsed",
   };

@@ -31,7 +31,7 @@ Pour vérifier les archives officielles actuelles sans clé serveur, sans écrit
 pnpm run sources check
 ```
 
-Le manifeste par défaut vérifie les scrutins et l’archive des élus/organes actifs de la XVIIe législature. Les URLs sont contrôlées à chaque exécution ; une adresse indisponible, une archive trop grande ou un format non reconnu bloque l’activation. Les scrutins sont vérifiés en entier, avec leur législature ; les acteurs et groupes passent leurs schémas avant configuration.
+Le manifeste par défaut vérifie les scrutins et l’archive des élus/organes actifs de la XVIIe législature. Les URLs sont contrôlées à chaque exécution ; une adresse indisponible, une archive trop grande ou un format non reconnu bloque l’activation. Les scrutins sont vérifiés en entier, avec leur législature ; les acteurs et groupes passent leurs schémas avant configuration. Les groupes historiques explicitement datés sont conservés. Les déclarations `deport/DPTR*.json` restent dans le ZIP privé et sont comptées comme non interprétées, sans être transformées en élus ou groupes.
 
 Pour activer, fournir localement `SUPABASE_URL` avec l’URL du projet hébergé, `SUPABASE_SERVICE_ROLE_KEY` et `WORKER_TOKEN`, puis exécuter :
 

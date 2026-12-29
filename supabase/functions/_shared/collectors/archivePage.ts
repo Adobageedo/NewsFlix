@@ -11,6 +11,10 @@ type ArchiveFile = { name: string; size: number };
 function isOrgan(name: string) {
   return /(?:^|\/)(?:organe\/|PO)/.test(name);
 }
+/** Recognized recusal declaration files remain archived without being interpreted as actors. */
+export function isActorDeclarationEntry(name: string) {
+  return /(?:^|\/)deport\/DPTR[^/]+\.json$/i.test(name);
+}
 
 /** Indexes bounded ZIP entries without expanding their contents. */
 export function indexOfficialArchive(bytes: Uint8Array) {
@@ -66,9 +70,10 @@ export function readOfficialArchivePage({
   cursor: ArchiveCursor;
   index?: ReturnType<typeof indexOfficialArchive>;
 }) {
-  const files = (index ?? indexOfficialArchive(bytes)).filter((file) =>
-    /\.json$/i.test(file.name),
-  );
+  const files = (index ?? indexOfficialArchive(bytes)).filter((file) => {
+    if (!/\.json$/i.test(file.name)) return false;
+    return format !== "official_json" || !isActorDeclarationEntry(file.name);
+  });
   if (!files.length) throw Error("held:empty_official_archive");
   const records: unknown[] = [];
   const locations: string[] = [];

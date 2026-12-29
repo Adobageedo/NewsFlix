@@ -9,9 +9,10 @@ import { assertInstanceOf } from "../../supabase/functions/_shared/contracts/uti
 import { checkOfficialSources } from "./check.ts";
 import { connectSourceAutomation, readSourceSettings } from "./client.ts";
 import { deploySourceBackend } from "./deploy.ts";
+import { dataInventorySchema } from "../../supabase/functions/admin/operationSchemas.ts";
 
 const args = z
-  .tuple([z.enum(["check", "enable", "setup", "status"])])
+  .tuple([z.enum(["check", "enable", "setup", "status", "inventory"])])
   .rest(z.string())
   .safeParse(process.argv.slice(2));
 try {
@@ -21,7 +22,7 @@ try {
       (args.data.length !== 3 || args.data[1] !== "--manifest"))
   )
     throw Error(
-      "Usage : pnpm run sources check|enable|setup|status [--manifest chemin.json]",
+      "Usage : pnpm run sources check|enable|setup|status|inventory [--manifest chemin.json]",
     );
   const [action, , manifestPath] = args.data;
   const manifest = manifestPath
@@ -29,7 +30,7 @@ try {
         JSON.parse(await readFile(manifestPath, "utf8")),
       )
     : defaultOfficialManifest;
-  if (action !== "status") {
+  if (action !== "status" && action !== "inventory") {
     const checks = await checkOfficialSources({
       sources: manifest.sources,
       report: console.log,
@@ -57,7 +58,7 @@ try {
     }
     const { client, workerUrl, token } = await connectSourceAutomation({
       settings,
-      verifyWorker: action !== "status",
+      verifyWorker: action === "enable" || action === "setup",
     });
     if (action === "enable" || action === "setup") {
       const { error } = await client.rpc("enable_official_automation", {
@@ -73,7 +74,10 @@ try {
         "Collecte planifiée et premiers téléchargements mis en file. Le téléchargement ne vaut pas publication.",
       );
     }
-    const { data, error } = await client.rpc("official_source_status", {});
+    const { data, error } = await client.rpc(
+      action === "inventory" ? "data_inventory" : "official_source_status",
+      {},
+    );
     if (error)
       throw Error(
         "Suivi indisponible : vérifier les migrations et la clé serveur.",
@@ -81,13 +85,15 @@ try {
     const raw: unknown = data;
     console.log(
       JSON.stringify(
-        z
-          .array(
-            z
-              .object({ url: z.string().url(), enabled: z.boolean() })
-              .passthrough(),
-          )
-          .parse(raw),
+        action === "inventory"
+          ? dataInventorySchema.parse(raw)
+          : z
+              .array(
+                z
+                  .object({ url: z.string().url(), enabled: z.boolean() })
+                  .passthrough(),
+              )
+              .parse(raw),
         null,
         2,
       ),

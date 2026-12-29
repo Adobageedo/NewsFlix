@@ -1,5 +1,7 @@
 # Déposer des débats, amendements et textes
 
+Le bilan des données et les boutons **Fetch** et **Générer les articles du jour** sont décrits dans [admin-operations.md](admin-operations.md).
+
 L’espace `/admin` est réservé aux comptes Supabase autorisés. Le fichier est privé et sa mise en file ne vaut pas publication. Les traitements et erreurs sont visibles dans le suivi ; un dossier incomplet conserve son motif d’attente.
 
 ## Formats pris en charge

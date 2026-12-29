@@ -30,3 +30,5 @@ docker exec -i "$container" psql -U postgres -d prisme_test -v ON_ERROR_STOP=1 <
 
 docker exec -i "$container" psql -U postgres -d prisme_test -v ON_ERROR_STOP=1 < tests/admin-database.sql
 docker exec -i "$container" psql -U postgres -d prisme_test -v ON_ERROR_STOP=1 < tests/source-database.sql
+
+docker exec -i "$container" psql -U postgres -d prisme_test -v ON_ERROR_STOP=1 < tests/admin-operations.sql

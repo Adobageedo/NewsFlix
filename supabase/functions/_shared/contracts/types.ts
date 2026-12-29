@@ -17,6 +17,8 @@ export type ArchivePayload = z.infer<typeof ArchivePayloadSchema>;
 export type ManualImport = z.infer<typeof ManualImportSchema>;
 export type RpcName =
   | "candidate_versions"
+  | "candidate_versions_for_measure"
+  | "data_inventory"
   | "candidate_votes"
   | "candidate_memberships"
   | "ai_cached"

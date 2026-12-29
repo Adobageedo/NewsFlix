@@ -1,5 +1,12 @@
 import { z } from "zod";
 import { isSupportedImport } from "./utils.ts";
+import {
+  dataInventorySchema,
+  fetchSourcesRequestSchema,
+  generateTodayRequestSchema,
+  fetchSourcesResponseSchema,
+  generateTodayResponseSchema,
+} from "./operationSchemas.ts";
 
 export const importKindSchema = z.enum([
   "debate",
@@ -87,12 +94,15 @@ export const createImportRequestSchema = createImportMetadataSchema.superRefine(
 );
 const importActionSchema = z.object({ importId: z.string().uuid() });
 export const adminRequestSchema = z.discriminatedUnion("action", [
+  fetchSourcesRequestSchema,
+  generateTodayRequestSchema,
   z.object({ action: z.literal("overview") }).strict(),
   createImportMetadataSchema,
   importActionSchema.extend({ action: z.literal("queue") }).strict(),
   importActionSchema.extend({ action: z.literal("retry") }).strict(),
 ]);
 export const adminOverviewSchema = z.object({
+  inventory: dataInventorySchema.optional(),
   sources: z
     .array(
       z.object({
@@ -132,6 +142,8 @@ export const signedUploadSchema = z.object({
   token: z.string().min(1),
 });
 export const adminResponseSchema = z.discriminatedUnion("kind", [
+  fetchSourcesResponseSchema,
+  generateTodayResponseSchema,
   z.object({ kind: z.literal("overview"), overview: adminOverviewSchema }),
   z.object({
     kind: z.literal("created"),

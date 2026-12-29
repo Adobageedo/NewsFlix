@@ -14,14 +14,26 @@ export async function readCandidates({
   job,
 }: Pick<PrepareInput, "store" | "job">) {
   const payload = PreparePayloadSchema.parse(job.payload);
+  const requestedRef =
+    payload.measureRefs?.length === 1 ? payload.measureRefs[0] : undefined;
   const versions = VersionsSchema.parse(
-    await store.rpc({
-      name: "candidate_versions",
-      args: { p_version: payload.versionId },
-    }),
+    await store.rpc(
+      requestedRef
+        ? {
+            name: "candidate_versions_for_measure",
+            args: { p_version: payload.versionId, p_ref: requestedRef },
+          }
+        : {
+            name: "candidate_versions",
+            args: { p_version: payload.versionId },
+          },
+    ),
   );
   const anchor = versions.find((version) => version.id === payload.versionId);
-  const refs = anchor?.metadata.measureRefs ?? payload.measureRefs ?? [];
+  const availableRefs = anchor?.metadata.measureRefs ?? [];
+  const refs = requestedRef
+    ? availableRefs.filter((ref) => ref === requestedRef)
+    : availableRefs;
   const candidates = versions
     .filter((version) => {
       if (!version.current) return false;
@@ -64,7 +76,8 @@ export async function prepareExtraction({
     JSON.stringify({
       versions: candidates.map((version) => [version.id, version.hash]).sort(),
       model: limits.model,
-      prompt: 1,
+      prompt: 2,
+      refs: [...refs].sort(),
     }),
   );
   const cached = await store.rpc({ name: "ai_cached", args: { p_key: key } });
@@ -77,6 +90,7 @@ export async function prepareExtraction({
   );
   if (!hasBudget) throw Error("held:ai_budget_exhausted");
   const result = await model.prepare({
+    requestedMeasureRefs: refs,
     versions: candidates.map((version) => ({
       ...version,
       content: version.content.slice(0, 6000),

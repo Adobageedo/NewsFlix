@@ -34,6 +34,23 @@ export const config = { allowedOrigins: ["https://prisme.example"] };
 /** Test service doubles retaining the verified-operation boundary. */
 export function createServices(): AdminServices {
   return {
+    fetchSources: vi.fn(async () => ({
+      selected: 2,
+      queued: 2,
+      busy: 0,
+      assembly: 1,
+      press: 1,
+      workerScheduled: true,
+    })),
+    generateToday: vi.fn(async () => ({
+      day: "2026-01-01",
+      sourcesToday: 2,
+      eligible: 1,
+      queued: 1,
+      existing: 0,
+      remaining: 0,
+      workerScheduled: true,
+    })),
     getUser: vi.fn(async () => ({ id: userId })),
     isAdmin: vi.fn(async () => true),
     createImport: vi.fn(async () => record),

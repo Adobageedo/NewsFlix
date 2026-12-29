@@ -117,3 +117,43 @@
     flex-wrap: wrap;
   }
 }
+.admin-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 18px;
+}
+.admin-metrics dt {
+  font-size: 13px;
+}
+.admin-metrics dd {
+  margin: 8px 0 0;
+  font-size: 26px;
+  font-family: Georgia, serif;
+}
+.admin-dialog {
+  width: min(620px, calc(100vw - 32px));
+  max-height: 85dvh;
+  overflow-y: auto;
+  margin: auto;
+  box-sizing: border-box;
+}
+.admin-dialog::backdrop {
+  background: rgb(20 35 28 / 55%);
+}
+.admin-panel .admin-choices {
+  border: 1px solid #d8dcd3;
+  padding: 18px;
+}
+.admin-panel .admin-choices label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+}
+.admin-panel .admin-choices input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  flex: 0 0 auto;
+  margin: 0;
+}

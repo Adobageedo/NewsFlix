@@ -6,6 +6,7 @@ import {
   signedUploadSchema,
 } from "./schemas.ts";
 import type { AdminServices } from "./types.ts";
+import { createOperationServices } from "./operationServices.ts";
 
 /** Verified Supabase operations returning only validated administrative contracts. */
 export function createAdminServices({
@@ -19,6 +20,7 @@ export function createAdminServices({
     auth: { persistSession: false, autoRefreshToken: false },
   });
   return {
+    ...createOperationServices(client),
     async getUser(token) {
       const { data, error } = await client.auth.getUser(token);
       if (error) {

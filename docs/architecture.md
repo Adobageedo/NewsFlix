@@ -8,7 +8,7 @@
 
 `supabase/functions/worker/` : requête POST authentifiée par un secret distinct des clés publiques. Chaque invocation revendique un travail, dispose d’un bail de 90 secondes et termine ou enregistre son erreur. Maximum trois baux actifs. Les reprises exponentielles sont bornées et les états held consultables. Un timeout de collecte ou d’IA conduit à une nouvelle tentative ; les formats ou liens insuffisants restent en attente.
 
-Les archives privées sont conservées dans Supabase Storage, puis traitées par lots de vingt enregistrements persistants. Le téléchargement est borné, les redirections refusées et les destinations doivent être autorisées dans la configuration du flux. Les entrées ZIP trop volumineuses sont refusées. L’import complet de milliers de votes ne doit pas tenir dans une seule invocation.
+Les archives privées sont conservées dans Supabase Storage, puis traitées par lots persistants de cent enregistrements. Le téléchargement est borné, les redirections refusées et les destinations doivent être autorisées dans la configuration du flux. Les entrées ZIP trop volumineuses sont refusées. L’import complet de milliers de votes ne doit pas tenir dans une seule invocation.
 
 ## Données et publication
 

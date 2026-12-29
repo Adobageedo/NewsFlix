@@ -44,7 +44,7 @@ Les fichiers dotenv de production à la racine sont lus comme pour le script de 
 
 `enable` refait d’abord les vérifications réelles. La configuration des sources, les secrets Vault et les deux tâches cron sont ensuite enregistrés dans une seule transaction. Une erreur annule cette activation, sans conserver une configuration partielle. L’opération peut être répétée : les tâches cron et les sources sont mises à jour sans remettre à zéro leurs points de reprise ni supprimer les autres sources déjà configurées.
 
-Le worker reçoit les premières collectes dans sa file. Il vérifie les sources dues toutes les quinze minutes et traite une tâche par minute. Les deux archives de l’Assemblée sont actualisées chaque semaine ; un vote peut donc attendre jusqu’à sept jours avant d’être importé. **Fetch** dans `/admin` force une actualisation. Les budgets IA et les contrôles de publication existants s’appliquent aux étapes éditoriales suivantes.
+Le worker reçoit les premières collectes dans sa file. Il vérifie les sources dues toutes les quinze minutes et appelle le worker toutes les quinze secondes tant qu’une tâche est prête, une tâche par appel. Les élus passent avant les scrutins. Les deux archives de l’Assemblée sont actualisées chaque semaine ; un vote peut donc attendre jusqu’à sept jours avant d’être importé. **Fetch** dans `/admin` force une actualisation. Les budgets IA et les contrôles de publication existants s’appliquent aux étapes éditoriales suivantes.
 
 ## Flux de presse
 
@@ -81,7 +81,7 @@ Renseigner les URLs réelles des archives proposées par l’institution, jamais
 
 ## Reprises, limites et supervision
 
-Les archives sont limitées à 60 Mo compressés, 100 000 entrées, 1 Go déclaré après décompression et 4 Mo par entrée JSON/XML. Chaque nouveau lot interprète au plus vingt enregistrements et décompresse au plus 8 Mo d’entrées. Les anciennes tâches d’import manuel conservent leur interprétation du curseur.
+Les archives sont limitées à 60 Mo compressés, 100 000 entrées, 1 Go déclaré après décompression et 4 Mo par entrée JSON/XML. Chaque nouveau lot interprète au plus cent enregistrements et décompresse au plus 8 Mo d’entrées. Parmi les organes, seuls les groupes politiques sont importés ; les autres restent dans l’archive privée. Les anciennes tâches d’import manuel conservent leur interprétation du curseur.
 
 Les en-têtes ETag/Last-Modified permettent une réponse HTTP `304` sans téléchargement répété. Sans ces en-têtes, le hash des octets empêche de réimporter un contenu identique. Une seule collecte en attente ou en cours est autorisée par source ; une archive encore en traitement bloque aussi la collecte suivante pour éviter d’accumuler des versions en retard. Les tâches d’import sont prioritaires sur la préparation éditoriale. Un échec conserve la dernière version récupérée et son motif ; les reprises restent bornées. Les imports de versions différentes conservent des chemins privés immuables.
 

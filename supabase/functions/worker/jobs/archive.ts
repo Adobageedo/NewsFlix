@@ -10,6 +10,23 @@ import { readOfficialArchivePage } from "../../_shared/collectors/archivePage.ts
 function isActor(raw: unknown) {
   return Boolean(OfficialRecordSchema.parse(raw).etatCivil);
 }
+const concurrency = 8;
+/** Stops at the first failure, after the calls already started have settled. */
+async function runConcurrently({
+  items,
+  run,
+}: {
+  items: unknown[];
+  run: (item: unknown) => Promise<void>;
+}) {
+  for (let start = 0; start < items.length; start += concurrency) {
+    const results = await Promise.allSettled(
+      items.slice(start, start + concurrency).map(run),
+    );
+    for (const result of results)
+      if (result.status === "rejected") throw result.reason;
+  }
+}
 /** Processes a persistent archive batch and schedules its next bounded offset. */
 export async function processArchive({
   payload,
@@ -29,6 +46,7 @@ export async function processArchive({
         bytes,
         format: feed.format,
         cursor: archive.cursor,
+        onlyPoliticalGroups: true,
       })
     : null;
   const records =
@@ -38,18 +56,27 @@ export async function processArchive({
       : parseOfficialArchive(bytes).sort(
           (a, b) => Number(isActor(a)) - Number(isActor(b)),
         ));
-  if (!records.length) throw Error("held:empty_official_archive");
-  for (const raw of page ? records : records.slice(offset, offset + 20)) {
-    if (feed.format === "scrutins") {
-      await importScrutin({ raw, origin: feed.origin_id, store });
-      continue;
-    }
-    await importOfficialRecord({
-      raw,
-      url: feed.url,
-      origin: feed.origin_id,
-      store,
+  if (!page && !records.length) throw Error("held:empty_official_archive");
+  const batch = page ? records : records.slice(offset, offset + 20);
+  if (feed.format === "scrutins")
+    await runConcurrently({
+      items: batch,
+      run: (raw) => importScrutin({ raw, origin: feed.origin_id, store }),
     });
+  else {
+    const run = (raw: unknown) =>
+      importOfficialRecord({
+        raw,
+        url: feed.url,
+        origin: feed.origin_id,
+        store,
+      });
+    // Memberships are only stored for groups that already exist.
+    await runConcurrently({
+      items: batch.filter((raw) => !isActor(raw)),
+      run,
+    });
+    await runConcurrently({ items: batch.filter(isActor), run });
   }
   const isComplete = page ? page.next === null : offset + 20 >= records.length;
   if (isComplete) {

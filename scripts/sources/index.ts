@@ -28,11 +28,17 @@ try {
         JSON.parse(await readFile(manifestPath, "utf8")),
       )
     : defaultOfficialManifest;
-  if (action !== "status")
-    await checkOfficialSources({
+  if (action !== "status") {
+    const checks = await checkOfficialSources({
       sources: manifest.sources,
       report: console.log,
     });
+    if (process.env.GITHUB_ACTIONS === "true")
+      for (const check of checks)
+        console.log(
+          `::notice::${JSON.stringify({ source: check.source.url, ...check.result })}`,
+        );
+  }
   if (action === "check") {
     console.log("Sources vérifiées. Aucune écriture distante ni activation.");
   } else {

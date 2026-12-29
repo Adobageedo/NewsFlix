@@ -56,7 +56,7 @@ export const defaultOfficialManifest = officialManifestSchema.parse({
     },
     {
       name: "Assemblée nationale : élus et organes actifs, XVIIe législature",
-      url: "https://data.assemblee-nationale.fr/static/openData/repository/17/amo/deputes_actifs_mandats_actifs_organes_divises/AMO10_deputes_actifs_mandats_actifs_organes_divises.json.zip",
+      url: "https://data.assemblee-nationale.fr/static/openData/repository/17/amo/deputes_actifs_mandats_actifs_organes_divises/AMO40_deputes_actifs_mandats_actifs_organes_divises.json.zip",
       format: "official_json",
       legislature: 17,
       intervalSeconds: 86400,

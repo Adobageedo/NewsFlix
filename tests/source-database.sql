@@ -1,5 +1,5 @@
 begin;
-do $$ declare source jsonb;feed uuid;job editorial.jobs;n int;previous_success timestamptz;begin
+do $$ declare source jsonb;feed uuid;job editorial.jobs;n int;previous_success timestamptz;stored_version uuid;origin uuid;next_job editorial.jobs;begin
  source:='[{"name":"Synthetic source","url":"https://data.assemblee-nationale.fr/synthetic-test.zip","format":"scrutins","legislature":17,"intervalSeconds":900}]';
  perform public.configure_official_sources(source);
  select id into feed from editorial.feeds where url='https://data.assemblee-nationale.fr/synthetic-test.zip';
@@ -48,6 +48,17 @@ do $$ declare source jsonb;feed uuid;job editorial.jobs;n int;previous_success t
  update editorial.feed_checks set checked_at=now()-interval '2 hours' where feed_id=feed;
  perform public.enqueue_job('synthetic-active-archive','archive_batch',jsonb_build_object('feed',jsonb_build_object('id',feed)));
  if public.queue_due_feeds()<>0 then raise exception 'collection overtook its active archive';end if;
+ select * into job from public.claim_job();
+ if job.kind<>'archive_batch' then raise exception 'archive batch not claimed';end if;
+ select origin_id into origin from editorial.feeds where id=feed;
+ stored_version:=public.ingest_document('https://data.assemblee-nationale.fr/synthetic-test.zip?record=GP',origin,'synthetic-group-version','Synthetic group','Assemblée nationale','full','{}',job.id,job.lease_token);
+ perform public.store_group('{"uid":"GP-SYNTHETIC","codeType":"GP","libelle":"Synthetic group","legislature":17,"viMoDe":{"dateDebut":"2024-07-18","dateFin":null}}',job.id,job.lease_token);
+ stored_version:=public.ingest_document('https://data.assemblee-nationale.fr/synthetic-test.zip?record=PA',origin,'synthetic-actor-version','Synthetic actor','Assemblée nationale','full','{}',job.id,job.lease_token);
+ perform public.store_actor('{"id":"PA-SYNTHETIC","name":"Synthetic actor","mandates":[{"id":"PM-SYNTHETIC","legislature":17,"start":"2024-07-18","end":null,"organs":["GP-SYNTHETIC"]}]}',stored_version,job.id,job.lease_token);
+ if not exists(select 1 from editorial.memberships where group_id='GP-SYNTHETIC' and mandate_id='PM-SYNTHETIC' and source_version=stored_version) then raise exception 'official membership not persisted';end if;
+ perform public.enqueue_job('synthetic-next-archive','archive_batch',jsonb_build_object('feed',jsonb_build_object('id',feed)));
+ select * into next_job from public.claim_job();
+ if next_job.kind<>'archive_batch' then raise exception 'editorial preparation starved source imports';end if;
 end $$;
 set local role anon;
 do $$ begin

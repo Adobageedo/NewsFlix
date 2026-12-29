@@ -52,7 +52,7 @@ export const RawScrutinSchema = z
     uid: z.string(),
     numero: text,
     legislature: count,
-    dateScrutin: z.string(),
+    dateScrutin: z.string().date(),
     titre: z.string(),
     objet: z.object({ referenceLegislative: z.string().nullish() }).nullish(),
     syntheseVote: z.object({
@@ -81,8 +81,8 @@ const uid = z.union([
 const mandate = z.object({
   uid: z.string(),
   legislature: count.nullish().transform((value) => value ?? 0),
-  dateDebut: z.string(),
-  dateFin: z.string().nullable().default(null),
+  dateDebut: z.string().date(),
+  dateFin: z.string().date().nullable().default(null),
   organes: z.object({ organeRef: listOf(z.string()) }).optional(),
 });
 export const RawActorSchema = z

@@ -38,8 +38,8 @@ function auditRecord({
   }
   const organ = organSchema.parse(raw);
   if (organ.codeType !== "GP") return "organ";
-  if (groupSchema.parse(raw).legislature !== source.legislature)
-    throw Error("wrong_legislature");
+  if (groupSchema.parse(raw).legislature > source.legislature)
+    throw Error("future_group_legislature");
   return "group";
 }
 

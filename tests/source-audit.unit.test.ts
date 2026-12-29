@@ -63,3 +63,41 @@ it("keeps uninterpreted XML archives distinct from parsed parliamentary records"
   expect(result.counts).toEqual({ scrutin: 0, actor: 0, group: 0, organ: 0 });
   expect(result.hash).toMatch(/^[a-f0-9]{64}$/);
 });
+
+it("keeps explicitly dated historical groups in an actor archive", async () => {
+  const bytes = zipSync({
+    "organe/PO16.json": strToU8(
+      JSON.stringify({
+        organe: {
+          uid: "PO16",
+          codeType: "GP",
+          libelle: "Groupe synthétique historique",
+          legislature: "16",
+          viMoDe: { dateDebut: "2022-06-22", dateFin: "2024-06-09" },
+        },
+      }),
+    ),
+    "acteur/PA.json": strToU8(
+      JSON.stringify({
+        acteur: {
+          uid: "PATEST",
+          etatCivil: { ident: { prenom: "Personne", nom: "Synthétique" } },
+          mandats: {
+            mandat: {
+              uid: "PMTEST",
+              legislature: "16",
+              dateDebut: "2022-06-22",
+              dateFin: "2024-06-09",
+              organes: { organeRef: "PO16" },
+            },
+          },
+        },
+      }),
+    ),
+  });
+  const result = await auditOfficialArchive({
+    bytes,
+    source: { ...source, format: "official_json" },
+  });
+  expect(result.counts).toEqual({ scrutin: 0, actor: 1, group: 1, organ: 0 });
+});

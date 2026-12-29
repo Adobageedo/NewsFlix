@@ -1,0 +1,508 @@
+{
+  "uid": "VTANR5L17V4745",
+  "numero": "4745",
+  "organeRef": "PO838901",
+  "legislature": "17",
+  "sessionRef": "SCR5A2026O1",
+  "seanceRef": "RUANR5L17S2026IDS30044",
+  "dateScrutin": "2025-12-11",
+  "quantiemeJourSeance": "2",
+  "typeVote": {
+    "codeTypeVote": "SPO",
+    "libelleTypeVote": "scrutin public ordinaire",
+    "typeMajorite": "Majorité absolue des suffrages exprimés"
+  },
+  "sort": { "code": "adopté", "libelle": "l'Assemblée nationale a adopté" },
+  "titre": "l'ensemble de la proposition de loi pour retrouver la confiance et l'équilibre dans les rapports locatifs (première lecture).",
+  "demandeur": {
+    "texte": "Président du groupe \"Socialistes et apparentés\"",
+    "referenceLegislative": null
+  },
+  "objet": {
+    "libelle": "l'ensemble de la proposition de loi pour retrouver la confiance et l'équilibre dans les rapports locatifs (première lecture).",
+    "dossierLegislatif": null,
+    "referenceLegislative": null
+  },
+  "modePublicationDesVotes": "DecompteNominatif",
+  "syntheseVote": {
+    "nombreVotants": "165",
+    "suffragesExprimes": "161",
+    "nbrSuffragesRequis": "81",
+    "annonce": "l'Assemblée nationale a adopté",
+    "decompte": {
+      "nonVotants": "2",
+      "pour": "105",
+      "contre": "56",
+      "abstentions": "4",
+      "nonVotantsVolontaires": "0"
+    }
+  },
+  "ventilationVotes": {
+    "organe": {
+      "organeRef": "PO838901",
+      "groupes": {
+        "groupe": [
+          {
+            "organeRef": "PO845401",
+            "nombreMembresGroupe": "123",
+            "vote": {
+              "positionMajoritaire": "contre",
+              "decompteVoix": {
+                "nonVotants": "0",
+                "pour": "0",
+                "contre": "28",
+                "abstentions": "1",
+                "nonVotantsVolontaires": "1"
+              },
+              "decompteNominatif": {
+                "nonVotants": null,
+                "pours": null,
+                "contres": {
+                  "votant": [
+                    { "acteurRef": "PA794434", "mandatRef": "PM842990" },
+                    { "acteurRef": "PA841645", "mandatRef": "PM843200" },
+                    { "acteurRef": "PA793928", "mandatRef": "PM840294" },
+                    { "acteurRef": "PA794762", "mandatRef": "PM843233" },
+                    { "acteurRef": "PA793146", "mandatRef": "PM840252" },
+                    { "acteurRef": "PA842073", "mandatRef": "PM843611" },
+                    { "acteurRef": "PA841737", "mandatRef": "PM843290" },
+                    { "acteurRef": "PA794894", "mandatRef": "PM840351" },
+                    { "acteurRef": "PA842255", "mandatRef": "PM843770" },
+                    { "acteurRef": "PA794502", "mandatRef": "PM840324" },
+                    { "acteurRef": "PA840781", "mandatRef": "PM842459" },
+                    { "acteurRef": "PA794946", "mandatRef": "PM843311" },
+                    { "acteurRef": "PA841575", "mandatRef": "PM843143" },
+                    { "acteurRef": "PA793218", "mandatRef": "PM840267" },
+                    { "acteurRef": "PA795900", "mandatRef": "PM843524" },
+                    { "acteurRef": "PA793632", "mandatRef": "PM842627" },
+                    { "acteurRef": "PA794598", "mandatRef": "PM843026" },
+                    { "acteurRef": "PA841749", "mandatRef": "PM843305" },
+                    { "acteurRef": "PA793608", "mandatRef": "PM842558" },
+                    { "acteurRef": "PA793672", "mandatRef": "PM842555" },
+                    { "acteurRef": "PA795974", "mandatRef": "PM840387" },
+                    { "acteurRef": "PA841563", "mandatRef": "PM843134" },
+                    { "acteurRef": "PA840837", "mandatRef": "PM842495" },
+                    { "acteurRef": "PA841825", "mandatRef": "PM843392" },
+                    { "acteurRef": "PA793656", "mandatRef": "PM842546" },
+                    { "acteurRef": "PA793230", "mandatRef": "PM842423" },
+                    { "acteurRef": "PA793254", "mandatRef": "PM842432" },
+                    { "acteurRef": "PA795410", "mandatRef": "PM843440" }
+                  ]
+                },
+                "abstentions": {
+                  "votant": { "acteurRef": "PA842279", "mandatRef": "PM843779" }
+                }
+              }
+            }
+          },
+          {
+            "organeRef": "PO845407",
+            "nombreMembresGroupe": "91",
+            "vote": {
+              "positionMajoritaire": "abstention",
+              "decompteVoix": {
+                "nonVotants": "1",
+                "pour": "0",
+                "contre": "13",
+                "abstentions": "3",
+                "nonVotantsVolontaires": "3"
+              },
+              "decompteNominatif": {
+                "nonVotants": {
+                  "votant": { "acteurRef": "PA721908", "mandatRef": "PM843467" }
+                },
+                "pours": null,
+                "contres": {
+                  "votant": [
+                    { "acteurRef": "PA722190", "mandatRef": "PM843659" },
+                    { "acteurRef": "PA794330", "mandatRef": "PM842945" },
+                    { "acteurRef": "PA795864", "mandatRef": "PM840429" },
+                    { "acteurRef": "PA718674", "mandatRef": "PM858386" },
+                    { "acteurRef": "PA794802", "mandatRef": "PM843191" },
+                    { "acteurRef": "PA719550", "mandatRef": "PM842660" },
+                    { "acteurRef": "PA2960", "mandatRef": "PM843140" },
+                    { "acteurRef": "PA795046", "mandatRef": "PM843818" },
+                    { "acteurRef": "PA842147", "mandatRef": "PM874934" },
+                    { "acteurRef": "PA719798", "mandatRef": "PM842753" },
+                    { "acteurRef": "PA345722", "mandatRef": "PM843650" },
+                    { "acteurRef": "PA721852", "mandatRef": "PM843464" },
+                    { "acteurRef": "PA717379", "mandatRef": "PM843374" }
+                  ]
+                },
+                "abstentions": {
+                  "votant": [
+                    { "acteurRef": "PA720022", "mandatRef": "PM842957" },
+                    { "acteurRef": "PA719388", "mandatRef": "PM842642" },
+                    { "acteurRef": "PA794206", "mandatRef": "PM842879" }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "organeRef": "PO845413",
+            "nombreMembresGroupe": "71",
+            "vote": {
+              "positionMajoritaire": "pour",
+              "decompteVoix": {
+                "nonVotants": "0",
+                "pour": "30",
+                "contre": "0",
+                "abstentions": "0",
+                "nonVotantsVolontaires": "0"
+              },
+              "decompteNominatif": {
+                "nonVotants": null,
+                "pours": {
+                  "votant": [
+                    { "acteurRef": "PA795228", "mandatRef": "PM840447" },
+                    { "acteurRef": "PA794906", "mandatRef": "PM843284" },
+                    { "acteurRef": "PA794138", "mandatRef": "PM842909" },
+                    { "acteurRef": "PA842105", "mandatRef": "PM843626" },
+                    { "acteurRef": "PA841657", "mandatRef": "PM843224" },
+                    { "acteurRef": "PA795616", "mandatRef": "PM840462" },
+                    { "acteurRef": "PA793444", "mandatRef": "PM840270" },
+                    { "acteurRef": "PA795318", "mandatRef": "PM843689" },
+                    { "acteurRef": "PA841023", "mandatRef": "PM842645" },
+                    { "acteurRef": "PA796090", "mandatRef": "PM840372" },
+                    { "acteurRef": "PA795136", "mandatRef": "PM843353" },
+                    { "acteurRef": "PA793464", "mandatRef": "PM840273" },
+                    { "acteurRef": "PA795200", "mandatRef": "PM843386" },
+                    { "acteurRef": "PA796070", "mandatRef": "PM843746" },
+                    { "acteurRef": "PA841845", "mandatRef": "PM843407" },
+                    { "acteurRef": "PA793744", "mandatRef": "PM842696" },
+                    { "acteurRef": "PA794106", "mandatRef": "PM842885" },
+                    { "acteurRef": "PA795164", "mandatRef": "PM840444" },
+                    { "acteurRef": "PA795596", "mandatRef": "PM840456" },
+                    { "acteurRef": "PA794082", "mandatRef": "PM842810" },
+                    { "acteurRef": "PA795516", "mandatRef": "PM843452" },
+                    { "acteurRef": "PA841515", "mandatRef": "PM843089" },
+                    { "acteurRef": "PA795672", "mandatRef": "PM843752" },
+                    { "acteurRef": "PA795108", "mandatRef": "PM843338" },
+                    { "acteurRef": "PA795298", "mandatRef": "PM843683" },
+                    { "acteurRef": "PA791824", "mandatRef": "PM840375" },
+                    { "acteurRef": "PA841215", "mandatRef": "PM842801" },
+                    { "acteurRef": "PA610654", "mandatRef": "PM843719" },
+                    { "acteurRef": "PA841191", "mandatRef": "PM842789" },
+                    { "acteurRef": "PA721062", "mandatRef": "PM843740" }
+                  ]
+                },
+                "contres": null,
+                "abstentions": null
+              }
+            }
+          },
+          {
+            "organeRef": "PO845419",
+            "nombreMembresGroupe": "69",
+            "vote": {
+              "positionMajoritaire": "pour",
+              "decompteVoix": {
+                "nonVotants": "0",
+                "pour": "54",
+                "contre": "0",
+                "abstentions": "0",
+                "nonVotantsVolontaires": "0"
+              },
+              "decompteNominatif": {
+                "nonVotants": null,
+                "pours": {
+                  "votant": [
+                    { "acteurRef": "PA840665", "mandatRef": "PM842336" },
+                    { "acteurRef": "PA642764", "mandatRef": "PM842711" },
+                    { "acteurRef": "PA643143", "mandatRef": "PM843761" },
+                    { "acteurRef": "PA840829", "mandatRef": "PM842492" },
+                    { "acteurRef": "PA606793", "mandatRef": "PM842759" },
+                    { "acteurRef": "PA842211", "mandatRef": "PM843716" },
+                    { "acteurRef": "PA841315", "mandatRef": "PM842906" },
+                    { "acteurRef": "PA794094", "mandatRef": "PM840291" },
+                    { "acteurRef": "PA793624", "mandatRef": "PM842564" },
+                    { "acteurRef": "PA608264", "mandatRef": "PM843179" },
+                    { "acteurRef": "PA840903", "mandatRef": "PM842543" },
+                    { "acteurRef": "PA841295", "mandatRef": "PM842882" },
+                    { "acteurRef": "PA1008", "mandatRef": "PM842621" },
+                    { "acteurRef": "PA793394", "mandatRef": "PM842486" },
+                    { "acteurRef": "PA795430", "mandatRef": "PM843602" },
+                    { "acteurRef": "PA841919", "mandatRef": "PM843479" },
+                    { "acteurRef": "PA841633", "mandatRef": "PM843182" },
+                    { "acteurRef": "PA794854", "mandatRef": "PM843263" },
+                    { "acteurRef": "PA609332", "mandatRef": "PM840396" },
+                    { "acteurRef": "PA841665", "mandatRef": "PM843227" },
+                    { "acteurRef": "PA333285", "mandatRef": "PM843038" },
+                    { "acteurRef": "PA841539", "mandatRef": "PM843119" },
+                    { "acteurRef": "PA331973", "mandatRef": "PM842624" },
+                    { "acteurRef": "PA840171", "mandatRef": "PM840360" },
+                    { "acteurRef": "PA841717", "mandatRef": "PM843278" },
+                    { "acteurRef": "PA841243", "mandatRef": "PM842825" },
+                    { "acteurRef": "PA774960", "mandatRef": "PM840417" },
+                    { "acteurRef": "PA841681", "mandatRef": "PM843245" },
+                    { "acteurRef": "PA841893", "mandatRef": "PM843449" },
+                    { "acteurRef": "PA793816", "mandatRef": "PM842657" },
+                    { "acteurRef": "PA719930", "mandatRef": "PM842870" },
+                    { "acteurRef": "PA720992", "mandatRef": "PM843710" },
+                    { "acteurRef": "PA1567", "mandatRef": "PM843572" },
+                    { "acteurRef": "PA842263", "mandatRef": "PM843773" },
+                    { "acteurRef": "PA841813", "mandatRef": "PM843377" },
+                    { "acteurRef": "PA841853", "mandatRef": "PM843413" },
+                    { "acteurRef": "PA1654", "mandatRef": "PM842510" },
+                    { "acteurRef": "PA643192", "mandatRef": "PM843152" },
+                    { "acteurRef": "PA335054", "mandatRef": "PM843332" },
+                    { "acteurRef": "PA795156", "mandatRef": "PM843680" },
+                    { "acteurRef": "PA774958", "mandatRef": "PM843389" },
+                    { "acteurRef": "PA840765", "mandatRef": "PM842447" },
+                    { "acteurRef": "PA643157", "mandatRef": "PM843728" },
+                    { "acteurRef": "PA841107", "mandatRef": "PM842717" },
+                    { "acteurRef": "PA841381", "mandatRef": "PM842966" },
+                    { "acteurRef": "PA840793", "mandatRef": "PM842468" },
+                    { "acteurRef": "PA608172", "mandatRef": "PM843083" },
+                    { "acteurRef": "PA607553", "mandatRef": "PM843059" },
+                    { "acteurRef": "PA840955", "mandatRef": "PM842573" },
+                    { "acteurRef": "PA341981", "mandatRef": "PM842822" },
+                    { "acteurRef": "PA840673", "mandatRef": "PM842339" },
+                    { "acteurRef": "PA342196", "mandatRef": "PM842807" },
+                    { "acteurRef": "PA826635", "mandatRef": "PM843473" },
+                    { "acteurRef": "PA841327", "mandatRef": "PM842915" }
+                  ]
+                },
+                "contres": null,
+                "abstentions": null
+              }
+            }
+          },
+          {
+            "organeRef": "PO845425",
+            "nombreMembresGroupe": "49",
+            "vote": {
+              "positionMajoritaire": "contre",
+              "decompteVoix": {
+                "nonVotants": "0",
+                "pour": "0",
+                "contre": "2",
+                "abstentions": "0",
+                "nonVotantsVolontaires": "0"
+              },
+              "decompteNominatif": {
+                "nonVotants": null,
+                "pours": null,
+                "contres": {
+                  "votant": [
+                    { "acteurRef": "PA718884", "mandatRef": "PM842420" },
+                    { "acteurRef": "PA842121", "mandatRef": "PM874932" }
+                  ]
+                },
+                "abstentions": null
+              }
+            }
+          },
+          {
+            "organeRef": "PO845439",
+            "nombreMembresGroupe": "38",
+            "vote": {
+              "positionMajoritaire": "pour",
+              "decompteVoix": {
+                "nonVotants": "0",
+                "pour": "17",
+                "contre": "0",
+                "abstentions": "0",
+                "nonVotantsVolontaires": "0"
+              },
+              "decompteNominatif": {
+                "nonVotants": null,
+                "pours": {
+                  "votant": [
+                    { "acteurRef": "PA610968", "mandatRef": "PM840381" },
+                    { "acteurRef": "PA795362", "mandatRef": "PM843587" },
+                    { "acteurRef": "PA795454", "mandatRef": "PM843821" },
+                    { "acteurRef": "PA840997", "mandatRef": "PM842612" },
+                    { "acteurRef": "PA841507", "mandatRef": "PM843086" },
+                    { "acteurRef": "PA794008", "mandatRef": "PM842768" },
+                    { "acteurRef": "PA795010", "mandatRef": "PM840354" },
+                    { "acteurRef": "PA842013", "mandatRef": "PM843563" },
+                    { "acteurRef": "PA842045", "mandatRef": "PM843581" },
+                    { "acteurRef": "PA793708", "mandatRef": "PM842525" },
+                    { "acteurRef": "PA794154", "mandatRef": "PM842918" },
+                    { "acteurRef": "PA794778", "mandatRef": "PM843239" },
+                    { "acteurRef": "PA606545", "mandatRef": "PM842729" },
+                    { "acteurRef": "PA610002", "mandatRef": "PM840363" },
+                    { "acteurRef": "PA795808", "mandatRef": "PM843644" },
+                    { "acteurRef": "PA796018", "mandatRef": "PM843425" },
+                    { "acteurRef": "PA841713", "mandatRef": "PM843275" }
+                  ]
+                },
+                "contres": null,
+                "abstentions": null
+              }
+            }
+          },
+          {
+            "organeRef": "PO845454",
+            "nombreMembresGroupe": "36",
+            "vote": {
+              "positionMajoritaire": "contre",
+              "decompteVoix": {
+                "nonVotants": "1",
+                "pour": "0",
+                "contre": "4",
+                "abstentions": "0",
+                "nonVotantsVolontaires": "0"
+              },
+              "decompteNominatif": {
+                "nonVotants": {
+                  "votant": { "acteurRef": "PA719024", "mandatRef": "PM842390" }
+                },
+                "pours": null,
+                "contres": {
+                  "votant": [
+                    { "acteurRef": "PA793520", "mandatRef": "PM842582" },
+                    { "acteurRef": "PA720038", "mandatRef": "PM842921" },
+                    { "acteurRef": "PA795100", "mandatRef": "PM843335" },
+                    { "acteurRef": "PA719640", "mandatRef": "PM842831" }
+                  ]
+                },
+                "abstentions": null
+              }
+            }
+          },
+          {
+            "organeRef": "PO845470",
+            "nombreMembresGroupe": "34",
+            "vote": {
+              "positionMajoritaire": "contre",
+              "decompteVoix": {
+                "nonVotants": "0",
+                "pour": "0",
+                "contre": "6",
+                "abstentions": "0",
+                "nonVotantsVolontaires": "0"
+              },
+              "decompteNominatif": {
+                "nonVotants": null,
+                "pours": null,
+                "contres": {
+                  "votant": [
+                    { "acteurRef": "PA722070", "mandatRef": "PM843548" },
+                    { "acteurRef": "PA719778", "mandatRef": "PM842744" },
+                    { "acteurRef": "PA719052", "mandatRef": "PM842507" },
+                    { "acteurRef": "PA793398", "mandatRef": "PM842489" },
+                    { "acteurRef": "PA721844", "mandatRef": "PM843461" },
+                    { "acteurRef": "PA721458", "mandatRef": "PM843371" }
+                  ]
+                },
+                "abstentions": null
+              }
+            }
+          },
+          {
+            "organeRef": "PO845485",
+            "nombreMembresGroupe": "22",
+            "vote": {
+              "positionMajoritaire": "pour",
+              "decompteVoix": {
+                "nonVotants": "0",
+                "pour": "1",
+                "contre": "0",
+                "abstentions": "0",
+                "nonVotantsVolontaires": "0"
+              },
+              "decompteNominatif": {
+                "nonVotants": null,
+                "pours": {
+                  "votant": { "acteurRef": "PA795244", "mandatRef": "PM843749" }
+                },
+                "contres": null,
+                "abstentions": null
+              }
+            }
+          },
+          {
+            "organeRef": "PO845514",
+            "nombreMembresGroupe": "17",
+            "vote": {
+              "positionMajoritaire": "pour",
+              "decompteVoix": {
+                "nonVotants": "0",
+                "pour": "3",
+                "contre": "0",
+                "abstentions": "0",
+                "nonVotantsVolontaires": "0"
+              },
+              "decompteNominatif": {
+                "nonVotants": null,
+                "pours": {
+                  "votant": [
+                    { "acteurRef": "PA720838", "mandatRef": "PM843671" },
+                    { "acteurRef": "PA721270", "mandatRef": "PM840438" },
+                    { "acteurRef": "PA842299", "mandatRef": "PM843791" }
+                  ]
+                },
+                "contres": null,
+                "abstentions": null
+              }
+            }
+          },
+          {
+            "organeRef": "PO872880",
+            "nombreMembresGroupe": "16",
+            "vote": {
+              "positionMajoritaire": "contre",
+              "decompteVoix": {
+                "nonVotants": "0",
+                "pour": "0",
+                "contre": "3",
+                "abstentions": "0",
+                "nonVotantsVolontaires": "0"
+              },
+              "decompteNominatif": {
+                "nonVotants": null,
+                "pours": null,
+                "contres": {
+                  "votant": [
+                    { "acteurRef": "PA840701", "mandatRef": "PM842363" },
+                    { "acteurRef": "PA840773", "mandatRef": "PM842456" },
+                    { "acteurRef": "PA841183", "mandatRef": "PM842786" }
+                  ]
+                },
+                "abstentions": null
+              }
+            }
+          },
+          {
+            "organeRef": "PO840056",
+            "nombreMembresGroupe": "9",
+            "vote": {
+              "positionMajoritaire": "pour",
+              "decompteVoix": {
+                "nonVotants": "0",
+                "pour": "0",
+                "contre": "0",
+                "abstentions": "0",
+                "nonVotantsVolontaires": "0"
+              },
+              "decompteNominatif": {
+                "nonVotants": null,
+                "pours": null,
+                "contres": null,
+                "abstentions": null
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "miseAuPoint": {
+    "nonVotants": [null, null],
+    "pours": null,
+    "abstentions": [null, null],
+    "nonVotantsVolontaires": [null, null],
+    "contres": null,
+    "dysfonctionnement": {
+      "nonVotants": null,
+      "pour": null,
+      "contre": null,
+      "abstentions": null,
+      "nonVotantsVolontaires": null
+    }
+  },
+  "lieuVote": "Hémicycle"
+}

@@ -6,6 +6,10 @@ const positions = [
   { source: "abstentions", target: "abstain" },
   { source: "nonVotants", target: "nonVoting" },
 ] as const;
+const rectificationPositions = [
+  ...positions,
+  { source: "nonVotantsVolontaires", target: "nonVoting" },
+] as const;
 type RawGroup = z.infer<typeof RawScrutinSchema>["ventilationVotes"];
 function normalizeGroups(ventilation: RawGroup) {
   return (ventilation?.organe.groupes.groupe ?? []).map((group) => {
@@ -48,6 +52,17 @@ export function normalizeScrutin(raw: unknown) {
     date: source.dateScrutin,
     title: source.titre,
     text: source.objet?.referenceLegislative ?? null,
+    dossierRef: source.objet?.dossierLegislatif?.dossierRef ?? null,
+    stage:
+      source.titre
+        .match(/\(([^()]*(?:lecture|commission mixte)[^()]*)\)/i)?.[1]
+        ?.trim() ?? null,
+    rectifications: rectificationPositions.flatMap((position) =>
+      (source.miseAuPoint?.[position.source] ?? []).map((voter) => ({
+        actorId: voter.acteurRef,
+        position: position.target,
+      })),
+    ),
     totals: {
       for: source.syntheseVote.decompte.pour,
       against: source.syntheseVote.decompte.contre,

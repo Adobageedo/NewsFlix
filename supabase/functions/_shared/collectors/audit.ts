@@ -7,6 +7,7 @@ import {
 } from "./archivePage.ts";
 import { normalizeScrutin } from "./official.ts";
 import { OfficialRecordSchema, RawActorSchema } from "./schemas.ts";
+import { hasNominalCounts } from "../domain/vote.ts";
 import type { OfficialSource } from "./sources.ts";
 import { assertInstanceOf } from "../contracts/utils.ts";
 
@@ -31,7 +32,13 @@ function auditRecord({
     const vote = normalizeScrutin(raw);
     if (vote.legislature !== source.legislature)
       throw Error("wrong_legislature");
-    return "scrutin";
+    const hasConsistentVotes = vote.groups.every((group) =>
+      hasNominalCounts({
+        ...group,
+        positions: group.members.map((member) => member.position),
+      }),
+    );
+    return hasConsistentVotes ? "scrutin" : "inconsistentScrutin";
   }
   const record = OfficialRecordSchema.parse(raw);
   if (record.etatCivil !== undefined) {
@@ -55,7 +62,13 @@ export async function auditOfficialArchive({
 }) {
   const files = indexOfficialArchive(bytes);
   if (!files.length) throw Error("empty_official_archive");
-  const counts = { scrutin: 0, actor: 0, group: 0, organ: 0 };
+  const counts = {
+    scrutin: 0,
+    inconsistentScrutin: 0,
+    actor: 0,
+    group: 0,
+    organ: 0,
+  };
   if (source.format !== "official_archive") {
     let cursor: ArchiveCursor | null = { file: 0, record: 0 };
     while (cursor) {

@@ -12,6 +12,7 @@ function hasGroupMatch({
   if (!imported || imported.size !== group.size) return false;
   if (!countKeys.every((key) => imported.counts[key] === group[key]))
     return false;
+  if (group.members.length !== imported.members.length) return false;
   return group.members.every((member) =>
     imported.members.some(
       (importedMember) =>
@@ -70,7 +71,8 @@ function hasOfficialScope({
   if (vote.scope !== official.title || vote.meaning !== official.meaning)
     return false;
   return (
-    vote.legalEffect === official.legalEffect && vote.corrections.length === 0
+    vote.legalEffect === official.legalEffect &&
+    vote.corrections.length === official.rectifications.length
   );
 }
 /** Compares dossier votes and dated identities against imported official records. */
@@ -116,7 +118,7 @@ export function checkOfficialRecords({
       code: "official_scope",
       pass: hasOfficialScope({ vote, official }),
       detail:
-        "Scope and effect copied from normalized official record; unparsed rectifications remain pending",
+        "Scope, effect and distinct rectifications match the normalized official record",
     },
   ];
 }

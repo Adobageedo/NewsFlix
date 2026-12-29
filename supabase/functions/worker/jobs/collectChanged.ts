@@ -1,5 +1,5 @@
 import type { Feed } from "../../_shared/contracts/types.ts";
-import { extractMeasureRefs, parseFeed } from "../../_shared/collectors.ts";
+import { parseFeed } from "../../_shared/collectors.ts";
 import { indexOfficialArchive } from "../../_shared/collectors/archivePage.ts";
 import { ingestDocument } from "../../_shared/pipeline.ts";
 import type { WorkerContext } from "../types.ts";
@@ -28,7 +28,7 @@ export async function collectChangedSource({
           metadata: {
             title: source.title,
             date: source.date,
-            measureRefs: extractMeasureRefs(source.content),
+            measureRefs: source.measureRefs,
           },
         },
       });

@@ -55,11 +55,11 @@ export const defaultOfficialManifest = officialManifestSchema.parse({
       intervalSeconds: 900,
     },
     {
-      name: "Assemblée nationale : élus et organes actifs, XVIIe législature",
-      url: "https://data.assemblee-nationale.fr/static/openData/repository/17/amo/deputes_actifs_mandats_actifs_organes_divises/AMO40_deputes_actifs_mandats_actifs_organes_divises.json.zip",
+      name: "Assemblée nationale : élus et organes, historique depuis la XIe législature",
+      url: "https://data.assemblee-nationale.fr/static/openData/repository/17/amo/tous_acteurs_mandats_organes_xi_legislature/AMO30_tous_acteurs_tous_mandats_tous_organes_historique.json.zip",
       format: "official_json",
       legislature: 17,
-      intervalSeconds: 86400,
+      intervalSeconds: 604800,
     },
   ],
 });

@@ -30,6 +30,10 @@ for (const width of [320, 360, 390, 430, 768])
     await expect(
       page.getByRole("heading", { name: "Les clés du dossier" }).first(),
     ).toBeVisible();
+    // The browser dispatches the toggle event that persists the state asynchronously.
+    await page.waitForFunction(() =>
+      Object.values(sessionStorage).includes("open"),
+    );
     await page.reload();
     await expect(
       page.getByRole("heading", { name: "Les clés du dossier" }).first(),

@@ -61,7 +61,13 @@ it("keeps uninterpreted XML archives distinct from parsed parliamentary records"
     source: { ...source, format: "official_archive" },
   });
   expect(result.mode).toBe("archive_only");
-  expect(result.counts).toEqual({ scrutin: 0, actor: 0, group: 0, organ: 0 });
+  expect(result.counts).toEqual({
+    scrutin: 0,
+    inconsistentScrutin: 0,
+    actor: 0,
+    group: 0,
+    organ: 0,
+  });
   expect(result.hash).toMatch(/^[a-f0-9]{64}$/);
 });
 
@@ -103,7 +109,13 @@ it("keeps explicitly dated historical groups in an actor archive", async () => {
     bytes,
     source: { ...source, format: "official_json" },
   });
-  expect(result.counts).toEqual({ scrutin: 0, actor: 1, group: 1, organ: 0 });
+  expect(result.counts).toEqual({
+    scrutin: 0,
+    inconsistentScrutin: 0,
+    actor: 1,
+    group: 1,
+    organ: 0,
+  });
   expect(result.unparsedFiles).toBe(2);
   expect(parseOfficialArchive(bytes)).toHaveLength(2);
   await expect(

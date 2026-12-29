@@ -31,7 +31,7 @@ Pour vérifier les archives officielles actuelles sans clé serveur, sans écrit
 pnpm run sources check
 ```
 
-Le manifeste par défaut vérifie les scrutins et l’archive des élus/organes actifs de la XVIIe législature. Les URLs sont contrôlées à chaque exécution ; une adresse indisponible, une archive trop grande ou un format non reconnu bloque l’activation. Les scrutins sont vérifiés en entier, avec leur législature ; les acteurs et groupes passent leurs schémas avant configuration. Les groupes historiques explicitement datés sont conservés. Les déclarations `deport/DPTR*.json` et les pays `pays/GOP*.json` restent dans le ZIP privé et sont comptés comme non interprétés, sans être transformés en élus ou groupes.
+Le manifeste par défaut vérifie les scrutins et l’archive historique des élus et organes depuis la XIe législature (celle des seuls élus actifs ne permet pas de retrouver les votants ayant quitté l’Assemblée). Les URLs sont contrôlées à chaque exécution ; une adresse indisponible, une archive trop grande ou un format non reconnu bloque l’activation. Les scrutins sont vérifiés en entier, avec leur législature ; les acteurs et groupes passent leurs schémas avant configuration. Les groupes historiques explicitement datés sont conservés. Les déclarations `deport/DPTR*.json` et les pays `pays/GOP*.json` restent dans le ZIP privé et sont comptés comme non interprétés, sans être transformés en élus ou groupes.
 
 Pour activer, fournir localement `SUPABASE_URL` avec l’URL du projet hébergé, `SUPABASE_SERVICE_ROLE_KEY` et `WORKER_TOKEN`, puis exécuter :
 
@@ -44,7 +44,15 @@ Les fichiers dotenv de production à la racine sont lus comme pour le script de 
 
 `enable` refait d’abord les vérifications réelles. La configuration des sources, les secrets Vault et les deux tâches cron sont ensuite enregistrés dans une seule transaction. Une erreur annule cette activation, sans conserver une configuration partielle. L’opération peut être répétée : les tâches cron et les sources sont mises à jour sans remettre à zéro leurs points de reprise ni supprimer les autres sources déjà configurées.
 
-Le worker reçoit les premières collectes dans sa file. Il vérifie les sources dues toutes les quinze minutes et traite une tâche par minute. Les scrutins ont une cadence de quinze minutes ; l’archive des élus/organes est vérifiée quotidiennement. Les budgets IA et les contrôles de publication existants s’appliquent aux étapes éditoriales suivantes.
+Le worker reçoit les premières collectes dans sa file. Il vérifie les sources dues toutes les quinze minutes et traite une tâche par minute. Les scrutins ont une cadence de quinze minutes ; l’archive historique des élus/organes est vérifiée chaque semaine. Les budgets IA et les contrôles de publication existants s’appliquent aux étapes éditoriales suivantes.
+
+## Rattachement des articles aux scrutins
+
+Une publication est rattachée à un scrutin lorsqu’elle contient un lien vers sa page officielle (`https://www.assemblee-nationale.fr/dyn/<législature>/scrutins/<numéro>`), qui donne l’identifiant exact du vote. `referenceLegislative` est vide dans les archives réelles et ne sert plus de clé unique. Ni le thème, ni les chiffres cités ne suffisent : la presse peut les retranscrire avec une erreur. Un article sans ce lien reste en attente.
+
+Deux origines éditoriales distinctes doivent citer le même scrutin. Si le vote n’est pas encore importé, le dossier attend et sa préparation est relancée à l’import. Les fiches de scrutins, d’élus et d’organes ne créent plus de travaux de préparation.
+
+L’IA ne reçoit que le résumé du vote et ne renvoie aucun résultat : le serveur assemble totaux, groupes, votes individuels et mises au point depuis les données importées. Un chiffre de presse contraire au résultat officiel bloque la publication (`official_figures`). Les membres absents du relevé nominatif sont comptés à part. Un scrutin dont les votes nominatifs ne correspondent pas aux décomptes reste bloqué ; `sources check` les signale dans `inconsistentScrutin`.
 
 ## Ajouter une archive officielle
 

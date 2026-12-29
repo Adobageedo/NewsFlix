@@ -1,12 +1,14 @@
 import { z } from "zod";
 import type {
   Dossier as DossierSchema,
+  DossierDraft as DossierDraftSchema,
   Evidence,
   Argument,
   Article,
   Group,
 } from "./schemas.ts";
 export type Dossier = z.infer<typeof DossierSchema>;
+export type DossierDraft = z.infer<typeof DossierDraftSchema>;
 export type Evidence = z.infer<typeof Evidence>;
 export type Argument = z.infer<typeof Argument>;
 export type Article = z.infer<typeof Article>;

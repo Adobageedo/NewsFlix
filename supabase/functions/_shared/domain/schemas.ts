@@ -99,4 +99,12 @@ export const Dossier = z.object({
   ),
 });
 
+/** The editorial part requested from the model; official records and sources are assembled by the server. */
+export const DossierDraft = Dossier.omit({
+  id: true,
+  revision: true,
+  vote: true,
+  sources: true,
+}).extend({ relation: Dossier.shape.relation.optional() });
+
 export type Dossier = z.infer<typeof Dossier>;

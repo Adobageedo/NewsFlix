@@ -2,6 +2,7 @@ import type { Feed } from "../../_shared/contracts/types.ts";
 import { parseFeed } from "../../_shared/collectors.ts";
 import { indexOfficialArchive } from "../../_shared/collectors/archivePage.ts";
 import { ingestDocument } from "../../_shared/pipeline.ts";
+import { linkRelatedArticles } from "../../_shared/pipeline/related.ts";
 import type { WorkerContext } from "../types.ts";
 
 /** Stores changed feed content and schedules only formats with a record adapter. */
@@ -32,6 +33,7 @@ export async function collectChangedSource({
           },
         },
       });
+    await linkRelatedArticles(store);
     return {};
   }
   const files = indexOfficialArchive(bytes);

@@ -5,10 +5,12 @@ import type {
   JobSchema,
   ManualImportSchema,
   MembershipsSchema,
+  RecentArticlesSchema,
   VersionSchema,
   VotesSchema,
 } from "./schemas.ts";
 export type SourceVersion = z.infer<typeof VersionSchema>;
+export type RecentArticle = z.infer<typeof RecentArticlesSchema>[number];
 export type StoredVote = z.infer<typeof VotesSchema>[number];
 export type Membership = z.infer<typeof MembershipsSchema>[number];
 export type Feed = z.infer<typeof FeedSchema>;
@@ -19,6 +21,8 @@ export type RpcName =
   | "candidate_versions"
   | "candidate_versions_for_measure"
   | "data_inventory"
+  | "recent_articles"
+  | "link_articles"
   | "candidate_votes"
   | "candidate_memberships"
   | "ai_cached"

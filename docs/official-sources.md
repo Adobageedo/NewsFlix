@@ -52,9 +52,11 @@ Le worker reçoit les premières collectes dans sa file. Il vérifie les sources
 
 ## Rattachement des articles aux scrutins
 
-Une publication est rattachée à un scrutin lorsqu’elle contient un lien vers sa page officielle (`https://www.assemblee-nationale.fr/dyn/<législature>/scrutins/<numéro>`), qui donne l’identifiant exact du vote. `referenceLegislative` est vide dans les archives réelles et ne sert plus de clé unique. Ni le thème, ni les chiffres cités ne suffisent : la presse peut les retranscrire avec une erreur. Un article sans ce lien reste en attente.
+Une publication est rattachée à un scrutin lorsqu’elle contient un lien vers sa page officielle (`https://www.assemblee-nationale.fr/dyn/<législature>/scrutins/<numéro>`), qui donne l’identifiant exact du vote. `referenceLegislative` est vide dans les archives réelles et ne sert plus de clé unique. Ni le thème, ni les chiffres cités ne suffisent : la presse peut les retranscrire avec une erreur. Un article sans ce lien ne peut pas ouvrir de dossier.
 
-Deux origines éditoriales distinctes doivent citer le même scrutin. Si le vote n’est pas encore importé, le dossier attend et sa préparation est relancée à l’import. Les fiches de scrutins, d’élus et d’organes ne créent plus de travaux de préparation.
+Un article qui cite un scrutin (en pratique, ceux de LCP) sert d’ancre. À chaque relevé de presse, `pipeline/related.ts` cherche les articles d’autres médias sur le même sujet : parution à deux jours d’écart au plus, trois mots significatifs communs présents dans le titre, et un score qui favorise les mots rares. Les trois meilleurs médias sont retenus et la préparation est relancée. L’IA doit écarter un article hors sujet ; la justification du dossier distingue les médias qui citent le vote de ceux rapprochés par sujet.
+
+Deux origines éditoriales distinctes restent nécessaires, dont une au moins cite le scrutin. Si le vote n’est pas encore importé, le dossier attend et sa préparation est relancée à l’import. Les fiches de scrutins, d’élus et d’organes ne créent plus de travaux de préparation.
 
 L’IA ne reçoit que le résumé du vote et ne renvoie aucun résultat : le serveur assemble totaux, groupes, votes individuels et mises au point depuis les données importées. Un chiffre de presse contraire au résultat officiel bloque la publication (`official_figures`). Les membres absents du relevé nominatif sont comptés à part. Un scrutin dont les votes nominatifs ne correspondent pas aux décomptes reste bloqué ; `sources check` les signale dans `inconsistentScrutin`.
 

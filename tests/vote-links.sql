@@ -38,3 +38,34 @@ end $$;
 reset role;
 rollback;
 \echo 'Press sources passed: configuration, HTTPS, private access and unlinked articles held without worker time.'
+begin;
+do $$ declare lcp uuid;press uuid[];o uuid;anchor uuid;articles uuid[]:='{}';v uuid;links jsonb;result jsonb;begin
+ insert into editorial.origins(name,kind) values('Synthetic LCP','media') returning id into lcp;
+ anchor:=public.ingest_document('https://lcp.example/1',lcp,'a','Cites the vote.',null,'preview','{"title":"Vote","measureRefs":["VTANR5L17V1","VTANR5L17V2"]}');
+ for i in 1..4 loop
+ insert into editorial.origins(name,kind) values('Synthetic publisher '||i,'media') returning id into o;press:=press||o;
+ articles:=articles||public.ingest_document('https://p'||i||'.example/1',o,'b'||i,'Same subject.',null,'preview','{"title":"Same","measureRefs":[]}');
+ end loop;
+ if jsonb_array_length(public.recent_articles())<5 then raise exception 'recent press articles missing';end if;
+ delete from editorial.jobs;
+ select jsonb_agg(jsonb_build_object('anchorId',anchor,'articleId',articles[i],'score',10-i)) into links from generate_series(1,4) i;
+ if public.link_articles(links)<>3 or public.link_articles(links)<>0 then raise exception 'links not limited to three publishers or not idempotent';end if;
+ if exists(select 1 from editorial.article_links where article_version=articles[4]) then raise exception 'weakest link kept';end if;
+ if (select count(*) from editorial.jobs where key like 'link:%')<>2 then raise exception 'one preparation per measure expected after linking';end if;
+ if public.link_articles(jsonb_build_array(jsonb_build_object('anchorId',articles[1],'articleId',articles[2],'score',9),jsonb_build_object('anchorId',anchor,'articleId',anchor,'score',9)))<>0 then raise exception 'article without a vote used as anchor';end if;
+ result:=public.candidate_versions_for_measure(anchor,'VTANR5L17V1');
+ if jsonb_array_length(result)<>4 or result->0->>'linked'<>'false' or (select count(*) from jsonb_array_elements(result) c where (c->>'linked')::boolean)<>3 then raise exception 'linked coverage missing or not flagged';end if;
+ if jsonb_array_length(public.candidate_versions_for_measure(articles[1],'VTANR5L17V1'))<>0 then raise exception 'linked article became its own anchor';end if;
+ -- A corrected article loses its link until it is matched again.
+ v:=public.ingest_document('https://p1.example/1',press[1],'b1-corrected','Corrected.',null,'preview','{"title":"Same","measureRefs":[]}');
+ if jsonb_array_length(public.candidate_versions_for_measure(anchor,'VTANR5L17V1'))<>3 then raise exception 'outdated article still selected';end if;
+ if public.link_articles(jsonb_build_array(jsonb_build_object('anchorId',anchor,'articleId',v,'score',9)))<>1 then raise exception 'corrected article not linked again';end if;
+end $$;
+set local role anon;
+do $$ begin
+ begin perform public.recent_articles();raise exception 'press corpus exposed';exception when insufficient_privilege then null;end;
+ begin perform public.link_articles('[]');raise exception 'linking exposed';exception when insufficient_privilege then null;end;
+end $$;
+reset role;
+rollback;
+\echo 'Related articles passed: three publishers, idempotence, flagged coverage, corrections and private access.'

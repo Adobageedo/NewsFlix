@@ -9,6 +9,7 @@ import { createFixture } from "./fixture";
 
 const candidates = createFixture().versions.map((version) => ({
   ...version,
+  linked: false,
   url: "https://example.org/source",
   metadata: { measureRefs: ["a", "b"] },
 }));

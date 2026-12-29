@@ -71,6 +71,7 @@ export function readOfficialArchivePage({
   );
   if (!files.length) throw Error("held:empty_official_archive");
   const records: unknown[] = [];
+  const locations: string[] = [];
   let consumed = 0;
   let fileIndex = cursor.file;
   let recordIndex = cursor.record;
@@ -99,6 +100,7 @@ export function readOfficialArchivePage({
       recordIndex + 20 - records.length,
     );
     records.push(...selected);
+    locations.push(...selected.map(() => file.name));
     recordIndex += selected.length;
     if (recordIndex === values.length) {
       fileIndex++;
@@ -107,5 +109,5 @@ export function readOfficialArchivePage({
   }
   const next =
     fileIndex < files.length ? { file: fileIndex, record: recordIndex } : null;
-  return { records, next, fileCount: files.length };
+  return { records, locations, next, fileCount: files.length };
 }

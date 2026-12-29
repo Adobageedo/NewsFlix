@@ -7,6 +7,7 @@ import {
 import { normalizeScrutin } from "./official.ts";
 import { OfficialRecordSchema, RawActorSchema } from "./schemas.ts";
 import type { OfficialSource } from "./sources.ts";
+import { assertInstanceOf } from "../contracts/utils.ts";
 
 const organSchema = z.object({ uid: z.string(), codeType: z.string().min(1) });
 const groupSchema = organSchema.extend({
@@ -63,7 +64,24 @@ export async function auditOfficialArchive({
         cursor,
         index: files,
       });
-      for (const raw of page.records) counts[auditRecord({ raw, source })]++;
+      for (const [position, raw] of page.records.entries()) {
+        try {
+          counts[auditRecord({ raw, source })]++;
+        } catch (error) {
+          assertInstanceOf(error, Error);
+          if (!(error instanceof z.ZodError)) throw error;
+          const keys = Object.keys(z.record(z.unknown()).parse(raw)).slice(
+            0,
+            20,
+          );
+          throw Error(
+            `${page.locations[position]?.slice(0, 200)} [champs: ${keys.join(", ")}] : ${error.issues
+              .slice(0, 5)
+              .map((issue) => `${issue.path.join(".")}: ${issue.message}`)
+              .join("; ")}`,
+          );
+        }
+      }
       cursor = page.next;
     }
     if (source.format === "official_json" && (!counts.actor || !counts.group))

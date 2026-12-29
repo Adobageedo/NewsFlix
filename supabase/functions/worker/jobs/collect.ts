@@ -32,6 +32,7 @@ export async function collectFeed({
     url: feed.url,
     allowedHosts: feed.allowed_hosts,
     maxBytes: feed.format === "rss" ? 2_000_000 : 60_000_000,
+    timeoutMs: feed.format === "rss" ? 15000 : 45000,
     etag: cache.etag,
     lastModified: cache.last_modified,
   });

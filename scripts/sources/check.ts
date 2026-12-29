@@ -23,6 +23,7 @@ export async function checkOfficialSources({
         url: source.url,
         allowedHosts: [new URL(source.url).hostname],
         maxBytes: 60_000_000,
+        timeoutMs: 120000,
       });
       const result = await auditOfficialArchive({ bytes, source });
       report(JSON.stringify({ source: source.name, ...result }));

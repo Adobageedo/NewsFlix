@@ -4,6 +4,7 @@ type SourceInput = {
   maxBytes?: number;
   etag?: string | null;
   lastModified?: string | null;
+  timeoutMs?: number;
 };
 /** Downloads a bounded HTTPS source with conditional requests and no redirects. */
 export async function fetchSourceResponse({
@@ -12,6 +13,7 @@ export async function fetchSourceResponse({
   maxBytes = 2_000_000,
   etag,
   lastModified,
+  timeoutMs = 15000,
 }: SourceInput) {
   const destination = new URL(url);
   const hasForbiddenDestination =
@@ -28,7 +30,7 @@ export async function fetchSourceResponse({
   if (lastModified) headers.set("If-Modified-Since", lastModified);
   const response = await fetch(url, {
     redirect: "error",
-    signal: AbortSignal.timeout(15000),
+    signal: AbortSignal.timeout(timeoutMs),
     headers,
   });
   const validators = {

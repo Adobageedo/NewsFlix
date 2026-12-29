@@ -29,7 +29,7 @@ La configuration automatisée et les vérifications des archives officielles son
 
 Après déploiement, créer les secrets Vault `prisme_worker_url` (URL exacte de la fonction) et `prisme_worker_token` (même secret que WORKER_TOKEN), puis exécuter `supabase/schedule.sql`. Il planifie une collecte toutes les quinze minutes et un travail par minute via `pg_cron` et `pg_net`. Le script vérifie la présence des secrets. Ces extensions et la cadence doivent être confirmées sur le projet ; elles n’ont pas été exécutées sur un service hébergé durant cette tâche.
 
-Les lots sont persistants, bornés et idempotents. Les baux permettent une reprise après interruption. Le délai interne de collecte est 15 secondes, l’appel IA 35 secondes, le bail 90 secondes ; vérifier ces valeurs face aux limites actuelles du plan Supabase. Les durées officielles n’ont pas pu être consultées depuis cette instance.
+Les lots sont persistants, bornés et idempotents. Les baux permettent une reprise après interruption. Le délai interne de collecte est de 15 secondes pour les RSS et de 45 secondes pour les archives officielles ; l’appel IA dispose de 35 secondes et le bail de 90 secondes. Vérifier ces valeurs face aux limites actuelles du plan Supabase. Les durées officielles n’ont pas pu être consultées depuis cette instance.
 
 ## Vercel
 

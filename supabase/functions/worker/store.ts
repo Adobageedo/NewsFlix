@@ -7,6 +7,7 @@ const leasedMutations = [
   "store_actor",
   "store_group",
   "complete_import",
+  "record_feed_collection",
 ];
 /** Adapts the Supabase transport and applies the current fencing token to protected writes. */
 export function createStore({

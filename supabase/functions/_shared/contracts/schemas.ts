@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { importRecordSchema } from "../../admin/schemas.ts";
 import { Counts } from "../domain.ts";
+import { archiveCursorSchema } from "../collectors/archivePage.ts";
 export const VersionSchema = z.object({
   id: z.string(),
   hash: z.string(),
@@ -56,7 +57,7 @@ export const FeedSchema = z.object({
   origin_id: z.string(),
   access: z.enum(["full", "preview", "unavailable"]),
   allowed_hosts: z.array(z.string()),
-  format: z.enum(["rss", "scrutins", "official_json"]),
+  format: z.enum(["rss", "scrutins", "official_json", "official_archive"]),
 });
 export const JobSchema = z.object({
   id: z.string(),
@@ -74,6 +75,7 @@ export const ArchivePayloadSchema = z.object({
   hash: z.string(),
   offset: z.number().int().nonnegative(),
   importId: z.string().uuid().optional(),
+  cursor: archiveCursorSchema.optional(),
 });
 export const ManualImportSchema = importRecordSchema.pick({
   id: true,

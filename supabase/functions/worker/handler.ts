@@ -1,6 +1,5 @@
 import { z } from "zod";
 import {
-  FeedSchema,
   JobSchema,
   ManualImportPayloadSchema,
   ArchivePayloadSchema,
@@ -11,7 +10,9 @@ import { createStore, createArchiveStorage } from "./store.ts";
 import { processJob } from "./jobs/index.ts";
 import { hasWorkerAuthorization } from "./auth.ts";
 import type { WorkerContext, WorkerClient } from "./types.ts";
-const requestSchema = z.object({ action: z.enum(["collect", "work"]) });
+const requestSchema = z.object({
+  action: z.enum(["collect", "work", "health"]),
+});
 type HandlerInput = {
   request: Request;
   client: WorkerClient;
@@ -20,22 +21,6 @@ type HandlerInput = {
   model: WorkerContext["model"];
   limits: WorkerContext["limits"];
 };
-async function scheduleFeeds({ store, now }: { store: Store; now: number }) {
-  const feeds = z
-    .array(FeedSchema)
-    .parse(
-      await store.rpc({ name: "editorial_read", args: { p_table: "feeds" } }),
-    );
-  for (const feed of feeds)
-    await store.rpc({
-      name: "enqueue_job",
-      args: {
-        p_key: `collect:${feed.id}:${Math.floor(now / 900000)}`,
-        p_kind: "collect",
-        p_payload: feed,
-      },
-    });
-}
 function getImportId(job: Job) {
   if (job.kind === "manual_import")
     return ManualImportPayloadSchema.safeParse(job.payload).data?.importId;
@@ -53,6 +38,17 @@ async function recordJobFailure({
   reason: string;
 }) {
   if (!job) return;
+  if (job.kind === "collect") {
+    const feed = z.object({ id: z.string().uuid() }).safeParse(job.payload);
+    if (feed.success)
+      await store.rpc({
+        name: "record_feed_collection",
+        args: {
+          p_feed: feed.data.id,
+          p_result: { state: "failed", error: reason },
+        },
+      });
+  }
   const importId = getImportId(job);
   if (importId)
     await store.rpc({
@@ -74,7 +70,6 @@ export async function handleWorkerRequest({
   request,
   client,
   secret,
-  now,
   model,
   limits,
 }: HandlerInput) {
@@ -89,10 +84,13 @@ export async function handleWorkerRequest({
   const body = requestSchema.safeParse(input);
   if (!body.success)
     return Response.json({ state: "invalid_request" }, { status: 400 });
+  if (body.data.action === "health")
+    return Response.json({ state: "ready", collectionVersion: 1 });
   let job: Job | undefined;
   let store = createStore({ client });
   try {
-    if (body.data.action === "collect") await scheduleFeeds({ store, now });
+    if (body.data.action === "collect")
+      await store.rpc({ name: "queue_due_feeds", args: {} });
     const jobs = z
       .array(JobSchema)
       .parse(await store.rpc({ name: "claim_job", args: {} }));

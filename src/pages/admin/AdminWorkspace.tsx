@@ -6,6 +6,7 @@ import { Button } from "../../components/ui/Button";
 import { requestAdmin } from "./api";
 import { UploadForm } from "./UploadForm";
 import { ImportHistory } from "./ImportHistory";
+import { SourceHistory } from "./SourceHistory";
 type OverviewState =
   | { status: "loading"; overview: AdminOverview | null }
   | { status: "ready"; overview: AdminOverview }
@@ -84,6 +85,7 @@ export function AdminWorkspace({
       {state.status === "loading" && <p role="status">Chargement du suivi…</p>}
       {state.overview && (
         <>
+          <SourceHistory sources={state.overview.sources} />
           <UploadForm
             backend={backend}
             accessToken={accessToken}

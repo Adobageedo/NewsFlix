@@ -1,0 +1,65 @@
+import { expect, it, vi } from "vitest";
+import { strToU8, zipSync } from "fflate";
+import { checkOfficialSources } from "../scripts/sources/check";
+import { auditOfficialArchive } from "../supabase/functions/_shared/collectors/audit";
+import { officialSourceSchema } from "../supabase/functions/_shared/collectors/sources";
+
+const source = officialSourceSchema.parse({
+  name: "Synthetic scrutiny archive",
+  url: "https://data.assemblee-nationale.fr/synthetic.zip",
+  format: "scrutins",
+  legislature: 17,
+});
+const scrutin = {
+  uid: "VTANTEST",
+  numero: "1",
+  legislature: "17",
+  dateScrutin: "2025-01-01",
+  titre: "Vote synthétique",
+  syntheseVote: { decompte: { pour: 2, contre: 1, abstention: 0 } },
+};
+it("validates every page, not just the first file, before enabling a source", async () => {
+  const files = Object.fromEntries(
+    Array.from({ length: 20 }, (_, index) => [
+      `${index}.json`,
+      strToU8(JSON.stringify({ scrutin })),
+    ]),
+  );
+  const bytes = zipSync({
+    ...files,
+    "z.json": strToU8(
+      JSON.stringify({ scrutin: { ...scrutin, legislature: 16 } }),
+    ),
+  });
+  await expect(auditOfficialArchive({ bytes, source })).rejects.toThrow(
+    "wrong_legislature",
+  );
+});
+it("reports source failures without continuing as if all sources passed", async () => {
+  const download = vi.fn(async () =>
+    zipSync({ "broken.json": strToU8("broken") }),
+  );
+  await expect(
+    checkOfficialSources({
+      sources: [
+        source,
+        { ...source, url: "https://data.assemblee-nationale.fr/other.zip" },
+      ],
+      download,
+      report: () => {},
+    }),
+  ).rejects.toThrow();
+  expect(download).toHaveBeenCalledTimes(1);
+});
+it("keeps uninterpreted XML archives distinct from parsed parliamentary records", async () => {
+  const bytes = zipSync({
+    "session.xml": strToU8("<session>Source synthétique</session>"),
+  });
+  const result = await auditOfficialArchive({
+    bytes,
+    source: { ...source, format: "official_archive" },
+  });
+  expect(result.mode).toBe("archive_only");
+  expect(result.counts).toEqual({ scrutin: 0, actor: 0, group: 0, organ: 0 });
+  expect(result.hash).toMatch(/^[a-f0-9]{64}$/);
+});

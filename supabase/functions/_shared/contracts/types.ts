@@ -31,6 +31,11 @@ export type RpcName =
   | "store_actor"
   | "store_group"
   | "get_import"
+  | "feed_cache"
+  | "record_feed_collection"
+  | "queue_due_feeds"
+  | "enable_official_automation"
+  | "official_source_status"
   | "complete_import";
 export type RpcRequest = { name: RpcName; args: Record<string, unknown> };
 export interface Store {

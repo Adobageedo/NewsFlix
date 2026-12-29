@@ -98,3 +98,82 @@ it("keeps historically distinct mandates when normalizing an actor", () => {
   ]);
   expect(actor?.mandates[0]?.end).toBe("2025-01-01");
 });
+
+it("accepts the official plural abstentions field and null empty vote lists without inventing counts", () => {
+  const raw = {
+    uid: "VTANTEST",
+    numero: "1",
+    legislature: "17",
+    dateScrutin: "2025-01-01",
+    titre: "Scrutin synthétique",
+    objet: { referenceLegislative: null },
+    syntheseVote: { decompte: { pour: "1", contre: "0", abstentions: "0" } },
+    ventilationVotes: {
+      organe: {
+        groupes: {
+          groupe: {
+            organeRef: "POTEST",
+            nombreMembresGroupe: "1",
+            vote: {
+              decompteVoix: {
+                pour: "1",
+                contre: "0",
+                abstention: "0",
+                nonVotant: "0",
+              },
+              decompteNominatif: {
+                pours: { votant: { acteurRef: "PATEST", mandatRef: "PMTEST" } },
+                contres: null,
+                abstentions: null,
+                nonVotants: null,
+              },
+            },
+          },
+        },
+      },
+    },
+  };
+  const result = normalizeScrutin(raw);
+  expect(result.text).toBeNull();
+  expect(result.totals).toEqual({ for: 1, against: 0, abstain: 0 });
+  expect(result.groups[0]?.members).toHaveLength(1);
+  const withPluralGroupCounts = {
+    ...raw,
+    ventilationVotes: {
+      organe: {
+        groupes: {
+          groupe: {
+            ...raw.ventilationVotes.organe.groupes.groupe,
+            vote: {
+              ...raw.ventilationVotes.organe.groupes.groupe.vote,
+              decompteVoix: {
+                pour: "1",
+                contre: "0",
+                abstentions: "0",
+                nonVotants: "0",
+              },
+            },
+          },
+        },
+      },
+    },
+  };
+  expect(normalizeScrutin(withPluralGroupCounts).groups[0]?.counts).toEqual({
+    for: 1,
+    against: 0,
+    abstain: 0,
+    nonVoting: 0,
+  });
+  expect(() =>
+    normalizeScrutin({
+      ...raw,
+      syntheseVote: { decompte: { pour: 1, contre: 0 } },
+    }),
+  ).toThrow();
+  expect(() =>
+    normalizeScrutin({
+      ...raw,
+      syntheseVote: { decompte: { pour: 1, contre: 0, abstentions: null } },
+    }),
+  ).toThrow();
+});

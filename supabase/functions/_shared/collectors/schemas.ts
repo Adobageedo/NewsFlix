@@ -1,6 +1,8 @@
 import { z } from "zod";
 const text = z.union([z.string(), z.number()]).transform(String);
-const count = z.coerce.number().int().nonnegative();
+const count = z
+  .union([z.number(), z.string().regex(/^[0-9]+$/)])
+  .pipe(z.coerce.number().int().nonnegative());
 const listOf = <SCHEMA extends z.ZodTypeAny>(schema: SCHEMA) =>
   z.preprocess((value) => {
     if (value == null) return [];
@@ -13,20 +15,36 @@ const rawGroup = z.object({
   organeRef: z.string(),
   nombreMembresGroupe: count,
   vote: z.object({
-    decompteVoix: z.object({
-      pour: count.default(0),
-      contre: count.default(0),
-      abstention: count.default(0),
-      nonVotant: count.default(0),
-    }),
+    decompteVoix: z.union([
+      z.object({
+        pour: count,
+        contre: count,
+        abstention: count,
+        nonVotant: count,
+      }),
+      z
+        .object({
+          pour: count,
+          contre: count,
+          abstentions: count,
+          nonVotants: count,
+        })
+        .transform(({ pour, contre, abstentions, nonVotants }) => ({
+          pour,
+          contre,
+          abstention: abstentions,
+          nonVotant: nonVotants,
+        })),
+    ]),
     decompteNominatif: z
       .object({
-        pours: nominalVotes.optional(),
-        contres: nominalVotes.optional(),
-        abstentions: nominalVotes.optional(),
-        nonVotants: nominalVotes.optional(),
+        pours: nominalVotes.nullish(),
+        contres: nominalVotes.nullish(),
+        abstentions: nominalVotes.nullish(),
+        nonVotants: nominalVotes.nullish(),
       })
-      .default({}),
+      .nullish()
+      .transform((value) => value ?? {}),
   }),
 });
 export const RawScrutinSchema = z
@@ -34,11 +52,20 @@ export const RawScrutinSchema = z
     uid: z.string(),
     numero: text,
     legislature: count,
-    dateScrutin: z.string(),
+    dateScrutin: z.string().date(),
     titre: z.string(),
-    objet: z.object({ referenceLegislative: z.string().optional() }).optional(),
+    objet: z.object({ referenceLegislative: z.string().nullish() }).nullish(),
     syntheseVote: z.object({
-      decompte: z.object({ pour: count, contre: count, abstention: count }),
+      decompte: z.union([
+        z.object({ pour: count, contre: count, abstention: count }),
+        z
+          .object({ pour: count, contre: count, abstentions: count })
+          .transform(({ pour, contre, abstentions }) => ({
+            pour,
+            contre,
+            abstention: abstentions,
+          })),
+      ]),
     }),
     ventilationVotes: z
       .object({
@@ -53,9 +80,9 @@ const uid = z.union([
 ]);
 const mandate = z.object({
   uid: z.string(),
-  legislature: count.default(0),
-  dateDebut: z.string(),
-  dateFin: z.string().nullable().default(null),
+  legislature: count.nullish().transform((value) => value ?? 0),
+  dateDebut: z.string().date(),
+  dateFin: z.string().date().nullable().default(null),
   organes: z.object({ organeRef: listOf(z.string()) }).optional(),
 });
 export const RawActorSchema = z

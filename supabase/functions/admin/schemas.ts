@@ -93,6 +93,21 @@ export const adminRequestSchema = z.discriminatedUnion("action", [
   importActionSchema.extend({ action: z.literal("retry") }).strict(),
 ]);
 export const adminOverviewSchema = z.object({
+  sources: z
+    .array(
+      z.object({
+        url: z.string().url(),
+        format: z.string(),
+        enabled: z.boolean(),
+        intervalSeconds: z.number(),
+        checkedAt: z.string().nullable(),
+        lastSuccess: z.string().nullable(),
+        bytes: z.number().nullable(),
+        fileCount: z.number().nullable(),
+        error: z.string().nullable(),
+      }),
+    )
+    .optional(),
   imports: z.array(importRecordSchema),
   jobs: z.array(
     z.object({

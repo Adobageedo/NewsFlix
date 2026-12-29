@@ -17,6 +17,7 @@
     "check": "npm run typecheck && npm run lint && npm run test:format && npm test && npm run build && npm run check:edge",
     "deploy": "tsx scripts/deploy/index.ts",
     "deploy:prod": "tsx scripts/deploy/index.ts prod",
+    "sources": "NODE_USE_ENV_PROXY=1 tsx scripts/sources/index.ts",
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {

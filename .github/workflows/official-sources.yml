@@ -1,0 +1,33 @@
+name: Official source audit
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "20 4 * * *"
+  pull_request:
+    paths:
+      - "supabase/functions/_shared/collectors/**"
+      - "scripts/sources/**"
+      - ".github/workflows/official-sources.yml"
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Download and validate official archives without enabling feeds
+        run: |
+          set -o pipefail
+          npm run sources -- check 2>&1 | tee official-source-audit.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: official-source-audit
+          path: official-source-audit.log
+          retention-days: 7

@@ -97,6 +97,8 @@ Cette opération est réservée au propriétaire du backend. Le frontend ne peut
 
 ## 5. Activer les traitements de fond
 
+Pour vérifier et activer la récupération planifiée des archives officielles avec leurs points de reprise, suivre [Récupération automatique des sources](official-sources.md). Les commandes `pnpm run sources check`, `enable` et `status` séparent la vérification réelle, l’activation et le suivi. L’activation configure Vault et les deux tâches cron en une seule transaction.
+
 Dans Supabase Vault, créer `prisme_worker_url` avec l’URL exacte `/functions/v1/worker` et `prisme_worker_token` avec le même secret que `WORKER_TOKEN`. Exécuter `supabase/schedule.sql` pour la collecte et le traitement des files. Vérifier les extensions `pg_cron` et `pg_net`, leurs journaux, les limites du plan et la cadence.
 
 Le dépôt d’un fichier le met en file. Sans invocation du worker, il reste en attente. L’admin affiche les imports, les tâches et les raisons bloquantes, sans forcer une publication.

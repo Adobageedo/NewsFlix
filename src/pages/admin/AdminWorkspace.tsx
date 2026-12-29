@@ -1,16 +1,12 @@
-import { useCallback, useEffect, useState } from "react";
 import type { BrowserBackend } from "../../lib/backend";
-import type { AdminOverview } from "../../../supabase/functions/admin/types";
 import { Notice } from "../../components/ui/Notice";
 import { Button } from "../../components/ui/Button";
-import { requestAdmin } from "./api";
+import { useAdminOverview } from "./useAdminOverview";
 import { UploadForm } from "./UploadForm";
 import { ImportHistory } from "./ImportHistory";
 import { SourceHistory } from "./SourceHistory";
-type OverviewState =
-  | { status: "loading"; overview: AdminOverview | null }
-  | { status: "ready"; overview: AdminOverview }
-  | { status: "error"; overview: AdminOverview | null; message: string };
+import { AdminOperations } from "./AdminOperations";
+import { DataSummary } from "./DataSummary";
 /** The administrator-only source intake and import monitoring workspace. */
 export function AdminWorkspace({
   backend,
@@ -19,64 +15,7 @@ export function AdminWorkspace({
   backend: BrowserBackend;
   accessToken: string;
 }) {
-  const [state, setState] = useState<OverviewState>({
-    status: "loading",
-    overview: null,
-  });
-  const refresh = useCallback(async () => {
-    setState((previous) => ({
-      status: "loading",
-      overview: previous.overview,
-    }));
-    const result = await requestAdmin({
-      backend,
-      accessToken,
-      request: { action: "overview" },
-    });
-    if (result.kind === "overview") {
-      setState({ status: "ready", overview: result.overview });
-      return;
-    }
-    const message =
-      result.kind === "error"
-        ? result.message
-        : "Le suivi des imports est indisponible.";
-    setState((previous) => ({
-      status: "error",
-      overview: previous.overview,
-      message,
-    }));
-  }, [backend, accessToken]);
-  useEffect(() => {
-    void refresh();
-  }, [refresh]);
-  const retry = useCallback(
-    async (importId: string) => {
-      setState((previous) => ({
-        status: "loading",
-        overview: previous.overview,
-      }));
-      const result = await requestAdmin({
-        backend,
-        accessToken,
-        request: { action: "retry", importId },
-      });
-      if (result.kind === "retried") {
-        await refresh();
-        return;
-      }
-      const message =
-        result.kind === "error"
-          ? result.message
-          : "Cet import ne peut pas être relancé.";
-      setState((previous) => ({
-        status: "error",
-        overview: previous.overview,
-        message,
-      }));
-    },
-    [backend, accessToken, refresh],
-  );
+  const { state, refresh, retry } = useAdminOverview({ backend, accessToken });
   return (
     <>
       {state.status === "error" && (
@@ -85,6 +24,13 @@ export function AdminWorkspace({
       {state.status === "loading" && <p role="status">Chargement du suivi…</p>}
       {state.overview && (
         <>
+          <DataSummary inventory={state.overview.inventory} />
+          <AdminOperations
+            backend={backend}
+            accessToken={accessToken}
+            inventory={state.overview.inventory}
+            onUpdated={refresh}
+          />
           <SourceHistory sources={state.overview.sources} />
           <UploadForm
             backend={backend}

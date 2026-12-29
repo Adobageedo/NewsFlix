@@ -14,6 +14,28 @@ export async function performAdminAction({
   services: AdminServices;
 }): Promise<AdminResponse> {
   switch (request.action) {
+    case "fetch_sources": {
+      if (!request.assembly && !request.press)
+        return {
+          kind: "error",
+          code: "empty_selection",
+          message:
+            "Sélectionnez les données de l’Assemblée ou les articles de journaux.",
+        };
+      return {
+        kind: "fetch_requested",
+        result: await services.fetchSources({
+          userId,
+          assembly: request.assembly,
+          press: request.press,
+        }),
+      };
+    }
+    case "generate_today":
+      return {
+        kind: "generation_requested",
+        result: await services.generateToday(userId),
+      };
     case "overview":
       return { kind: "overview", overview: await services.getOverview(userId) };
     case "create": {

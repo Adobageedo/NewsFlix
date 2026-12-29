@@ -9,7 +9,7 @@
 
 ## Projet Supabase hébergé
 
-Créer un projet, lier la CLI au projet choisi et appliquer les migrations avec `supabase db push`. Déployer `supabase functions deploy worker` et `supabase functions deploy admin`. La vérification JWT de la fonction est désactivée car la fonction vérifie elle-même `Authorization: Bearer WORKER_TOKEN` ; ne jamais déployer sans un token long généré aléatoirement et réservé au serveur.
+Créer un projet, lier la CLI au projet choisi et appliquer les migrations avec `supabase db push`. Cette commande ne déploie pas les fonctions : exécuter aussi `supabase functions deploy admin --use-api` et `supabase functions deploy worker --use-api`. Leur fichier partagé de dépendances est déclaré dans `supabase/config.toml`. La vérification JWT automatique est désactivée : `admin` vérifie la session Supabase et le droit administrateur ; `worker` vérifie lui-même `Authorization: Bearer WORKER_TOKEN`. Ne jamais déployer le worker sans un token long généré aléatoirement et réservé au serveur.
 
 `SUPABASE_URL` et `SUPABASE_SERVICE_ROLE_KEY` sont fournis au runtime des fonctions Supabase. Configurer côté serveur :
 

@@ -7,5 +7,7 @@ port = 54322
 major_version = 17
 [functions.worker]
 verify_jwt = false
+import_map = "./functions/deno.json"
 [functions.admin]
 verify_jwt = false
+import_map = "./functions/deno.json"

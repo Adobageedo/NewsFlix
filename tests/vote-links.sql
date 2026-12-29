@@ -81,17 +81,24 @@ end $$;
 rollback;
 \echo 'Import priority passed: identities before votes.'
 begin;
-do $$ declare o uuid;v uuid;plan text;line text;begin
+do $$ declare o uuid;v uuid;plan text;line text;body text;mode text;begin
  insert into editorial.origins(name,kind) values('Synthetic volume','institution') returning id into o;
  insert into editorial.documents(url,origin_id) values('https://volume.example/1',o) returning id into v;
  insert into editorial.versions(document_id,hash,content,access) values(v,'h','{}','full') returning id into v;
- insert into editorial.scrutins(id,legislature,number,date) select 'VOLUME'||i,99,i::text,'2025-01-01' from generate_series(1,3000) i;
- insert into editorial.vote_revisions(scrutin_id,source_version,official) select 'VOLUME'||i,v,jsonb_build_object('id','VOLUME'||i,'text',case when i=7 then 'TEXTE7' end) from generate_series(1,3000) i;
+ insert into editorial.scrutins(id,legislature,number,date,text_ref) select 'VOLUME'||i,99,i::text,'2025-01-01',case when i=7 then 'TEXTE7' end from generate_series(1,3000) i;
+ insert into editorial.vote_revisions(scrutin_id,source_version,official) select 'VOLUME'||i,v,jsonb_build_object('id','VOLUME'||i) from generate_series(1,3000) i;
  update editorial.scrutins s set current_revision=r.id from editorial.vote_revisions r where r.scrutin_id=s.id and s.legislature=99;
+ insert into editorial.group_votes select id,'G'||g,10,'{}' from editorial.vote_revisions,generate_series(1,12) g;
  if jsonb_array_length(public.candidate_votes(array['VOLUME3']))<>1 or jsonb_array_length(public.candidate_votes(array['TEXTE7']))<>1 or jsonb_array_length(public.candidate_votes(array['VOLUME7','TEXTE7']))<>1 then raise exception 'vote missing or duplicated';end if;
- analyze editorial.vote_revisions;
- for line in execute 'explain select id from editorial.vote_revisions where official->>''text'' is not null and official->>''text''=any(array[''TEXTE7''])' loop plan:=concat(plan,line);end loop;
- if plan like '%Seq Scan%' then raise exception 'every vote is read to find one: %',plan;end if;
+ -- Checks the function's own query with both kinds of plan the server may choose.
+ select replace(prosrc,'p_refs','$1') into body from pg_proc where proname='candidate_votes';
+ execute 'prepare vote_lookup(text[]) as '||body;
+ foreach mode in array array['force_generic_plan','force_custom_plan'] loop
+ perform set_config('plan_cache_mode',mode,true);plan:='';
+ for line in execute 'explain execute vote_lookup(array[''VOLUME3''])' loop plan:=concat(plan,line,chr(10));end loop;
+ if plan ~ 'Seq Scan on (vote_revisions|group_votes)' then raise exception 'every vote is read to find one: %',plan;end if;
+ end loop;
+ deallocate vote_lookup;
 end $$;
 rollback;
 \echo 'Vote selection passed: one result per vote, without reading every record.'

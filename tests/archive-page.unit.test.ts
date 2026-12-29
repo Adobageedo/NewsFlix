@@ -5,11 +5,11 @@ import { readOfficialArchivePage } from "../supabase/functions/_shared/collector
 it("does not parse an invalid record outside the current bounded page", () => {
   const files = Object.fromEntries(
     Array.from({ length: 20 }, (_, index) => [
-      `${String(index).padStart(2, "0")}.json`,
+      `${String(index + 1).padStart(2, "0")}.json`,
       strToU8(JSON.stringify({ scrutin: { uid: String(index) } })),
     ]),
   );
-  const bytes = zipSync({ ...files, "99.json": strToU8("invalid JSON") });
+  const bytes = zipSync({ ...files, "00.json": strToU8("invalid JSON") });
   const first = readOfficialArchivePage({
     bytes,
     format: "scrutins",

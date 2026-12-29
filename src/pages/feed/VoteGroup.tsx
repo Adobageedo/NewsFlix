@@ -70,7 +70,9 @@ export function VoteGroup({
       <small>
         Dénominateur : <FormattedNumber value={total} /> votants.{" "}
         <FormattedNumber value={group.nonVoting} /> non-votants recensés
-        séparément.
+        séparément.{" "}
+        <FormattedNumber value={group.size - group.members.length} /> membres
+        sans vote enregistré, absents du relevé officiel.
       </small>
       <Arguments arguments={group.arguments} />
       <h4>Les élus et leurs votes</h4>

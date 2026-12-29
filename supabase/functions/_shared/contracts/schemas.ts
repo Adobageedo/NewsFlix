@@ -12,7 +12,11 @@ export const VersionSchema = z.object({
   origin: z.string(),
   url: z.string().url(),
   metadata: z
-    .object({ measureRefs: z.array(z.string()).default([]) })
+    .object({
+      measureRefs: z.array(z.string()).default([]),
+      kind: z.string().optional(),
+      date: z.string().nullish(),
+    })
     .passthrough()
     .default({}),
 });
@@ -24,6 +28,7 @@ const officialMember = z.object({
   position: z.enum(["for", "against", "abstain", "nonVoting"]),
 });
 export const OfficialVoteSchema = z.object({
+  id: z.string(),
   number: z.string(),
   legislature: z.number(),
   date: z.string(),
@@ -31,6 +36,11 @@ export const OfficialVoteSchema = z.object({
   meaning: z.string(),
   legalEffect: z.string(),
   text: z.string().nullable(),
+  dossierRef: z.string().nullable(),
+  stage: z.string().nullable(),
+  rectifications: z.array(
+    officialMember.pick({ actorId: true, position: true }),
+  ),
   totals: Counts.omit({ nonVoting: true }),
   groups: z.array(
     z.object({
@@ -41,7 +51,13 @@ export const OfficialVoteSchema = z.object({
     }),
   ),
 });
-export const VotesSchema = z.array(z.object({ official: OfficialVoteSchema }));
+export const VotesSchema = z.array(
+  z.object({
+    source_version: z.string(),
+    group_names: z.record(z.string()),
+    official: OfficialVoteSchema,
+  }),
+);
 export const MembershipsSchema = z.array(
   z.object({
     actor_id: z.string(),

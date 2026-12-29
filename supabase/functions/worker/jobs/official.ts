@@ -26,7 +26,10 @@ export async function importScrutin({
       content: JSON.stringify(raw),
       author: "Assemblée nationale",
       access: "full",
-      metadata: { measureRefs: vote.text ? [vote.text] : [], kind: "scrutin" },
+      metadata: {
+        measureRefs: vote.text ? [vote.id, vote.text] : [vote.id],
+        kind: "scrutin",
+      },
     },
   });
   await store.rpc({

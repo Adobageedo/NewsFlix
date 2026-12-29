@@ -47,6 +47,9 @@ const rawGroup = z.object({
       .transform((value) => value ?? {}),
   }),
 });
+const rectifiedVoters = listOf(
+  z.object({ votant: listOf(z.object({ acteurRef: z.string() })) }).nullable(),
+).transform((entries) => entries.flatMap((entry) => entry?.votant ?? []));
 export const RawScrutinSchema = z
   .object({
     uid: z.string(),
@@ -54,7 +57,21 @@ export const RawScrutinSchema = z
     legislature: count,
     dateScrutin: z.string().date(),
     titre: z.string(),
-    objet: z.object({ referenceLegislative: z.string().nullish() }).nullish(),
+    objet: z
+      .object({
+        referenceLegislative: z.string().nullish(),
+        dossierLegislatif: z.object({ dossierRef: z.string() }).nullish(),
+      })
+      .nullish(),
+    miseAuPoint: z
+      .object({
+        pours: rectifiedVoters,
+        contres: rectifiedVoters,
+        abstentions: rectifiedVoters,
+        nonVotants: rectifiedVoters,
+        nonVotantsVolontaires: rectifiedVoters,
+      })
+      .nullish(),
     syntheseVote: z.object({
       decompte: z.union([
         z.object({ pour: count, contre: count, abstention: count }),

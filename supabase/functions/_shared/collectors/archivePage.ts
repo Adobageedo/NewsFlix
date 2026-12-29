@@ -16,7 +16,7 @@ export function isActorAuxiliaryEntry(name: string) {
   return /(?:^|\/)(?:deport\/DPTR|pays\/GOP)[^/]+\.json$/i.test(name);
 }
 
-/** Indexes bounded ZIP entries without expanding their contents. */
+/** Indexes bounded ZIP entries, groups first then most recent identifiers, without expanding their contents. */
 export function indexOfficialArchive(bytes: Uint8Array) {
   if (bytes.length > 60_000_000) throw Error("archive_too_large");
   const files: ArchiveFile[] = [];
@@ -39,7 +39,7 @@ export function indexOfficialArchive(bytes: Uint8Array) {
   });
   return files.sort((a, b) => {
     const order = Number(isOrgan(b.name)) - Number(isOrgan(a.name));
-    return order || a.name.localeCompare(b.name, "en");
+    return order || b.name.localeCompare(a.name, "en", { numeric: true });
   });
 }
 function readRecords({

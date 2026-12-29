@@ -61,10 +61,12 @@ export async function prepareDossier({
     code: "measure_identity",
     pass:
       refs.includes(measureId) &&
-      candidates.every((version) =>
-        version.metadata.measureRefs.includes(measureId),
+      candidates.every(
+        (version) =>
+          version.linked || version.metadata.measureRefs.includes(measureId),
       ),
-    detail: "Exact measure identifier on every selected source",
+    detail:
+      "Exact measure identifier on every source, except coverage linked to one of them",
   });
   const revision = await store.rpc({
     name: "save_revision",

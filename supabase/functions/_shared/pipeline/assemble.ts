@@ -104,6 +104,22 @@ function isNewsOfVote({
   const delay = (published - Date.parse(official.date)) / dayMs;
   return delay >= 0 && delay <= maxNewsDelayDays;
 }
+function getOrigins(versions: SourceVersion[]) {
+  return [...new Set(versions.map((version) => version.origin))].join(", ");
+}
+function getJustification({
+  official,
+  publications,
+}: {
+  official: Official;
+  publications: SourceVersion[];
+}) {
+  const citing = publications.filter((version) => !version.linked);
+  const linked = publications.filter((version) => version.linked);
+  const base = `Publications renvoyant au scrutin officiel n° ${official.number} de la ${official.legislature}e législature : ${getOrigins(citing)}.`;
+  if (!linked.length) return base;
+  return `${base} Rapprochées par sujet et par date, sans renvoi direct au scrutin : ${getOrigins(linked)}.`;
+}
 /** Describes the measure from the official record cited by every selected publication. */
 export function buildRelation({
   record,
@@ -125,7 +141,7 @@ export function buildRelation({
     textVersion: undocumented,
     measureId: official.id,
     stage: official.stage ?? undocumented,
-    justification: `Les publications retenues renvoient au scrutin officiel n° ${official.number} de la ${official.legislature}e législature.`,
+    justification: getJustification({ official, publications }),
     evidence: {
       versionId: source_version,
       quote: `"uid":"${official.id}"`,
@@ -149,6 +165,13 @@ export function assembleDossier({
   record: StoredVote | undefined;
   histories: Membership[];
 }) {
+  // Linked coverage left out by the model is off topic: it must not appear as a source.
+  const citedIds = new Set(
+    [...draft.articles, ...draft.arguments].map(
+      ({ evidence }) => evidence.versionId,
+    ),
+  );
+  const isUsed = ({ id, linked }: SourceVersion) => !linked || citedIds.has(id);
   const vote = record
     ? buildVote({
         record,
@@ -161,9 +184,11 @@ export function assembleDossier({
     id,
     revision: 1,
     date: record?.official.date ?? draft.date,
-    relation: record ? buildRelation({ record, publications }) : draft.relation,
+    relation: record
+      ? buildRelation({ record, publications: publications.filter(isUsed) })
+      : draft.relation,
     vote,
-    sources: candidates.map((version) => ({
+    sources: candidates.filter(isUsed).map((version) => ({
       id: version.id,
       hash: version.hash,
       url: version.url,

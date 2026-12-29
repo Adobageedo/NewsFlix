@@ -11,6 +11,8 @@ export const VersionSchema = z.object({
   access: z.enum(["full", "preview", "unavailable"]),
   origin: z.string(),
   url: z.string().url(),
+  /** True when the article was matched to a source citing the vote, without citing it itself. */
+  linked: z.boolean().default(false),
   metadata: z
     .object({
       measureRefs: z.array(z.string()).default([]),
@@ -21,6 +23,16 @@ export const VersionSchema = z.object({
     .default({}),
 });
 export const VersionsSchema = z.array(VersionSchema);
+export const RecentArticlesSchema = z.array(
+  z.object({
+    id: z.string().uuid(),
+    origin: z.string(),
+    title: z.string(),
+    excerpt: z.string(),
+    date: z.string().nullable(),
+    measureRefs: z.array(z.string()),
+  }),
+);
 const officialMember = z.object({
   actorId: z.string(),
   mandateId: z.string(),

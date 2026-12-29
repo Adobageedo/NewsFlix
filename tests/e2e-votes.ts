@@ -27,6 +27,7 @@ const origins = [
   "22222222-2222-4222-8222-222222222222",
   "33333333-3333-4333-8333-333333333333",
 ] as const;
+const linkedVoteId = scrutinIds[0];
 const text = "Les députés ont adopté le texte.";
 async function importIdentities(raw: unknown) {
   const source = await ingestDocument({
@@ -79,9 +80,24 @@ try {
             content: text,
             author: null,
             access: "preview",
-            metadata: { measureRefs: [id] },
+            // For the first vote, only the first publisher cites the official page.
+            metadata: {
+              measureRefs: id === linkedVoteId && versionIds.length ? [] : [id],
+            },
           },
         }),
+      );
+    if (id === linkedVoteId)
+      assert.equal(
+        await store.rpc({
+          name: "link_articles",
+          args: {
+            p_links: [
+              { anchorId: versionIds[0], articleId: versionIds[1], score: 5 },
+            ],
+          },
+        }),
+        1,
       );
     await database.query("delete from editorial.attempts");
     await database.query("delete from editorial.jobs");
@@ -111,6 +127,12 @@ try {
     published.map(({ payload }) => payload.vote?.totals.for),
     [146, 105, 231, 305],
   );
+  assert.deepEqual(
+    published.map(({ payload }) =>
+      payload.relation.justification.includes("sans renvoi direct"),
+    ),
+    [false, false, false, true],
+  );
   await importScrutin({
     raw: {
       ...z.object({}).passthrough().parse(readScrutin("VTANR5L17V852")),
@@ -124,7 +146,7 @@ try {
     3,
   );
   console.log(
-    "E2E votes passed: four official votes published, corrected vote withdrawn. Synthetic press, identities and model.",
+    "E2E votes passed: four official votes published, one with coverage linked by subject, corrected vote withdrawn. Synthetic press, identities and model.",
   );
   await database.query("rollback");
 } finally {

@@ -59,7 +59,7 @@ export async function readCandidates({
   const candidates = versions
     .filter((version) => {
       if (!version.current) return false;
-      if (version.id === anchor?.id) return true;
+      if (version.id === anchor?.id || version.linked) return true;
       return version.metadata.measureRefs.some((ref) => refs.includes(ref));
     })
     .slice(0, 6);
@@ -108,7 +108,7 @@ export async function prepareExtraction({
     JSON.stringify({
       versions: candidates.map((version) => [version.id, version.hash]).sort(),
       model: limits.model,
-      prompt: 3,
+      prompt: 4,
       refs: [...refs].sort(),
     }),
   );

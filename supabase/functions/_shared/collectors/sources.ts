@@ -52,7 +52,7 @@ export const defaultOfficialManifest = officialManifestSchema.parse({
       url: "https://data.assemblee-nationale.fr/static/openData/repository/17/loi/scrutins/Scrutins.json.zip",
       format: "scrutins",
       legislature: 17,
-      intervalSeconds: 900,
+      intervalSeconds: 604800,
     },
     {
       name: "Assemblée nationale : élus et organes, historique depuis la XIe législature",

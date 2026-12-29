@@ -37,6 +37,7 @@ export type RpcName =
   | "record_feed_collection"
   | "queue_due_feeds"
   | "enable_official_automation"
+  | "configure_press_sources"
   | "official_source_status"
   | "complete_import";
 export type RpcRequest = { name: RpcName; args: Record<string, unknown> };

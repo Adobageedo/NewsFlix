@@ -3,8 +3,8 @@ begin;
 insert into editorial.origins(id,name,kind) values('11111111-1111-4111-8111-111111111111','Test institution','institution');
 do $$
 declare v uuid;v2 uuid;job editorial.jobs;rev uuid;payload jsonb;checks jsonb;begin
- v:=public.ingest_document('https://example.org/a','11111111-1111-4111-8111-111111111111','hash-1','Version 1','Auteur','full','{}');
- v2:=public.ingest_document('https://example.org/a','11111111-1111-4111-8111-111111111111','hash-1','Version 1','Auteur','full','{}');
+ v:=public.ingest_document('https://example.org/a','11111111-1111-4111-8111-111111111111','hash-1','Version 1','Auteur','full','{"measureRefs":["m"]}');
+ v2:=public.ingest_document('https://example.org/a','11111111-1111-4111-8111-111111111111','hash-1','Version 1','Auteur','full','{"measureRefs":["m"]}');
  if v<>v2 or (select count(*) from editorial.versions)<>1 then raise exception 'idempotence failed';end if;
  select * into job from public.claim_job();
  if job.id is null or job.attempts<>1 then raise exception 'claim failed';end if;

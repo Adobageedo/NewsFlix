@@ -8,9 +8,10 @@ import {
 import { assertInstanceOf } from "../../supabase/functions/_shared/contracts/utils.ts";
 import { checkOfficialSources } from "./check.ts";
 import { connectSourceAutomation } from "./client.ts";
+import { deploySourceBackend } from "./deploy.ts";
 
 const args = z
-  .tuple([z.enum(["check", "enable", "status"])])
+  .tuple([z.enum(["check", "enable", "setup", "status"])])
   .rest(z.string())
   .safeParse(process.argv.slice(2));
 try {
@@ -20,7 +21,7 @@ try {
       (args.data.length !== 3 || args.data[1] !== "--manifest"))
   )
     throw Error(
-      "Usage : pnpm run sources check|enable|status [--manifest chemin.json]",
+      "Usage : pnpm run sources check|enable|setup|status [--manifest chemin.json]",
     );
   const [action, , manifestPath] = args.data;
   const manifest = manifestPath
@@ -43,11 +44,13 @@ try {
     console.log("Sources vérifiées. Aucune écriture distante ni activation.");
   } else {
     const root = fileURLToPath(new URL("../../", import.meta.url));
+    if (action === "setup") await deploySourceBackend({ root });
     const { client, workerUrl, token } = await connectSourceAutomation({
       root,
       inherited: process.env,
+      verifyWorker: action !== "status",
     });
-    if (action === "enable") {
+    if (action === "enable" || action === "setup") {
       const { error } = await client.rpc("enable_official_automation", {
         p_sources: manifest.sources,
         p_worker_url: workerUrl,

@@ -6,6 +6,14 @@ La collecte s’exécute dans Supabase, même lorsque le Mac est éteint. Elle c
 
 Depuis la racine du dépôt, après récupération de `main` :
 
+Si la CLI Supabase est déjà connectée au bon projet et les variables serveur décrites ci-dessous sont configurées, une seule commande vérifie les archives, applique les migrations, déploie les fonctions puis active la planification :
+
+```sh
+pnpm run sources setup
+```
+
+Une étape en échec arrête la suite. Cette commande modifie le backend du projet lié ; `check` reste disponible pour une vérification sans écriture distante. Pour effectuer les étapes de déploiement séparément :
+
 ```sh
 npm ci
 supabase db push
@@ -64,5 +72,7 @@ Les archives sont limitées à 60 Mo compressés, 100 000 entrées, 1 Go déclar
 Les en-têtes ETag/Last-Modified permettent une réponse HTTP `304` sans téléchargement répété. Sans ces en-têtes, le hash des octets empêche de réimporter un contenu identique. Une seule collecte en attente ou en cours est autorisée par source ; une archive encore en traitement bloque aussi la collecte suivante pour éviter d’accumuler des versions en retard. Les tâches d’import sont prioritaires sur la préparation éditoriale. Un échec conserve la dernière version récupérée et son motif ; les reprises restent bornées. Les imports de versions différentes conservent des chemins privés immuables.
 
 `/admin` distingue le dernier téléchargement, les imports, les tâches et les dossiers en attente. `pnpm run sources status` affiche aussi les dernières vérifications et erreurs. Pour arrêter une source, désactiver son champ `editorial.feeds.enabled` dans le SQL editor ; la planification du traitement des autres tâches reste utilisable.
+
+Le suivi `status` nécessite seulement l’URL et la clé serveur ; il reste consultable lorsque le worker est indisponible ou que son token n’est pas encore configuré.
 
 Le workflow GitHub **Official source audit** vérifie les archives par défaut quotidiennement et pour les PR qui modifient les collecteurs. Il ne contient pas de clé Supabase, n’active aucune source et ne publie rien. Son rapport est conservé sept jours. La santé du projet hébergé, l’exécution effective de cron et la conservation des archives doivent également être surveillées sur le projet Supabase.

@@ -9,11 +9,13 @@ Depuis la racine du dépôt, avec la CLI officielle authentifiée :
 ```sh
 supabase link --project-ref VOTRE_PROJECT_REF
 supabase db push
-supabase functions deploy worker
-supabase functions deploy admin
+supabase functions deploy admin --use-api
+supabase functions deploy worker --use-api
 ```
 
 Les migrations créent les tables, les RPC privées, les RLS et le bucket privé `prisme-imports`. Ne pas exposer le schéma `editorial` dans les paramètres API. La configuration des fonctions désactive leur vérification JWT automatique : `admin` vérifie le jeton avec Supabase Auth et le droit admin côté serveur ; `worker` exige son secret dédié.
+
+`supabase db push` déploie uniquement les migrations SQL. Le message « Remote database is up to date » ne confirme pas le déploiement des fonctions. `--use-api` compile les fonctions côté Supabase sans demander Docker sur votre machine. `supabase/config.toml` déclare explicitement leur fichier partagé de dépendances `functions/deno.json`.
 
 ## 2. Définir les secrets serveur
 
@@ -113,4 +115,13 @@ Les tests locaux utilisent PostgreSQL réel, des données synthétiques et des a
 
 Le navigateur utilise `/api/admin` sur le même domaine Vercel. Cette fonction relaie uniquement les commandes validées, le jeton de session et la clé publique vers la fonction Supabase `admin`. Elle ne transmet pas l’en-tête Origin du navigateur : les restrictions CORS d’un appel direct ne bloquent donc pas la production. La fonction Supabase continue de vérifier la session et le droit admin. Aucune clé service role n’est nécessaire au relais Vercel.
 
-La fonction Supabase doit toujours être déployée. Un message « fonction admin non déployée » signifie qu’il faut exécuter `supabase functions deploy admin --project-ref VOTRE_PROJECT_REF` depuis une CLI Supabase connectée. En développement Vite, les appels restent directs et l’origine locale doit être autorisée. En production, vérifier que le déploiement Vercel contient la fonction `/api/admin` et les deux variables publiques Supabase. Copier des variables dans Vercel ne déploie pas les fonctions Supabase.
+La fonction Supabase doit toujours être déployée. Si les migrations sont déjà appliquées mais que l’interface affiche « fonction admin non déployée », exécuter depuis la racine du dépôt, avec la CLI Supabase connectée au même projet que Vercel :
+
+```sh
+supabase functions deploy admin --use-api
+supabase functions list
+```
+
+La première commande doit confirmer `Deployed Functions on project …: admin`, et la liste doit contenir `admin` avec le statut `ACTIVE`. Si la CLI n’est pas liée, ajouter `--project-ref VOTRE_PROJECT_REF` aux deux commandes. Recharger ensuite `/admin` ; aucun nouveau déploiement Vercel n’est nécessaire pour publier la fonction Supabase.
+
+En développement Vite, les appels restent directs et l’origine locale doit être autorisée. En production, vérifier que le déploiement Vercel contient la fonction `/api/admin` et les deux variables publiques Supabase. Copier des variables dans Vercel ne déploie pas les fonctions Supabase. Le worker se déploie séparément avec `supabase functions deploy worker --use-api` ; il reste nécessaire pour traiter les fichiers mis en file.

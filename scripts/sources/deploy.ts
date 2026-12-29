@@ -1,4 +1,6 @@
 import { spawn } from "node:child_process";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 
 function runSupabase({ root, args }: { root: string; args: string[] }) {
   return new Promise<void>((resolve, reject) => {
@@ -22,7 +24,21 @@ function runSupabase({ root, args }: { root: string; args: string[] }) {
   });
 }
 /** Applies migrations and deploys both Edge functions through the existing authenticated CLI. */
-export async function deploySourceBackend({ root }: { root: string }) {
+export async function deploySourceBackend({
+  root,
+  projectRef,
+}: {
+  root: string;
+  projectRef: string;
+}) {
+  const linked = await readFile(
+    join(root, "supabase/.temp/project-ref"),
+    "utf8",
+  ).catch(() => null);
+  if (linked?.trim() !== projectRef)
+    throw Error(
+      `Le projet lié à la CLI ne correspond pas à SUPABASE_URL. Exécuter supabase link --project-ref ${projectRef} avant setup.`,
+    );
   await runSupabase({ root, args: ["db", "push"] });
   for (const name of ["worker", "admin"])
     await runSupabase({

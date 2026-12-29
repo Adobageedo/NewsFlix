@@ -1,6 +1,6 @@
 import { unzipSync, strFromU8 } from "fflate";
 import { ArchiveEnvelopeSchema } from "./schemas.ts";
-import { isActorDeclarationEntry } from "./archivePage.ts";
+import { isActorAuxiliaryEntry } from "./archivePage.ts";
 function parseArchiveDocuments({
   bytes,
   omitDeclarations = false,
@@ -16,7 +16,7 @@ function parseArchiveDocuments({
       if (file.originalSize > 4_000_000) throw Error("archive_entry_too_large");
       return (
         file.name.endsWith(".json") &&
-        (!omitDeclarations || !isActorDeclarationEntry(file.name))
+        (!omitDeclarations || !isActorAuxiliaryEntry(file.name))
       );
     },
   });

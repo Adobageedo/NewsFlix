@@ -11,9 +11,9 @@ type ArchiveFile = { name: string; size: number };
 function isOrgan(name: string) {
   return /(?:^|\/)(?:organe\/|PO)/.test(name);
 }
-/** Recognized recusal declaration files remain archived without being interpreted as actors. */
-export function isActorDeclarationEntry(name: string) {
-  return /(?:^|\/)deport\/DPTR[^/]+\.json$/i.test(name);
+/** Recognized recusal and country metadata remain archived without being interpreted as actors. */
+export function isActorAuxiliaryEntry(name: string) {
+  return /(?:^|\/)(?:deport\/DPTR|pays\/GOP)[^/]+\.json$/i.test(name);
 }
 
 /** Indexes bounded ZIP entries without expanding their contents. */
@@ -72,7 +72,7 @@ export function readOfficialArchivePage({
 }) {
   const files = (index ?? indexOfficialArchive(bytes)).filter((file) => {
     if (!/\.json$/i.test(file.name)) return false;
-    return format !== "official_json" || !isActorDeclarationEntry(file.name);
+    return format !== "official_json" || !isActorAuxiliaryEntry(file.name);
   });
   if (!files.length) throw Error("held:empty_official_archive");
   const records: unknown[] = [];

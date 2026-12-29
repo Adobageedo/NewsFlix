@@ -68,6 +68,7 @@ it("keeps uninterpreted XML archives distinct from parsed parliamentary records"
 it("keeps explicitly dated historical groups in an actor archive", async () => {
   const files = {
     "deport/DPTRTEST.json": strToU8('{"deport":{"nonInterprete":true}}'),
+    "pays/GOPTEST.json": strToU8('{"pays":{"nonInterprete":true}}'),
     "organe/PO16.json": strToU8(
       JSON.stringify({
         organe: {
@@ -103,7 +104,7 @@ it("keeps explicitly dated historical groups in an actor archive", async () => {
     source: { ...source, format: "official_json" },
   });
   expect(result.counts).toEqual({ scrutin: 0, actor: 1, group: 1, organ: 0 });
-  expect(result.unparsedFiles).toBe(1);
+  expect(result.unparsedFiles).toBe(2);
   expect(parseOfficialArchive(bytes)).toHaveLength(2);
   await expect(
     auditOfficialArchive({

@@ -13,6 +13,7 @@ const settingsSchema = z.object({
   key: z.string().min(1),
   token: z.string().max(8192).default(""),
 });
+type SourceSettings = z.infer<typeof settingsSchema>;
 async function checkWorker({
   workerUrl,
   token,
@@ -45,15 +46,13 @@ async function checkWorker({
       `Worker non prêt (HTTP ${response.status}). Déployer la dernière version et vérifier WORKER_TOKEN avant l’activation.`,
     );
 }
-/** Loads server credentials and optionally verifies worker readiness without processing a job. */
-export async function connectSourceAutomation({
+/** Reads local server settings without exposing their values in logs. */
+export async function readSourceSettings({
   root,
   inherited,
-  verifyWorker,
 }: {
   root: string;
   inherited: NodeJS.ProcessEnv;
-  verifyWorker: boolean;
 }) {
   const local = await readLocalEnvironment({ root, inherited });
   const parsed = settingsSchema.safeParse({
@@ -66,7 +65,16 @@ export async function connectSourceAutomation({
     throw Error(
       "Configurer localement SUPABASE_URL (projet hébergé) et SUPABASE_SERVICE_ROLE_KEY. La clé serveur ne doit pas être préfixée VITE_.",
     );
-  const settings = parsed.data;
+  return parsed.data;
+}
+/** Creates the control client and optionally verifies worker readiness without processing a job. */
+export async function connectSourceAutomation({
+  settings,
+  verifyWorker,
+}: {
+  settings: SourceSettings;
+  verifyWorker: boolean;
+}) {
   const workerUrl = new URL("/functions/v1/worker", settings.url).href;
   if (verifyWorker) await checkWorker({ workerUrl, token: settings.token });
   const client = createClient<WorkerDatabase>(settings.url, settings.key, {

@@ -7,7 +7,7 @@ import {
 } from "../../supabase/functions/_shared/collectors/sources.ts";
 import { assertInstanceOf } from "../../supabase/functions/_shared/contracts/utils.ts";
 import { checkOfficialSources } from "./check.ts";
-import { connectSourceAutomation } from "./client.ts";
+import { connectSourceAutomation, readSourceSettings } from "./client.ts";
 import { deploySourceBackend } from "./deploy.ts";
 
 const args = z
@@ -44,10 +44,19 @@ try {
     console.log("Sources vérifiées. Aucune écriture distante ni activation.");
   } else {
     const root = fileURLToPath(new URL("../../", import.meta.url));
-    if (action === "setup") await deploySourceBackend({ root });
+    const settings = await readSourceSettings({ root, inherited: process.env });
+    if (action === "setup") {
+      if (settings.token.length < 32)
+        throw Error(
+          "Configurer WORKER_TOKEN (32 caractères minimum) avant le déploiement.",
+        );
+      await deploySourceBackend({
+        root,
+        projectRef: new URL(settings.url).hostname.slice(0, 20),
+      });
+    }
     const { client, workerUrl, token } = await connectSourceAutomation({
-      root,
-      inherited: process.env,
+      settings,
       verifyWorker: action !== "status",
     });
     if (action === "enable" || action === "setup") {

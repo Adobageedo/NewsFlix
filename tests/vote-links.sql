@@ -69,3 +69,14 @@ end $$;
 reset role;
 rollback;
 \echo 'Related articles passed: three publishers, idempotence, flagged coverage, corrections and private access.'
+begin;
+delete from editorial.attempts;delete from editorial.jobs;
+do $$ declare first editorial.jobs;second editorial.jobs;begin
+ perform public.enqueue_job('votes','archive_batch','{"feed":{"format":"scrutins"}}');
+ perform public.enqueue_job('identities','archive_batch','{"feed":{"format":"official_json"}}');
+ update editorial.jobs set run_after=now()-interval '1 hour' where key='votes';
+ select * into first from public.claim_job();select * into second from public.claim_job();
+ if first.key<>'identities' or second.key<>'votes' then raise exception 'identities not imported before votes';end if;
+end $$;
+rollback;
+\echo 'Import priority passed: identities before votes.'

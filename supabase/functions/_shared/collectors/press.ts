@@ -13,10 +13,6 @@ export const pressSources: PressSource[] = [
   { name: "Ouest-France", url: "https://www.ouest-france.fr/rss/une" },
   { name: "Sud Ouest", url: "https://www.sudouest.fr/rss.xml" },
   { name: "L’Humanité", url: "https://www.humanite.fr/feed" },
-  {
-    name: "Le Figaro",
-    url: "https://www.lefigaro.fr/rss/figaro_actualites.xml",
-  },
   { name: "La Croix", url: "https://www.la-croix.com/feeds/rss/site.xml" },
   {
     name: "Les Echos",

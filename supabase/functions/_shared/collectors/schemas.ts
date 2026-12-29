@@ -1,6 +1,8 @@
 import { z } from "zod";
 const text = z.union([z.string(), z.number()]).transform(String);
-const count = z.coerce.number().int().nonnegative();
+const count = z
+  .union([z.number(), z.string().regex(/^[0-9]+$/)])
+  .pipe(z.coerce.number().int().nonnegative());
 const listOf = <SCHEMA extends z.ZodTypeAny>(schema: SCHEMA) =>
   z.preprocess((value) => {
     if (value == null) return [];
@@ -63,7 +65,7 @@ const uid = z.union([
 ]);
 const mandate = z.object({
   uid: z.string(),
-  legislature: count.default(0),
+  legislature: count.nullish().transform((value) => value ?? 0),
   dateDebut: z.string(),
   dateFin: z.string().nullable().default(null),
   organes: z.object({ organeRef: listOf(z.string()) }).optional(),

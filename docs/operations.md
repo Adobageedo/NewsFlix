@@ -25,6 +25,8 @@ Le bucket privé `prisme-imports` est créé par la migration dans Supabase. Il 
 
 ## Planification
 
+La configuration automatisée et les vérifications des archives officielles sont décrites dans [official-sources.md](official-sources.md). Les points de reprise empêchent d’accumuler plusieurs collectes pour la même source ; le suivi conserve le dernier téléchargement et la dernière erreur.
+
 Après déploiement, créer les secrets Vault `prisme_worker_url` (URL exacte de la fonction) et `prisme_worker_token` (même secret que WORKER_TOKEN), puis exécuter `supabase/schedule.sql`. Il planifie une collecte toutes les quinze minutes et un travail par minute via `pg_cron` et `pg_net`. Le script vérifie la présence des secrets. Ces extensions et la cadence doivent être confirmées sur le projet ; elles n’ont pas été exécutées sur un service hébergé durant cette tâche.
 
 Les lots sont persistants, bornés et idempotents. Les baux permettent une reprise après interruption. Le délai interne de collecte est 15 secondes, l’appel IA 35 secondes, le bail 90 secondes ; vérifier ces valeurs face aux limites actuelles du plan Supabase. Les durées officielles n’ont pas pu être consultées depuis cette instance.

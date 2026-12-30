@@ -102,3 +102,19 @@ do $$ declare o uuid;v uuid;plan text;line text;body text;mode text;begin
 end $$;
 rollback;
 \echo 'Vote selection passed: one result per vote, without reading every record.'
+begin;
+do $$ declare o uuid;v uuid;r uuid;vote jsonb;begin
+ insert into editorial.origins(name,kind) values('Synthetic nominal','institution') returning id into o;
+ v:=public.ingest_document('https://nominal.example/1',o,'h','{}',null,'full','{"kind":"scrutin","measureRefs":["NOMINAL1"]}');
+ vote:='{"id":"NOMINAL1","legislature":98,"number":"1","date":"2025-01-01","text":null,"groups":[{"id":"G","size":2,"counts":{},"members":[{"actorId":"A","mandateId":"M","groupId":"G","position":"for"},{"actorId":"B","mandateId":"N","groupId":"G","position":"against"}]}]}';
+ r:=public.store_vote(vote,v);
+ if exists(select 1 from editorial.individual_votes where revision_id=r) then raise exception 'nominal votes duplicated';end if;
+ if jsonb_array_length(public.candidate_votes(array['NOMINAL1'])->0->'official'->'groups'->0->'members')<>2 then raise exception 'nominal votes missing from the official record';end if;
+ insert into editorial.individual_votes values(r,'A','M','G','for'),(r,'B','N','G','for');
+ begin perform editorial.clear_duplicate_votes();raise exception 'different votes were deleted';exception when raise_exception then if sqlerrm<>'individual_votes_differ_from_official_records' then raise;end if;end;
+ update editorial.individual_votes set position='against' where revision_id=r and actor_id='B';
+ perform editorial.clear_duplicate_votes();
+ if exists(select 1 from editorial.individual_votes) then raise exception 'duplicates kept';end if;
+end $$;
+rollback;
+\echo 'Nominal votes passed: kept in official records, duplicates cleared only when identical.'
